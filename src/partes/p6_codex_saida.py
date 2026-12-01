@@ -194,6 +194,43 @@ def eh_municao_tipo(d):
 
 armas = [entrada(d, alvo_txt=d.get('Como se obtém', '')) for d in tabela('Armas') if not eh_talisma_nome(d.get('Nome'))]
 talismas = [entrada(d, alvo_txt=d.get('Como se obtém', '')) for d in tabela('Armas') if eh_talisma_nome(d.get('Nome'))]
+
+def grupo_de_arma(e):
+    """Seção da aba Armas a partir da coluna Vocação da planilha (sem inventar classe)."""
+    voc = next((v for k, v in e.get('campos') or [] if k == 'Vocação'), '')
+    low = str(voc).lower()
+    if 'somente knight' in low:
+        return 'Armas de Knight', 0
+    if 'somente paladino' in low:
+        return 'Armas de Paladino', 1
+    if 'somente mago' in low:
+        return 'Armas de Mago', 2
+    # "Qualquer (inicial/recompensa do X)": a coluna cita uma classe, mas a vocação continua Qualquer.
+    citadas = []
+    if 'knight' in low:
+        citadas.append(('Armas de Knight', 0))
+    if 'paladino' in low:
+        citadas.append(('Armas de Paladino', 1))
+    if 'mago' in low:
+        citadas.append(('Armas de Mago', 2))
+    if 'qualquer' in low and len(citadas) == 1:
+        return citadas[0]
+    return 'Outras', 3
+
+for _i, _e in enumerate(armas):
+    _g, _o = grupo_de_arma(_e)
+    _e['_gord'] = _o
+    _e['_gname'] = _g
+    _e['_i'] = _i
+armas.sort(key=lambda e: (e['_gord'], e['_i']))
+_cont = {}
+for _e in armas:
+    _cont[_e['_gname']] = _cont.get(_e['_gname'], 0) + 1
+for _e in armas:
+    _e['grupo'] = f"{_e['_gname']} ({_cont[_e['_gname']]})"
+    _e.pop('_gord', None)
+    _e.pop('_gname', None)
+    _e.pop('_i', None)
 arm_all = tabela('Armaduras e Escudos')
 def arm(d):
     ex = {}
