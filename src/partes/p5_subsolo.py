@@ -85,6 +85,10 @@ CREG = box(CX0, CY0, CX0+CW*CC, CY0+CH_*CC)
 LIGA = box(278, 214, 310, 238)
 floor2 = unary_union([CA, CREG, LIGA] + tun2).buffer(0)
 walls2 = floor2.buffer(6, join_style=2).difference(floor2)
+# GAM-20: abertura na parede oeste do salão (ponto vermelho) para a barreira de nível 15
+# centro y=181 (entre as colunas 164 e 198); NÃO mistura com a barreira da Bênção de Hades (x≈322)
+PORTA15 = box(152, 175, 166, 187)
+walls2 = walls2.difference(PORTA15)
 FG(floor2, 'sub-piso2', 'subsolo2', a=-2)
 SG(walls2, 0, 8, '#4a4f5a', 'sub-paredes', 'subsolo2', a=-2)
 for gx in range(345, 500, 30):                                 # pilares de rocha do salão
@@ -165,6 +169,49 @@ for _ in range(240):
                 break
 assert len(ARV_SUB) >= 4, ('poucas árvores do submundo', ARV_SUB)
 SL('Árvores do submundo', 300, 255, 'arvore_submundo', -2, 'Romã de Perséfone · clique para colher')
+# GAM-20 (1/12/2026): barreira de nível 15 no ponto vermelho (parede oeste do salão)
+# e layout dos 3 corredores como PROPOSTA, a partir do desenho do Vinicyus.
+# Entrada pelo lado direito (a partir do salão); 3 corredores para a esquerda:
+# cima → sala quadrada; meio → sala circular; baixo → sala retangular maior;
+# duas passagens verticais ligam topo e base à sala central.
+# Barreira NOVA, distinta da barreira da Bênção de Hades (barreira_hades, x≈322).
+# Conteúdo das salas, monstros, nome da missão e recompensa: NÃO inventados.
+# A zona do Eídolon e as árvores do submundo continuam só no floor2 original (ATRAS).
+_s15 = 0.32
+def _x15(xi):
+    return 158.0 - (428.0 - xi) * _s15
+def _y15(yi):
+    return 181.0 + (312.0 - yi) * _s15
+def _box15(x0, y0, x1, y1):
+    return box(min(_x15(x0), _x15(x1)), min(_y15(y0), _y15(y1)),
+               max(_x15(x0), _x15(x1)), max(_y15(y0), _y15(y1)))
+# interiores medidos no desenho (pixels); corredores alongados para unir as salas
+SALA_Q = _box15(88, 22, 199, 122)
+SALA_C = Point(_x15(106.5), _y15(292.5)).buffer(((140 + 146) / 4) * _s15, quad_segs=24)
+SALA_R = _box15(83, 414, 194, 587)
+SALA_CENTRO = _box15(322, 243, 428, 381)
+CORR_TOPO = _box15(199, 63, 360, 96)
+CORR_MEIO = _box15(176, 275, 322, 324)
+CORR_BASE = _box15(194, 504, 365, 549)
+VERT_TOPO = _box15(360, 63, 386, 243)
+VERT_BASE = _box15(365, 381, 389, 549)
+floor15 = unary_union([SALA_Q, SALA_C, SALA_R, SALA_CENTRO, CORR_TOPO, CORR_MEIO, CORR_BASE, VERT_TOPO, VERT_BASE, PORTA15]).buffer(0)
+walls15 = floor15.buffer(6, join_style=2).difference(floor15).difference(PORTA15)
+FG(floor15, 'sub-piso2', 'catacumbas_3corredores', a=-2)
+SG(walls15, 0, 8, '#4a4f5a', 'sub-paredes', 'catacumbas_3corredores', a=-2)
+FG(floor15.buffer(-1), 'sub-zona', 'catacumbas_3corredores', color='#5a4a62', a=-2)
+# barreira de nível 15 (visual no mesmo estilo da outra, mas chave e texto distintos)
+BAR15 = box(158.4, 175.2, 161.6, 186.8)
+SG(BAR15, 0, 8, '#c45cff', 'sub-paredes', 'barreira_nivel15', a=-2)
+for k_ in range(3):
+    SG(box(158.7, 176.2 + k_ * 3.2, 161.3, 178.2 + k_ * 3.2), 8, 8.6, '#f0d6ff', 'sub-paredes', 'barreira_nivel15', a=-2)
+SL('Barreira mágica (nível 15)', 160, 181, 'barreira_nivel15', -2, 'só quem passou do nível 15 · distinta da Bênção de Hades')
+SL('Catacumbas −2 · 3 corredores', _x15(200), _y15(312), 'catacumbas_3corredores', -2, 'layout proposta · mortos-vivos e uma Erínias')
+SL('Mortos-vivos e uma Erínias', _x15(200), _y15(250), 'mon_Erínias', -2, 'quais, quantidade e distribuição pendentes · Erínias a criar')
+SL('Sala quadrada (proposta)', _x15(143.5), _y15(72), 'catacumbas_3corredores', -2, 'conteúdo pendente')
+SL('Sala circular (proposta)', _x15(106.5), _y15(292.5), 'catacumbas_3corredores', -2, 'conteúdo pendente')
+SL('Sala retangular (proposta)', _x15(138.5), _y15(500.5), 'catacumbas_3corredores', -2, 'conteúdo pendente')
+
 # andar −3: TEMPLO DE HADES (tema aprovado 20/11/2026; forma e local exato PROPOSTA)
 T3 = box(200, 30, 500, 225)                                    # salão escuro e muito grande (estilo biblioteca da Atena)
 D3 = LineString([(HX, HY), (HX, 225)]).buffer(6, cap_style=2, join_style=2)
@@ -204,7 +251,7 @@ for a_ in (-1, -2, -3, -4):
     F(rect(X_JOG, 0, XE, YN_MURO_E), 'sub-fantasma', 'subsolo', a=a_)
 PROP = 'Subsolo com 3 andares (aprovado 20/11/2026): −1 esgoto, −2 catacumbas, −3 Templo de Hades. O tema de cada andar está aprovado; o traçado exato (galerias, câmaras, água, escadas) é PROPOSTA. Sem ratos e sem aranhas. Nome oficial do local ainda não definido.'
 places['subsolo1'] = {'nome': 'Subsolo — andar −1 (esgoto)', 'status': 'Proposta', 'onde': places['subsolo']['onde'], 'oque': 'Só esgoto: galerias de pedra em arco, canal de água corrente com passarelas, grades e bueiros nas 6 entradas, junções e câmaras de cisterna. Karkínion, Karkinos e Lithos. Sem ratos e sem aranhas.', 'notas': places['subsolo']['notas'], 'mapa': PROP}
-places['subsolo2'] = {'nome': 'Subsolo — andar −2 (catacumbas)', 'status': 'Proposta', 'onde': places['subsolo']['onde'], 'oque': 'Catacumbas (não esgoto): galerias escavadas em pedra, nichos com urnas e ossos, raízes descendo do teto, luz fraca e azulada. A área dos Karkíos (azul) é o início das catacumbas, de acesso livre; dela sai uma escada direta para o Templo de Hades (−3). O resto (partes simples e a parte complexa, que desde 23/11/2026 é um salão/cripta vasta e aberta, sem labirinto) fica atrás de uma barreira mágica (não é portal) que só deixa passar quem tem a Bênção de Hades. Atrás da barreira (local aceito em 20/11/2026) há Eídolon (mortos-vivos) e árvores do submundo que dão a Romã de Perséfone. Sem ratos e sem aranhas.', 'notas': 'Eídolon aprovado por completo em 21/11/2026. Coleta da Romã aprovada em 21/11/2026: 1 a 3 por clique (substitui 2 a 3); a árvore volta em 5 minutos.', 'mapa': PROP}
+places['subsolo2'] = {'nome': 'Subsolo — andar −2 (catacumbas)', 'status': 'Proposta', 'onde': places['subsolo']['onde'], 'oque': 'Catacumbas (não esgoto): galerias escavadas em pedra, nichos com urnas e ossos, raízes descendo do teto, luz fraca e azulada. A área dos Karkíos (azul) é o início das catacumbas, de acesso livre; dela sai uma escada direta para o Templo de Hades (−3). O resto (partes simples e a parte complexa, que desde 23/11/2026 é um salão/cripta vasta e aberta, sem labirinto) fica atrás de uma barreira mágica (não é portal) que só deixa passar quem tem a Bênção de Hades. Atrás da barreira (local aceito em 20/11/2026) há Eídolon (mortos-vivos) e árvores do submundo que dão a Romã de Perséfone. Aprovado em 1/12/2026: na parede oeste (esquerda) do salão da parte complexa há uma NOVA barreira mágica, distinta da barreira da Bênção de Hades; quando o personagem atingir o nível 15, os guias dos jogadores avisarão dessa missão. O layout dos 3 corredores atrás dessa barreira nova é Proposta. Sem ratos e sem aranhas.', 'notas': 'Eídolon aprovado por completo em 21/11/2026. Coleta da Romã aprovada em 21/11/2026: 1 a 3 por clique (substitui 2 a 3); a árvore volta em 5 minutos. Barreira de nível 15 e aviso dos guias aprovados em 1/12/2026; conteúdo das salas pendente.', 'mapa': PROP}
 places['agua_sub'] = {'nome': 'Água do subsolo', 'status': 'Proposta', 'oque': 'Canal de água corrente no meio das galerias do esgoto (−1) e tanque da câmara-cisterna (estilo aprovado; traçado proposta).', 'mapa': PROP}
 places['escada_sup'] = {'nome': 'Escada para a superfície', 'status': 'Proposta', 'oque': 'Cada uma das 6 entradas da cidade desce por uma escada até o andar −1, na mesma posição.', 'mapa': 'As 6 entradas estão aprovadas; as posições são proposta.'}
 places['escada_m2'] = {'nome': 'Escada para o andar −2', 'status': 'Proposta', 'oque': 'Poço com degraus: desce da câmara-cisterna do −1 até o salão de nichos das catacumbas (−2, Karkíos).', 'mapa': PROP}
@@ -212,9 +259,12 @@ places['escada_m1'] = {'nome': 'Escada para o andar −1', 'status': 'Proposta',
 places['templo_hades'] = L('Templo de Hades')
 places['templo_hades']['mapa'] = 'Aprovado: o Templo de Hades é o andar −3 do subsolo, com colunas, braseiros e a estátua de Hades; o acesso é uma escada direta a partir da área dos Karkíos, no início das catacumbas (−2), sem passar pelo resto das catacumbas. PROPOSTA: forma e posição exatas. A missão do templo continua pendente.'
 places['subsolo3'] = {'nome': 'Subsolo — andar −3 (Templo de Hades)', 'status': 'Aprovado', 'onde': 'Abaixo das catacumbas; escada direta a partir da área dos Karkíos (início das catacumbas)', 'oque': 'Templo de Hades: colunas, braseiros e a estátua de Hades, onde, na Missão de Hades (nível 4; tarefa pendente), o jogador ganha a magia Vocare e a Bênção de Hades. Abaixo do nível 4: “Volte quando for mais forte”.', 'notas': '', 'mapa': PROP}
-places['catacumbas_complexas'] = {'nome': 'Catacumbas — parte complexa (salão vasto)', 'status': 'Proposta', 'onde': 'Andar −2, lado oeste, atrás da barreira mágica', 'oque': 'Aprovado em 23/11/2026: não é um labirinto. É um espaço amplo e aberto (salão/cripta vasta), com algumas colunas e túmulos ou sarcófagos espalhados, sem corredores de labirinto. Continua atrás da barreira mágica (só passa quem tem a Bênção de Hades). Eídolon e árvores do submundo permanecem. A decoração desenhada é ilustrativa; o traçado exato é Proposta.', 'mapa': PROP}
+places['catacumbas_complexas'] = {'nome': 'Catacumbas — parte complexa (salão vasto)', 'status': 'Proposta', 'onde': 'Andar −2, lado oeste, atrás da barreira mágica da Bênção de Hades', 'oque': 'Aprovado em 23/11/2026: não é um labirinto. É um espaço amplo e aberto (salão/cripta vasta), com algumas colunas e túmulos ou sarcófagos espalhados, sem corredores de labirinto. Continua atrás da barreira mágica (só passa quem tem a Bênção de Hades). Eídolon e árvores do submundo permanecem. A decoração desenhada é ilustrativa; o traçado exato é Proposta. Aprovado em 1/12/2026: na parede oeste (esquerda) deste salão (ponto vermelho) há uma NOVA barreira mágica de nível 15, distinta da barreira da Bênção de Hades.', 'mapa': PROP}
 places['estatuas_dreno'] = {'nome': 'Estátuas menores do Templo de Hades', 'status': 'Aprovado', 'onde': 'Espalhadas pelo salão do Templo de Hades (−3)', 'oque': 'Sugam a vida e a mana do jogador: cancelam a regeneração natural e tiram 1% da vida máxima e 1% da mana máxima por segundo (perda líquida sempre 1%/s). O dreno pode matar, sem proteção de 1 de vida. É preciso usar poções para aguentar.', 'notas': 'Suposição pendente: arredondar para cima, mínimo 1 (o jogo só usa inteiros). Pendente: alcance das estátuas.', 'mapa': 'Quantidade e posições desenhadas são proposta.'}
-places['barreira_hades'] = {'nome': 'Barreira mágica das catacumbas', 'status': 'Aprovado', 'onde': 'Andar −2, entre a área dos Karkíos e o resto das catacumbas', 'oque': 'Barreira mágica (não é portal). Só deixa passar quem tem a Bênção de Hades, ganha na Missão de Hades.', 'mapa': 'Existência e função aprovadas em 20/11/2026; posição e aparência desenhadas são proposta.'}
+places['barreira_hades'] = {'nome': 'Barreira mágica das catacumbas', 'status': 'Aprovado', 'onde': 'Andar −2, entre a área dos Karkíos e o resto das catacumbas', 'oque': 'Barreira mágica (não é portal). Só deixa passar quem tem a Bênção de Hades, ganha na Missão de Hades. Não confundir com a barreira mágica do nível 15, que fica na parede oeste do salão da parte complexa (aprovada em 1/12/2026) e é uma barreira distinta.', 'mapa': 'Existência e função aprovadas em 20/11/2026; posição e aparência desenhadas são proposta.'}
+places['barreira_nivel15'] = {'nome': 'Barreira mágica do nível 15 e área dos 3 corredores (Catacumbas −2)', 'status': 'Parcial / com ressalva', 'onde': 'Parede oeste (esquerda) do salão da parte complexa das Catacumbas −2 (o ponto vermelho no mapa). Já atrás da barreira da Bênção de Hades.', 'oque': 'Aprovado em 1/12/2026: barreira mágica NOVA, distinta da barreira da Bênção de Hades. Quando o personagem atingir o nível 15, os guias dos jogadores avisarão dessa missão. Frase do Vinicyus: “quando o personagem atingir o nível 15, os guias dos jogadores avisarão dessa missão... haverá uma barreira mágica que só permite o jogador passar essa barreira nesse ponto vermelho quem estiver acima desse lvl.” Fica pendente se passa quem está no nível 15 ou só quem está acima de 15. O layout atrás da barreira (entrada pelo lado direito, 3 corredores) é Proposta. Aprovado em 1/12/2026: nesses corredores terão os mortos-vivos e uma Erínias (bicho novo a criar). O único morto-vivo já existente na planilha é o Eídolon; quais mortos-vivos, a quantidade e a distribuição pelos corredores ficam pendentes (não inventar). Conteúdo das salas, nome da missão e recompensa não foram definidos (não inventar).', 'mapa': 'Função e o ponto (parede oeste do salão) aprovados em 1/12/2026; posição exata e aparência desenhadas são proposta. Não confundir com a Barreira mágica só com a Bênção de Hades.'}
+places['catacumbas_3corredores'] = {'nome': 'Catacumbas −2 · 3 corredores (proposta)', 'status': 'Proposta', 'onde': 'Logo atrás da barreira mágica do nível 15, na parede oeste do salão da parte complexa.', 'oque': 'Proposta visual de 1/12/2026, a partir do desenho do Vinicyus: o jogador entra pelo lado direito e se depara com 3 corredores. Sala retangular central à direita; o corredor de cima leva a uma sala quadrada, o do meio a uma sala circular, o de baixo a uma sala retangular maior; duas passagens verticais ligam topo e base à sala central. Aprovado em 1/12/2026: “nesses corredores terão os mortos-vivos e uma Erínias, um bicho novo que ainda vamos criar.” O único morto-vivo já existente na planilha é o Eídolon; quais mortos-vivos, a quantidade e a distribuição pelos corredores ficam pendentes (não inventar). A Erínias é monstro NOVO a criar: sem stats e sem Poder; quando for criada, os testes de simulação serão com skill 35. Conteúdo das salas, nome da missão e recompensa: pendentes (não inventar). Não é o Labirinto subterrâneo do Labirinto de Dédalo (GAM-1); esta área é nas Catacumbas −2 e não altera aquele labirinto. O salão vasto da parte complexa permanece como aprovado em 23/11/2026.', 'mapa': 'Layout proposta a partir do desenho de 1/12/2026. Nada do conteúdo interno foi inventado.'}
+places['mon_Erínias'] = {'nome': 'Erínias', 'status': 'Pendente', 'onde': 'Nos 3 corredores atrás da barreira mágica do nível 15 (Catacumbas −2). Ainda não foi dito em qual corredor.', 'oque': 'Monstro NOVO, ainda não criado. Sem stats e sem Poder (não inventar). Quando for criada, os testes de simulação serão com skill 35.', 'notas': 'Registrada em 1/12/2026: “nesses corredores terão os mortos-vivos e uma Erínias, um bicho novo que ainda vamos criar.” Não distribuir pelos corredores sem ele dizer. O único morto-vivo já existente na planilha é o Eídolon; quais e a quantidade ficam pendentes.', 'mapa': 'Local geral dos 3 corredores (proposta). Sem posição por corredor.'}
 places['escada_m3'] = {'nome': 'Escada para o andar −3', 'status': 'Proposta', 'oque': 'Escada direta da área dos Karkíos (início das catacumbas, acesso livre) até o Templo de Hades, sem passar pelo resto das catacumbas.', 'mapa': PROP}
 places['escada_m2b'] = {'nome': 'Escada para as catacumbas (−2)', 'status': 'Proposta', 'oque': 'Sobe do Templo de Hades até a área dos Karkíos, no início das catacumbas.', 'mapa': PROP}
 places['templo_hades']['missoes'] = ['Nível 4: ao clicar na estátua de Hades, o jogador recebe a magia Vocare (invoca o guia de novo; 60 de mana; todas as vocações). Abaixo do nível 4: “Volte quando for mais forte”.']
