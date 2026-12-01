@@ -82,7 +82,7 @@ blocked = [(mx0-4, my0-4, mx1+4, my1+10), (bx0-12, by0-20, bx1+12, by1+12), (216
            (580, 8, 662, 236), (680, 8, 793, 236),  # Centro de Guerreiros ampliado (23/11/2026)
            (793, 8, 905, 236),  # Templo de Ártemis (23/11/2026; forma proposta)
            (8, -132, 355, -7),  # Templo de Apolo (25/11/2026)
-           (8, 140, 200, 330),  # Templo de Zeus (23/11/2026; visual proposta)
+           (8, 140, 200, 330),  # Templo (templo comum; 23/11/2026 local, 1/12/2026 deixa de ser Zeus; visual proposta)
            (-210, 418, 196, 535)]  # caverna da boca da montanha (traçado proposta; descida longa + entrada + corredores)
 for x, y in SUB: blocked.append((x-8, y-8, x+8, y+8))
 for v in LOTES.values(): blocked.append(v)

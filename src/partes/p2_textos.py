@@ -23,7 +23,7 @@ places = {
  'subsolo': L('Subsolo (antigo “esgoto”)'),
  'praia': L('Praia'), 'porto': L('Porto'), 'barco': L('Barco abandonado'), 'farol': L('Farol'), 'barreiro': L('Barreiro'),
  'templo_artemis': L('Templo de Ártemis'),
- 'templo_zeus': L('Templo de Zeus'),
+ 'templo_comum': L('Templo'),
  'centro_treinamento': L('Centro de Treinamento'),
  'expansao_sul': L('Expansão da cidade para o sul'),
  'ala_fada': L('Ala da Fada'), 'ala_duende': L('Ala do Duende'), 'ala_coruja': L('Ala da Coruja'), 'ala_salamandra': L('Ala da Salamandra'),
@@ -70,8 +70,8 @@ places['farol']['mapa'] = (
     'O traçado da faixa e da colina no mapa é ilustrativo. '
     'Aprovado em 23/11/2026: a lâmpada do topo (4º andar) entra na 5ª missão de Atos — lâmpada do farol (ver o rótulo da missão).'
 )
-places['templo_zeus']['mapa'] = 'Aprovado em 23/11/2026: local (quarteirão inteiro abaixo do Pátio dos Mineiros, à esquerda do mercado), nome Templo de Zeus e função (nascimento e renascimento dos jogadores). Aprovado em 25/11/2026: todos começam no Templo de Zeus (nascem e renascem ali); o Templo de Poseidon deixa de ser o início dos jogadores. O visual no mapa é Proposta.'
-places['centro_treinamento']['mapa'] = 'Aprovado em 23/11/2026: fica no quarteirão cinza vizinho ao sul do Templo de Zeus, entre o muro da montanha (oeste) e o mercado/Torre de Hermes (leste). Conteúdo a definir (o Vinicyus vai explicar depois); nada foi inventado.'
+places['templo_comum']['mapa'] = 'Aprovado em 23/11/2026: local (quarteirão inteiro abaixo do Pátio dos Mineiros, à esquerda do mercado) e função (nascimento e renascimento dos jogadores). Aprovado em 25/11/2026: todos começam neste templo (nascem e renascem ali); o Templo de Poseidon deixa de ser o início dos jogadores. Aprovado em 1/12/2026: é um templo comum, com o nome simples “Templo”; não é mais o Templo de Zeus. O visual no mapa é Proposta. O destino do deus Zeus não foi definido.'
+places['centro_treinamento']['mapa'] = 'Aprovado em 23/11/2026: fica no quarteirão cinza vizinho ao sul do Templo, entre o muro da montanha (oeste) e o mercado/Torre de Hermes (leste). Conteúdo a definir (o Vinicyus vai explicar depois); nada foi inventado.'
 places['expansao_sul']['mapa'] = 'Aprovado em 23/11/2026: a muralha sul foi empurrada para dentro da área verde de árvores atrás da Torre de Hermes/mercado, criando novos quarteirões a definir. O tamanho exato da expansão (cerca de 140 m) e o traçado (rua no lugar da muralha antiga, quarteirões alinhados às colunas da cidade, Portão sul e guaritas sudoeste/sudeste acompanhando o muro) são Proposta.'
 places['templo_artemis']['mapa'] = (
     'Aprovado em 23/11/2026: no quarteirão à direita do Centro de Guerreiros / Águia gigante, junto à muralha sul '

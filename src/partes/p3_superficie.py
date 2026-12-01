@@ -18,7 +18,7 @@ F(rect(-2500, 520, 3000, 552), 'areia', 'praia')
 F(rect(3, 455, XE-3, 552), 'areia', 'praia')
 F(rect(3, YS_MURO+3, XE-3, 455), 'grama', 'visao')
 LOTES = {'nw': (8, 345, 200, 428),
-         'sw': (8, 8, 200, 125),  # Centro de Treinamento (23/11/2026; conteúdo a definir). 'w' passou ao Templo de Zeus.
+         'sw': (8, 8, 200, 125),  # Centro de Treinamento (23/11/2026; conteúdo a definir). 'w' passou ao Templo (templo comum).
          # Expansão sul (23/11/2026, aprovada; tamanho e traçado: Proposta): uma faixa de quarteirões
          # 'a definir' alinhada às colunas da cidade, com rua leste–oeste no traçado da antiga muralha.
          # sul_w (8–200) e a parte oeste de sul_h (213–355) formam o Templo de Apolo (25/11/2026).
