@@ -1,0 +1,5 @@
+Mapa 3D da cidade inicial (ilustrativo)
+Abrir: dê dois cliques em index.html (funciona offline, sem chave de API).
+Se o navegador bloquear, rode nesta pasta: python3 -m http.server 8000  e abra http://localhost:8000
+Arquivos: index.html, app.js, data.js (geometria + textos da planilha), maplibre-gl.js/.css (MapLibre 4.7.1, licença em MAPLIBRE_LICENSE.txt)
+Regenerar dados a partir da planilha: python3 src/gerar_dados.py   |   Testar e gerar capturas: python3 src/testar.py

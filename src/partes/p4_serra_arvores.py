@@ -1,0 +1,220 @@
+# --- SERRA DO NOROESTE (aprovada 16/11/2026): uma cordilheira contínua, em terraços ---
+SERRA = Polygon([(-640, 575), (MTN_X, 575), (MTN_X, 470), (120, 446), (40, 436), (-10, 425), (-14, 300), (-20, 120),
+                 (-40, -40), (-110, -190), (-230, -300), (-420, -310), (-600, -200), (-680, 60), (-700, 350)])
+SERRA_P = prep(SERRA)
+RIDGE = LineString([(-80, 520), (-260, 380), (-330, 150), (-300, -80), (-380, -230)])
+def serra_h(x, y):
+    p = Point(x, y)
+    if not SERRA_P.contains(p): return 0.0
+    d = SERRA.exterior.distance(p)
+    base = min(1.0, d/150.0) ** 0.9
+    rd = RIDGE.distance(p)
+    ridge = math.exp(-(rd*rd)/(2*170*170))
+    n = (math.sin(x/53.0) + math.cos(y/47.0) + math.sin((x-y)/71.0) + 0.6*math.cos((x+2*y)/37.0)) / 3.6
+    return max(0.0, 110.0 * base * (0.30 + 0.70*ridge) * (0.78 + 0.32*n))
+STEP, CELL = 6.0, 9.0
+minx, miny, maxx, maxy = SERRA.bounds
+H = {}
+xs = [minx + CELL*(i+0.5) for i in range(int((maxx-minx)/CELL)+1)]
+ys = [miny + CELL*(j+0.5) for j in range(int((maxy-miny)/CELL)+1)]
+for x in xs:
+    for y in ys:
+        h = serra_h(x, y)
+        if h > 0: H[(x, y)] = h
+MAXL = int(max(H.values())/STEP) + 1
+SCOLS = ['#8c9a5a', '#86935a', '#8a8a5a', '#8b7f5c', '#86775a', '#7f7058', '#7a6c58', '#776b5c', '#7d7468', '#8a8278', '#9b958c', '#aea99f',
+         '#c2beb5', '#d6d3cc', '#e8e6e1', '#f4f3f0', '#fafaf8', '#ffffff', '#ffffff', '#ffffff']
+LEVELS = []
+for L_ in range(MAXL):
+    thr = 0.8 if L_ == 0 else L_*STEP
+    cells = [box(x-CELL/2, y-CELL/2, x+CELL/2, y+CELL/2) for (x, y), h in H.items() if h >= thr]
+    if not cells: break
+    g = unary_union(cells).buffer(6, quad_segs=2).buffer(-6, quad_segs=2)
+    if L_ == 0: g = g.union(SERRA.buffer(-3)).buffer(0)
+    g = g.intersection(SERRA).simplify(1.6)
+    g = unary_union([p for p in polys(g) if p.area > 120])
+    # Abre o corte da caverna (traçado proposta) em todos os terraços, para o interior ficar visível.
+    if 'CAVE_CUT' in globals() and CAVE_CUT is not None:
+        g = g.difference(CAVE_CUT).buffer(0)
+        pecas = [p for p in polys(g) if p.area > 80]
+        g = unary_union(pecas) if pecas else g
+    # Só os terraços de cima no recorte da parede de gelo e do altar (evita engolir o gelo).
+    if L_ * STEP >= 90 and 'SUBIDA_GELO_CUT' in globals() and SUBIDA_GELO_CUT is not None:
+        g = g.difference(SUBIDA_GELO_CUT).buffer(0)
+        pecas = [p for p in polys(g) if p.area > 80]
+        g = unary_union(pecas) if pecas else g
+    if L_ * STEP >= 6 and 'SUBIDA_ENTRADA_MAR_CUT' in globals() and SUBIDA_ENTRADA_MAR_CUT is not None:
+        g = g.difference(SUBIDA_ENTRADA_MAR_CUT).buffer(0)
+        pecas = [p for p in polys(g) if p.area > 80]
+        g = unary_union(pecas) if pecas else g
+    # Salão: recorte local (não entra no CAVE_CUT) em todos os terraços a partir de 6 m, para o interior ficar visível no mapa, como as outras cavernas.
+    if L_ * STEP >= 6 and 'SUBIDA_SALAO_MAR_CUT' in globals() and SUBIDA_SALAO_MAR_CUT is not None:
+        g = g.difference(SUBIDA_SALAO_MAR_CUT).buffer(0)
+        pecas = [p for p in polys(g) if p.area > 80]
+        g = unary_union(pecas) if pecas else g
+    if L_ * STEP >= 6 and 'SUBIDA_ESTATUA_CORUJA_CUT' in globals() and SUBIDA_ESTATUA_CORUJA_CUT is not None:
+        g = g.difference(SUBIDA_ESTATUA_CORUJA_CUT).buffer(0)
+        pecas = [p for p in polys(g) if p.area > 80]
+        g = unary_union(pecas) if pecas else g
+    # Caminho entre rochedos (aprovado 23/11/2026; traçado proposta): recorte em todos os terraços
+    # para o cânion ficar visível, como as outras cavernas. Não entra no CAVE_CUT.
+    if 'CAMINHO_ROCHEDO_CUT' in globals() and CAMINHO_ROCHEDO_CUT is not None:
+        g = g.difference(CAMINHO_ROCHEDO_CUT).buffer(0)
+        pecas = [p for p in polys(g) if p.area > 80]
+        g = unary_union(pecas) if pecas else g
+    LEVELS.append(g)
+    SG(g, L_*STEP, (L_+1)*STEP, SCOLS[min(L_, len(SCOLS)-1)], 'montanha', 'montanha')
+print('serra níveis', len(LEVELS), 'pico', round(max(H.values()), 1), 'peças nível 0', len(polys(LEVELS[0])))
+LEVELS_P = [prep(g) for g in LEVELS]
+def serra_level(x, y):
+    p = Point(x, y); lv = -1
+    for i, gp in enumerate(LEVELS_P):
+        if gp.contains(p): lv = i
+        else: break
+    return lv
+
+# --- árvores ---
+blocked = [(mx0-4, my0-4, mx1+4, my1+10), (bx0-12, by0-20, bx1+12, by1+12), (216, 10, 498, 108),  # Torre de Hermes (quarteirão atrás do mercado)
+           (PX0-4, RY0-4, 3000, RY1+4), (NX0-4, -3000, NX1+4, 476), (490, 214, 582, 306), (PX0-4, RY1, PX1+4, 480), (PX0-20, 455, PX1+20, 900),
+           (-24, YS_MURO-24, 24, YS_MURO+24), (-24, YS_MURO-24, 24, MTN_Y+24), (XE-24, YS_MURO-24, XE+24, YS_MURO+24), (XE-24, YN_MURO_E-24, XE+24, YN_MURO_E+24), (LX0-8, LY0-14, LX1+8, LY1+8), (LX0-30, LY0-30, LX0+40, LY0+6), (590, 280, 640, 360), (MTN_X-24, YN_MURO_W-24, MTN_X+24, YN_MURO_W+24), (150, YN_MURO_W-24, 190, YN_MURO_W+24), (-8, YS_MURO-8, XE+8, YS_MURO+8), (-8, YS_MURO-8, 8, MTN_Y+5), (XE-8, YS_MURO-8, XE+8, YN_MURO_E+8),
+           (MTN_X-8, YN_MURO_W-8, PX0+12, YN_MURO_W+8), (PX1, YN_MURO-8, X_JOG+8, YN_MURO+8), (X_JOG-8, YN_MURO-8, X_JOG+8, YN_MURO_E+8), (X_JOG-8, YN_MURO_E-8, XE+8, YN_MURO_E+8),
+           (400, 455, 500, 610), (1070, 520, 1260, 750), (203, 109, 520, 121),
+           (580, 8, 662, 236), (680, 8, 793, 236),  # Centro de Guerreiros ampliado (23/11/2026)
+           (793, 8, 905, 236),  # Templo de Ártemis (23/11/2026; forma proposta)
+           (8, -132, 355, -7),  # Templo de Apolo (25/11/2026)
+           (8, 140, 200, 330),  # Templo de Zeus (23/11/2026; visual proposta)
+           (-210, 418, 196, 535)]  # caverna da boca da montanha (traçado proposta; descida longa + entrada + corredores)
+for x, y in SUB: blocked.append((x-8, y-8, x+8, y+8))
+for v in LOTES.values(): blocked.append(v)
+def ok(x, y, r):
+    for a, b, c, d in blocked:
+        if a-r < x < c+r and b-r < y < d+r: return False
+    if 'SUBIDA_BLOCK_P' in dir() and SUBIDA_BLOCK_P.intersects(Point(x, y).buffer(r)):
+        return False
+    return True
+def tree(x, y, kind, z=0.0):
+    if kind == 'cipreste':
+        h = random.uniform(10, 16); r = random.uniform(1.4, 2.0)
+        c = random.choice(['#2e5a34', '#335f37', '#29502f'])
+        S(circ(x, y, r, 7, random.random()), z, z+h*0.75, c, 'arvores', 'arvore')
+        S(circ(x, y, r*0.6, 7), z+h*0.75, z+h, c, 'arvores', 'arvore')
+    elif kind == 'pinheiro':
+        c = random.choice(['#2f5130', '#36593a', '#2a4a2c'])
+        S(circ(x, y, 0.5, 5), z, z+3, '#5f4732', 'arvores', 'arvore')
+        for i, rr in enumerate((4.2, 3.2, 2.0)): S(circ(x, y, rr, 7, random.random()), z+3+i*2.6, z+5.6+i*2.6, c, 'arvores', 'arvore')
+    elif kind == 'oliveira':
+        S(circ(x, y, 0.55, 5), z, z+2.2, '#6d553a', 'arvores', 'arvore')
+        r = random.uniform(2.8, 4.2); c = random.choice(['#7f9156', '#8a9a5f', '#73884f'])
+        S(blob(x, y, r, r*0.9, n=9, j=0.2, seed=int(x*7+y*3)), z+2.2, z+4.8, c, 'arvores', 'arvore')
+        S(blob(x+0.6, y+0.4, r*0.6, r*0.55, n=8, j=0.2, seed=int(x*5+y)), z+4.8, z+6.0, c, 'arvores', 'arvore')
+    else:
+        S(circ(x, y, 0.5, 5), 0, 2.2, '#6d553a', 'kerasi', 'kerasi')
+        S(blob(x, y, 2.8, 2.6, n=9, j=0.15, seed=int(x+y)), 2.2, 5.0, '#4f8a3a', 'kerasi', 'kerasi')
+        for dx, dy in ((1.6, 0.8), (-1.4, 1.2), (0.3, -1.7), (-0.9, -1.0), (1.1, -0.6), (0.0, 1.8)): S(circ(x+dx, y+dy, 0.75, 6), 4.6, 5.8, '#e0142a', 'kerasi', 'kerasi')
+def tline(pts):
+    for x, y in pts:
+        if ok(x, y, 1.5) and not SERRA_P.contains(Point(x, y)): tree(x, y, 'cipreste')
+tline([(x, 292) for x in range(270, 500, 14)])
+tline([(505, y) for y in range(300, 452, 14)] + [(567, y) for y in range(300, 452, 14)])
+tline([(505, y) for y in range(int(YS_MURO+12), 226, 14)] + [(567, y) for y in range(int(YS_MURO+12), 226, 14)])
+tline([(205, y) for y in range(292, 440, 13)] + [(266, y) for y in range(296, 450, 13)])
+placed = tries = 0
+while placed < 380 and tries < 60000:
+    tries += 1
+    x, y = random.uniform(10, XE-10), random.uniform(10, 450)
+    if ok(x, y, 4) and not SERRA_P.contains(Point(x, y)): tree(x, y, random.choice(['oliveira', 'oliveira', 'cipreste'])); placed += 1
+# --- ÁRVORES DE KERÁSI (aprovado 16/11/2026): pelo menos uma em cada esquina / cruzamento, calculado das ruas ---
+RUAS = [('h', PX0, RY0, XE-8, RY1), ('v', NX0, YS_MURO+8, NX1, 470), ('v', PX0, RY1, PX1, 476), ('h', 205, 112, 505, 118), ('h', NX0, -7, NX1, 8)]
+for lado_, k_ in LENT:
+    if lado_ == 's': RUAS.append(('v', LX0+k_*LC+2, RY1, LX0+(k_+1)*LC-2, LY0))
+    else: RUAS.append(('h', NX1, LY0+k_*LC+2, LX0, LY0+(k_+1)*LC-2))
+def na_rua(x, y, m=1.5):
+    if math.hypot(x-536, y-260) < 44+m: return True
+    return any(a-m < x < c+m and b-m < y < d+m for _, a, b, c, d in RUAS)
+KER_BLOCK = [bx for bx in blocked if not (bx[0] <= LX0 and bx[2] >= LX1) and tuple(bx) not in ((490, 214, 582, 306), (PX0-4, RY0-4, 3000, RY1+4), (NX0-4, -3000, NX1+4, 476), (PX0-4, RY1, PX1+4, 480))]
+def ok_k(x, y):
+    if na_rua(x, y) or SERRA_P.contains(Point(x, y)): return False
+    if not dentro_da_muralha(x, y, 6): return False
+    if LX0-3 < x < LX1+3 and LY0-3 < y < LY1+3: return False
+    return all(not (a-2 < x < c+2 and b-2 < y < d+2) for a, b, c, d in KER_BLOCK)
+INTERS = []
+for i, (o1, a1, b1, c1, d1) in enumerate(RUAS):
+    for o2, a2, b2, c2, d2 in RUAS[i+1:]:
+        if o1 == o2: continue
+        x0, y0, x1, y1 = max(a1, a2)-0.5, max(b1, b2)-0.5, min(c1, c2)+0.5, min(d1, d2)+0.5
+        if x0 <= x1 and y0 <= y1: INTERS.append((x0+0.5, y0+0.5, x1-0.5, y1-0.5))
+KERASI = []
+def plant(x, y):
+    tree(x, y, 'kerasi'); KERASI.append((round(x, 1), round(y, 1)))
+for (x0, y0, x1, y1) in INTERS:
+    cx_, cy_ = (x0+x1)/2, (y0+y1)/2
+    if math.hypot(cx_-536, cy_-260) < 50:   # trevo redondo: esquinas = 4 diagonais fora do círculo
+        cands = [(536+r_*math.cos(a), 260+r_*math.sin(a)) for a in (math.pi/4, 3*math.pi/4, 5*math.pi/4, 7*math.pi/4) for r_ in (50, 56, 62)]
+        cands = [c for i_, c in enumerate(cands) if ok_k(*c) and not any(math.hypot(c[0]-e[0], c[1]-e[1]) < 10 for e in cands[:i_] if ok_k(*e))]
+    else:
+        cands = [(x_+sx*5, y_+sy*5) for x_, sx in ((x0, -1), (x1, 1)) for y_, sy in ((y0, -1), (y1, 1))]
+    n = 0
+    for (x, y) in cands:
+        if ok_k(x, y): plant(x, y); n += 1
+    rr = 7
+    while n == 0 and rr < 30:   # garante ao menos uma
+        for a in range(16):
+            x, y = cx_+(abs(x1-x0)/2+rr)*math.cos(a*math.pi/8), cy_+(abs(y1-y0)/2+rr)*math.sin(a*math.pi/8)
+            if ok_k(x, y): plant(x, y); n += 1; break
+        rr += 3
+    assert n > 0, ('esquina sem Kerási', x0, y0)
+def perto(x, y, d=9): return any(math.hypot(x-a, y-b) < d for a, b in KERASI)
+def plant_near(cx_, cy_, r0=5, r1=40):
+    rr = r0
+    while rr <= r1:
+        for a in range(16):
+            x, y = cx_+rr*math.cos(a*math.pi/8), cy_+rr*math.sin(a*math.pi/8)
+            if ok_k(x, y) and not perto(x, y, 6): plant(x, y); return True
+        rr += 3
+    return False
+# pontas de rua e portões (todos)
+PONTAS = []
+for o, a, b, c, d in RUAS:
+    PONTAS += [(a, (b+d)/2), (c, (b+d)/2)] if o == 'h' else [((a+c)/2, b), ((a+c)/2, d)]
+GATES = [((NX0+NX1)/2, YS_MURO+20), (XE, (RY0+RY1)/2), ((PX0+PX1)/2, YN_MURO-20), ((NX0+NX1)/2, YN_MURO-20)]
+for (x, y) in PONTAS + GATES:
+    if not dentro_da_muralha(x, y, 6):
+        continue
+    assert plant_near(x, y, 6, 50), ('ponta/portão sem Kerási', x, y)
+# ao longo das ruas, a cada ~30 m, lados alternados
+for o, a, b, c, d in RUAS:
+    L_ = (c-a) if o == 'h' else (d-b)
+    for k_ in range(int(L_ // 30) + 1):
+        s = (a if o == 'h' else b) + 15 + k_*30
+        side = 1 if k_ % 2 == 0 else -1
+        for sd in (side, -side):
+            x, y = (s, ((d if sd > 0 else b) + sd*5)) if o == 'h' else (((c if sd > 0 else a) + sd*5), s)
+            if ok_k(x, y) and not perto(x, y): plant(x, y); break
+# praças e áreas verdes: grupinhos espalhados (oeste, centro, leste, praia/píer)
+random.seed(1611)
+for (cx_, cy_) in [(536, 260), (300, 470), (250, 500), (640, 300), (760, 300), (880, 300), (1060, 300), (1120, 120), (700, 400), (950, 420), (450, 470), (150, 470), (230, 200), (600, 30), (1000, 30), (380, 200)]:
+    n = 0
+    for _ in range(40):
+        if n >= 3: break
+        x, y = cx_+random.uniform(-14, 14), cy_+random.uniform(-14, 14)
+        if (ok_k(x, y) or (cx_, cy_) == (536, 260) and math.hypot(x-536, y-260) < 13) and not perto(x, y, 7): plant(x, y); n += 1
+KER_GATES = GATES
+print('Kerási: esquinas', len(INTERS), 'árvores', len(KERASI))
+placed = tries = 0
+while placed < 4300 and tries < 300000:
+    tries += 1
+    x, y = random.uniform(-650, XE+700), random.uniform(-600, 515)
+    if -14 < x < XE+14 and YS_MURO-14 < y < 566: continue
+    if not ok(x, y, 4) or SERRA_P.contains(Point(x, y)): continue
+    if (math.sin(x/70)+math.cos(y/55)+math.sin((x+y)/90)) < -0.2 and random.random() < 0.75: continue
+    tree(x, y, 'oliveira' if random.random() < 0.55 else 'cipreste'); placed += 1
+# pinheiros nas encostas da serra (em cima do terraço)
+placed = tries = 0
+while placed < 700 and tries < 60000:
+    tries += 1
+    x, y = random.uniform(minx, maxx), random.uniform(miny, maxy)
+    if x > -18 and y < 440: continue
+    lv = serra_level(x, y)
+    if lv < 0 or lv > 8: continue
+    if serra_level(x+5, y) != lv or serra_level(x-5, y) != lv or serra_level(x, y+5) != lv or serra_level(x, y-5) != lv: continue
+    tree(x, y, 'pinheiro' if lv >= 2 else random.choice(['pinheiro', 'oliveira']), z=(lv+1)*STEP); placed += 1

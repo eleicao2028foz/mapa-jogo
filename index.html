@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cidade inicial — mapa 3D</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<div id="map"></div>
+<div id="rosa" title="Apontar para o norte"><span>N▲</span></div>
+
+<div id="painel">
+ <div class="ph"><div><h1>Cidade inicial</h1><div class="sub">Mapa 3D ilustrativo · v3 (16/11/2026)</div></div><button id="bmin" title="Recolher">–</button></div>
+ <div id="pcorpo">
+ <div class="btns"><button id="b3d" class="on">3D</button><button id="b2d">2D (de cima)</button><button id="bgir">Girar</button></div>
+ <div class="btns"><button id="btemplo">Templo</button><button id="blab">Labirinto</button><button id="bserra">Serra</button></div>
+ <div class="btns"><a id="bzip" class="bzip" href="https://eleicao2028foz.github.io/mapa-jogo/mapa3d.zip" download="mapa3d.zip">Baixar mapa (zip)</a></div>
+ <details open><summary>Camadas</summary>
+ <label class="ck"><input type="checkbox" data-l="predios" checked> Prédios e templo</label>
+ <label class="ck"><input type="checkbox" data-l="muros" checked> Muralhas</label>
+ <label class="ck"><input type="checkbox" data-l="arvores" checked> Árvores</label>
+ <label class="ck"><input type="checkbox" data-l="kerasi" checked> Kerási</label>
+ <label class="ck"><input type="checkbox" data-l="labirinto" checked> Labirinto de Dédalo</label>
+ <label class="ck"><input type="checkbox" data-l="montanha" checked> Serra (montanha)</label>
+ <label class="ck"><input type="checkbox" data-l="subsolo" checked> Entradas do subsolo (proposta)</label>
+ <label class="ck"><input type="checkbox" data-l="lote" checked> Áreas a definir</label>
+ <label class="ck"><input type="checkbox" data-l="rotulos" checked> Rótulos</label>
+ <label class="ck"><input type="checkbox" data-l="npcs" checked> NPCs e missões</label>
+ </details>
+ <details><summary>Legenda</summary>
+ <div class="leg"><span class="st ok">Aprovado</span> decidido na planilha</div>
+ <div class="leg"><span class="st parcial">Parcial</span> aprovado com ressalva</div>
+ <div class="leg"><span class="st prop">Proposta</span> sugestão, não aprovada</div>
+ <div class="leg"><span class="st def">A definir</span> lote neutro, sem conteúdo</div>
+ <div class="leg"><span class="sw" style="background:#f3eee2"></span>Mármore · <span class="sw" style="background:#c4643c"></span>telhado · <span class="sw" style="background:#d9b343"></span>dourado</div>
+ <div class="leg"><span class="sw" style="background:#8f8676"></span>Muralhas · <span class="sw" style="background:#e9d49c"></span>praia</div>
+ <div class="leg"><span class="sw" style="background:#c7c3b8"></span>Área a definir · <span class="sw" style="background:#2a2622"></span>subsolo</div>
+ <div class="leg"><span class="sw" style="background:#ead2a6;border:2px dashed #c8662a"></span>Caminho proposto</div>
+ <div class="leg"><span class="sw" style="background:#c8283a"></span>Árvore de Kerási (toda esquina · colha 2 a 4)</div>
+ <div class="leg"><span class="mk">!</span>Missão (clique para ver)</div>
+ </details>
+ <details><summary>Aprovado × proposta</summary>
+ <ul class="lst">
+  <li><span class="st ok">Aprovado</span>Templo de Poseidon no mar, sobre um píer ao norte da praia (início dos jogadores)</li>
+  <li><span class="st ok">Aprovado</span>Serra contínua no noroeste</li>
+  <li><span class="st ok">Aprovado</span>Cidade expandida para o leste (muralha e Portão leste)</li>
+  <li><span class="st ok">Aprovado</span>Guaritas grandes nos cantos da muralha</li>
+  <li><span class="st ok">Aprovado</span>Labirinto de Dédalo de cerca viva a leste, com andar no subsolo; monstros Arachnídion e Hera Viva</li>
+  <li><span class="st ok">Aprovado</span>Mercado com tendas (Émporos, Chalkeús, Allaxos para a rua; Atos no corredor; Bíblos no mercado; Kápelos e Paladino, vendedor de flechas, na lateral direita, fora da pista principal)</li>
+  <li><span class="st ok">Aprovado</span>Biblioteca ao norte dos comerciantes; Torre de Hermes ao sul, ocupando todo o quarteirão atrás do mercado (forma detalhada ainda a bolar; desenho ilustrativo)</li>
+  <li><span class="st ok">Aprovado</span>Praia, porto e farol FORA dos muros (entre a muralha norte recuada e o mar); farol numa faixa de terra com colina no canto leste da praia; portões norte (píer e porto), sul e leste</li>
+  <li><span class="st ok">Aprovado</span>Salão de gavetas no Centro de Guerreiros (50 itens, 40 personagens; gavetas que abrem sozinhas), museu no 2º andar (conceito; itens futuros), estátuas de monstros no 3º andar (conceito; quais monstros ficam pendentes) e águia gigante (NPC) no 4º andar afunilado (nome, destinos e custo pendentes)</li>
+  <li><span class="st ok">Aprovado</span>Lithos e Superlithos também na boca (entrada) da montanha, na descida longa e (o Superlithos) nos corredores de mina; continuam nos locais atuais. Quantidade e grupos pendentes</li>
+  <li><span class="st parcial">Parcial</span>Descida longa até a Grande Entrada Esculpida (nome provisório; interior pendente). No meio, o salão do Lithobras (vida 80, defesa 5, XP 60, velocidade 150, arremesso a 4 quadrados; também nos corredores). Loot: 2..15 dracmas, Bota Hóplon (armadura 1; só drop, não é forjada) e Braço de pedra (nome provisório). Trilhos da boca ao salão. No fim do corredor mais profundo: monólito de pedra esculpida (Level 6; o jogador encontra e clica; entrega a Clava Rópalon, ataque 11, 38 oz, 10% de atordoar 1 s, uma vez por personagem; abaixo do Level 6: “Volte quando for mais forte.”) e porta inquebrável de metal (fechada por enquanto, sem nada atrás; ideia futura, não pendência). Traçado: Proposta</li>
+  <li><span class="st parcial">Parcial</span>Subida da montanha: trilha um pouco longa até os pontos mais altos, com árvores, pedras, grama e Hera Viva; no início, Karkinos e Arachnídions; pelo menos 6 vertentes (uma leva ao mar, contornando a montanha pela beirada alta, com Glaux e, no fim, uma entrada de caverna mediana à beira-mar, que dá para um salão com 3 Megaglaux e, depois do salão, para uma estátua de coruja no fundo da caverna, na parede do fundo (local confirmado; o restante do interior está em aberto); as outras continuam sem saída, com Arachnos perto das árvores); no fim da trilha principal, local verde no alto (conteúdo além da paisagem em aberto). Arachnos: ataque mágico 20, 25% de envenenar, combo 20/20/40 (total 100); loot 5 a 15 dracmas e presas. Vida 55, defesa 3, armadura 1 e XP 55 aprovados. Velocidade 160 aprovada. Poder 2 e a Presa de Arachnos (1..2, 20%, 0,2 oz) são Proposta. Quantidades e traçado: Proposta. No fim da trilha: parede de gelo cercada de rochas (por enquanto não quebra; ideia futura, não pendência) e, ao lado, altar de pedra coberto de neve (quest; não é baú; entrega as Luvas Cheirís no nível 6). Posição da parede e do altar: Proposta. Frase da trava abaixo do 6: Proposta. O personagem tem um espaço de equipamento para Luvas (aprovado); as Luvas Cheirís se equipam nele (a posição na tela, se for desenhada, fica como Proposta). Luvas Cheirís: armadura 1, 8 oz, Qualquer, sem set; evitam o veneno dos Punhais Arachnos e da Faca Arachnos no jogador. Punhais Arachnos (somente Knight, forja no Chalkeús): ataque 11, 30 oz, duas mãos; ataques 25% mais rápidos; 20% de envenenar (4 / 2 s / 10 s). Faca Arachnos (somente Paladino, forja no Chalkeús): faca de arremesso, alcance 6 quadrados, ataque 11; vem em pilha e volta para a mão; 20% de envenenar (4 / 2 s / 10 s, sem acumular); 6 Presas + 2 Braços + 10 Cipós rendem 10 facas; 1 mão, 3 oz por faca, descrição “Faca leve de presa escura, equilibrada para voar e voltar à mão.” Talismã Arachnos (pedra mágica especial do Mago, troca no Allaxos, não forja no Chalkeús): 6 Presas + 2 Gotas de Sophía + 5 Pedras = 1; encaixa na varinha (fica verde e escorrendo veneno); a varinha mantém o dano normal e ganha 20% de envenenar (4 / 2 s / 10 s, sem acumular); no máximo 30 ataques; 2 oz; descrição “Talismã verde de pedra lavrada que, preso à varinha, escorre veneno a cada feitiço.” Proposta (sem objeção): quando os 30 ataques acabam, o talismã some e a varinha volta ao normal. Pendente: se pode ser retirado da varinha. Sem as luvas, o jogador toma 5 de veneno por segundo com os punhais, com a faca ou com o talismã</li>
+  <li><span class="st ok">Aprovado</span>Centro de Guerreiros ocupa pelo menos o quarteirão abaixo da Águia e a metade esquerda do quarteirão grande à direita (entre a rua do labirinto e a muralha sul); a Águia permanece; a forma das alas é ilustrativa</li>
+  <li><span class="st ok">Aprovado</span>Muro de pedra fecha a rampa escura da encosta da montanha, com uma fenda estreita (entrada dos jogadores) e um caminho entre rochedos de pelo menos 50 m, sem monstros, até a boca; o traçado é ilustrativo</li>
+  <li><span class="st ok">Aprovado</span>Pátio dos Mineiros no quarteirão vazio em frente ao muro da fenda, entre a guarita oeste e a ponte: só cenário (trilhos ao lado da fenda, carrinhos, galpão, balança, forno, caixotes, picaretas, lampiões). Sem NPC e sem função. Disposição ilustrativa.</li>
+  <li><span class="st prop">Proposta</span>Caminho do píer até os comerciantes (tracejado)</li>
+  <li><span class="st prop">Proposta</span>Posições das 6 entradas e todo o layout do subsolo</li>
+  <li><span class="st prop">Proposta</span>O traçado dos dois labirintos</li>
+  <li><span class="st prop">Proposta</span>Aparência dos prédios, píer, relevo da serra, árvores e pontos de Pedras</li>
+  <li><span class="st def">A definir</span>Lotes cinzas (inclusive o antigo lugar do templo) e o lado de fora</li>
+ </ul></details>
+ <div class="sub" style="margin-top:8px">Clique num local para ver a descrição da planilha. Botão direito (ou Ctrl) + arrastar gira e inclina.</div>
+ </div>
+</div>
+
+<div id="subbar" hidden>
+ <b>Subsolo</b><span class="st prop">Layout proposta</span>
+ <button data-andar="-1" class="on">−1 Esgoto</button><button data-andar="-2">−2 Catacumbas</button><button data-andar="-3">−3 Templo de Hades</button><button data-andar="-4">Labirinto −1</button><button data-andar="-5">−5 Esconderijo</button>
+ <button id="bvoltar" class="volta">Voltar à superfície</button>
+</div>
+
+<aside id="side" hidden><div class="sh"><h2 id="stit">Códex</h2><button id="sclose" title="Fechar">×</button></div><div id="sfiltro"></div><div id="sbody"></div></aside>
+
+<nav id="hud" aria-label="Códex do jogo">
+ <div class="hud-in">
+  <div class="tab"><div class="title">Códex</div><div class="sub">Cidade inicial</div></div>
+  <div class="vdiv"></div>
+  <div class="hbtns" id="hbtns"></div>
+ </div>
+</nav>
+<script src="maplibre-gl.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
