@@ -2,8 +2,11 @@
 # Lote le2: (915, 8, 1162, 222), a leste do Templo de Ártemis.
 # Local: APROVADO (pedido do Vinicyus para criar o templo neste lote).
 # Visual: PROPOSTA (templo grego monumental, rainha do Olimpo).
-# Missão/provação: a definir pelo Vinicyus (não bolar). Sem NPC nem monstros novos.
-# Ensinará Impetus (Mago) e Ictus (Knight e Paladino) no nível 10.
+# Missão/provação: APROVADA em 1/12/2026 (definição do Vinicyus, não é proposta).
+# Salão com colunas gigantes; estátua de Hera no meio. Dois jogadores próximos (até 1 m)
+# clicam na estátua e ganham Impetus (Mago) ou Ictus (Knight/Paladino). 1 ou 3+: fogo pela base.
+# A ideia do laser pelo olho foi descartada. Sem NPC nem monstros novos.
+
 # Entradas cerimoniais: sul (rua leste–oeste) e oeste (alameda rumo a Ártemis);
 # passagem menor ao norte, para não fechar o recinto.
 
@@ -229,13 +232,13 @@ S(rect(CX - DOOR / 2 - 1.2, CY0, CX + DOOR / 2 + 1.2, CY0 + WT2), 16.4, 21.0, HE
 S(rect(CX0 + WT2, CY0 + 8, CX0 + WT2 + 0.35, CY1 - 4), 8.0, 10.2, HERA_BLUE, 'predios', P)
 S(rect(CX1 - WT2 - 0.35, CY0 + 8, CX1 - WT2, CY1 - 4), 8.0, 10.2, HERA_BLUE, 'predios', P)
 
-# colunas internas do salão (duas fileiras leves)
-for x in (CX - 10, CX + 10):
-    for y in (128, 142, 156):
-        col_hera(x, y, 2.28, 16.5, r=1.15)
+# colunas gigantes internas do salão (duas fileiras, deixando o meio livre para a estátua)
+for x in (CX - 11.5, CX + 11.5):
+    for y in (122.0, 166.0):
+        col_hera(x, y, 2.28, 18.8, r=1.55)
 
-# --- estátua monumental de Hera sentada no trono (fundo norte da cela) ---
-TX, TY = CX, 168.5
+# --- estátua monumental de Hera sentada no trono, NO MEIO do salão (definição dele) ---
+TX, TY = CX, 144.0
 # degrau do plinto
 S(rect(TX - 9, TY - 6.5, TX + 9, TY + 6.2), 2.28, 3.1, HERA_STONE, 'predios', P)
 S(rect(TX - 8.2, TY - 5.7, TX + 8.2, TY + 5.4), 3.1, 3.5, HERA_GOLD, 'predios', P)
@@ -258,8 +261,13 @@ pavao(TX + 11.5, TY - 0.5, frente=1)
 # braseiros do salão
 braseiro(CX - 14, 120, z0=2.28)
 braseiro(CX + 14, 120, z0=2.28)
-braseiro(CX - 14, 160, z0=2.28)
-braseiro(CX + 14, 160, z0=2.28)
+braseiro(CX - 14, 168, z0=2.28)
+braseiro(CX + 14, 168, z0=2.28)
+# lançadores de fogo pela BASE da estátua (visual da rajada aprovada; NÃO é laser pelo olho)
+for ang in (0.4, 1.2, 2.0, 2.8, 3.6, 4.4, 5.2, 6.0):
+    lx, ly = TX + math.cos(ang) * 8.6, TY + math.sin(ang) * 6.4
+    S(circ(lx, ly, 0.55, 8), 3.5, 4.3, HERA_GOLD, 'predios', P)
+    S(circ(lx, ly, 0.35, 6), 4.3, 5.4, HERA_FIRE, 'predios', P)
 
 # --- alameda oeste com estátuas decorativas (sem nome / não são NPC) ---
 for i, y in enumerate((108.5, 115.0, 121.5)):
@@ -269,24 +277,97 @@ for x in (940, 972):
     braseiro(x, 107)
     braseiro(x, 123)
 
-# --- jardim: romãzeiras, lírios, pavões ao ar livre ---
+# --- jardim melhorado (visual Proposta): caminhos, canteiros, mesinhas, bancos, flores, lanternas ---
+# caminhos laterais e ao norte (não atravessam o templo)
+F(rect(968, 40, 984, 210), 'caminho', P)
+F(rect(1093, 40, 1109, 210), 'caminho', P)
+F(rect(968, 188, 1109, 200), 'caminho', P)
+F(rect(1006, 28, 1071, 40), 'caminho', P)
+
+def canteiro(x0, y0, x1, y1):
+    S(rect(x0, y0, x1, y1), 0, 0.32, HERA_STONE, 'predios', P)
+    F(rect(x0 + 0.45, y0 + 0.45, x1 - 0.45, y1 - 0.45), 'grama', P)
+
+def mesinha(x, y):
+    S(circ(x, y, 0.7, 8), 0, 0.55, HERA_STONE, 'predios', P)
+    S(circ(x, y, 1.45, 8), 0.55, 0.85, HERA_WHITE, 'predios', P)
+    S(circ(x, y, 1.55, 8), 0.85, 1.0, HERA_GOLD, 'predios', P)
+
+def banco(x, y, horiz=True):
+    if horiz:
+        S(rect(x - 3.5, y - 0.7, x + 3.5, y + 0.7), 0, 0.7, HERA_WHITE, 'predios', P)
+        S(rect(x - 3.5, y - 0.7, x - 2.9, y + 0.7), 0.7, 1.15, HERA_GOLD, 'predios', P)
+        S(rect(x + 2.9, y - 0.7, x + 3.5, y + 0.7), 0.7, 1.15, HERA_GOLD, 'predios', P)
+    else:
+        S(rect(x - 0.7, y - 3.5, x + 0.7, y + 3.5), 0, 0.7, HERA_WHITE, 'predios', P)
+        S(rect(x - 0.7, y - 3.5, x + 0.7, y - 2.9), 0.7, 1.15, HERA_GOLD, 'predios', P)
+        S(rect(x - 0.7, y + 2.9, x + 0.7, y + 3.5), 0.7, 1.15, HERA_GOLD, 'predios', P)
+
+def lanterna(x, y):
+    S(circ(x, y, 0.28, 6), 0, 2.5, HERA_STONE, 'predios', P)
+    S(circ(x, y, 0.22, 6), 2.5, 2.85, HERA_GOLD, 'predios', P)
+    S(circ(x, y, 0.5, 8), 2.85, 3.15, HERA_GOLD, 'predios', P)
+    S(circ(x, y, 0.32, 6), 3.15, 4.0, HERA_FIRE, 'predios', P)
+
 for i, (x, y) in enumerate((
         (960, 50), (972, 70), (960, 200), (980, 208),
         (1116, 50), (1104, 70), (1116, 200), (1096, 208),
         (1000, 204), (1077, 204),
 )):
     romazeira(x, y, seed=20 + i)
+
+# canteiros
+for boxc in (
+        (938, 40, 962, 62), (938, 168, 962, 190),
+        (1135, 40, 1155, 62), (1135, 168, 1155, 190),
+        (1010, 202, 1068, 214),
+):
+    canteiro(*boxc)
+
+# mais flores (lírios e romãs baixas nos canteiros e beiras)
 for x, y in (
         (994, 50), (1004, 54), (1080, 50), (1070, 54),
-        (994, 88), (1080, 88),
-        (948, 150), (1128, 150),
+        (994, 88), (1080, 88), (948, 150), (1128, 150),
+        (946, 46), (954, 50), (946, 56),
+        (1140, 46), (1148, 50), (1140, 56),
+        (946, 174), (954, 178), (946, 184),
+        (1140, 174), (1148, 178), (1140, 184),
+        (1018, 206), (1030, 210), (1042, 206), (1054, 210), (1064, 206),
+        (976, 48), (976, 90), (1101, 48), (1101, 90),
+        (976, 130), (1101, 130), (976, 170), (1101, 170),
 ):
     lirio(x, y)
+
 pavao(970, 175, frente=-1)
 pavao(1108, 175, frente=-1)
 
-# bancos baixos de mármore no jardim (decorativos)
-for x, y in ((980, 150), (1097, 150)):
-    S(rect(x - 3.5, y - 0.7, x + 3.5, y + 0.7), 0, 0.7, HERA_WHITE, 'predios', P)
-    S(rect(x - 3.5, y - 0.7, x - 2.9, y + 0.7), 0.7, 1.15, HERA_GOLD, 'predios', P)
-    S(rect(x + 2.9, y - 0.7, x + 3.5, y + 0.7), 0.7, 1.15, HERA_GOLD, 'predios', P)
+# bancos + mesinhas (grupos de jardim)
+for x, y in ((980, 150), (1097, 150), (980, 55), (1097, 55), (1038.5, 205)):
+    banco(x, y, horiz=True)
+    mesinha(x + (6.5 if x < 1040 else -6.5), y)
+banco(948, 130, horiz=False)
+banco(1128, 130, horiz=False)
+mesinha(948, 138)
+mesinha(1128, 138)
+
+# lanternas ao longo dos caminhos e da alameda
+for x, y in (
+        (968, 45), (984, 45), (968, 85), (984, 85), (968, 125), (984, 125),
+        (968, 165), (984, 165), (968, 205), (984, 205),
+        (1093, 45), (1109, 45), (1093, 85), (1109, 85), (1093, 125), (1109, 125),
+        (1093, 165), (1109, 165), (1093, 205), (1109, 205),
+        (1012, 34), (1064, 34),
+        (940, 100), (972, 100),
+):
+    lanterna(x, y)
+
+# --- barreiras de nível nos vãos (entrada; valor 10 é Proposta) ---
+# sul
+S(rect(CX - GATE_S / 2 + 1.2, WY0 + 0.15, CX + GATE_S / 2 - 1.2, WY0 + WT - 0.15), 0, 7.5, '#5b4cff', 'predios', 'entrada_templo_hera')
+S(rect(CX - GATE_S / 2 + 1.2, WY0 + 0.15, CX + GATE_S / 2 - 1.2, WY0 + WT - 0.15), 7.5, 8.1, HERA_GOLD, 'predios', 'entrada_templo_hera')
+# oeste
+S(rect(WX0 + 0.15, CY - GATE_W / 2 + 1.0, WX0 + WT - 0.15, CY + GATE_W / 2 - 1.0), 0, 7.5, '#5b4cff', 'predios', 'entrada_templo_hera')
+S(rect(WX0 + 0.15, CY - GATE_W / 2 + 1.0, WX0 + WT - 0.15, CY + GATE_W / 2 - 1.0), 7.5, 8.1, HERA_GOLD, 'predios', 'entrada_templo_hera')
+# norte (vão de circulação, mesma regra)
+S(rect(CX - GATE_N / 2 + 1.0, WY1 - WT + 0.15, CX + GATE_N / 2 - 1.0, WY1 - 0.15), 0, 7.5, '#5b4cff', 'predios', 'entrada_templo_hera')
+S(rect(CX - GATE_N / 2 + 1.0, WY1 - WT + 0.15, CX + GATE_N / 2 - 1.0, WY1 - 0.15), 7.5, 8.1, HERA_GOLD, 'predios', 'entrada_templo_hera')

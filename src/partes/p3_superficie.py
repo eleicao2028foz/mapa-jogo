@@ -32,7 +32,7 @@ LOTES = {'nw': (8, 345, 200, 428),
          # le1 (metade direita do quarteirão grande à direita do Centro, 793–905) passou
          # ao Templo de Ártemis (aprovado 23/11/2026; forma no mapa: Proposta).
          # A metade esquerda, até o meio, continua do Centro.
-         # le2: Templo de Hera (1/12/2026; local aprovado pelo pedido de criar o templo neste lote; visual: Proposta; missão a definir pelo Vinicyus).
+         # le2: Templo de Hera (1/12/2026; local aprovado; visual: Proposta; missão/provação aprovada, definição do Vinicyus).
          'le2': (915, 8, XE-8, 222)}
 for key, (a, b, c, d) in LOTES.items():
     F(rect(a, b, c, d), 'lote', 'lote')
