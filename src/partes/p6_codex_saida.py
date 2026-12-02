@@ -280,6 +280,7 @@ itens = [dict(entrada(d, stk='Status da descrição', alvo_txt=''), alvo='kerasi
 mun_rows = tabela('Munição e Ferramentas')
 municoes = [entrada(d, alvo_txt=d.get('Como se obtém', '')) for d in mun_rows if eh_municao_tipo(d)]
 ferramentas = [entrada(d, alvo_txt=d.get('Como se obtém', '')) for d in mun_rows if not eh_municao_tipo(d)]
+utensilios = [entrada(d, alvo_txt=d.get('Como se obtém', '')) for d in tabela('Utensílios')]
 NOMES_MUNICAO = {e['nome'] for e in municoes}
 alq = [entrada(d, nomek='Tema') for d in tabela('Alquimia') if str(d.get('Tema', '')).startswith('Receita')]
 for e in alq: e.pop('alvo', None)
@@ -392,6 +393,7 @@ CODEX = {
  'pocoes': {'titulo': 'Poções', 'itens': POC_L},
  'itens': {'titulo': 'Itens', 'itens': [e for e in itens if not eh_pocao(e) and e['nome'] not in NOMES_MUNICAO and not eh_talisma_nome(e['nome'])] + [dict(e, nome=e['nome'] + ' (ferramenta)') for e in ferramentas]},
  'municoes': {'titulo': 'Munições', 'itens': municoes},
+ 'utensilios': {'titulo': 'Utensílios', 'itens': utensilios},
  'talismas': {'titulo': 'Talismãs', 'itens': talismas},
  'magias': {'titulo': 'Magias', 'itens': magias},
  'monstros': {'titulo': 'Monstros', 'itens': monstros},

@@ -186,14 +186,15 @@ const ICON = {
  pocoes:'<path d="M20 6h8M21 6v10l-9 16a6 6 0 0 0 5 9h14a6 6 0 0 0 5-9l-9-16V6"/><path d="M15 30h18"/>',
  itens:'<path d="M10 18h28v20H10z"/><path d="M16 18v-6h16v6"/><path d="M10 26h28"/>',
  municoes:'<path d="M8 24h24"/><path d="M26 16l12 8-12 8"/><circle cx="12" cy="24" r="4"/>',
+ utensilios:'<path d="M10 38 L22 18"/><path d="M18 14 l10-8 6 6-10 8z"/><path d="M28 8 l6 6"/>',
  talismas:'<path d="M24 6v8"/><circle cx="24" cy="8" r="2.2"/><path d="M18 16h12l-2 20h-8z"/><path d="M20 22h8"/>',
  magias:'<path d="M24 6l4 11 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1z"/>',
  monstros:'<path d="M10 22c0-6 6-10 14-10s14 4 14 10-6 12-14 12-14-6-14-12z"/><path d="M14 14l-6-6M34 14l6-6M10 30l-4 6M38 30l4 6"/><circle cx="19" cy="21" r="1.5"/><circle cx="29" cy="21" r="1.5"/>',
  npcs:'<circle cx="24" cy="15" r="7"/><path d="M10 40c0-8 6-14 14-14s14 6 14 14"/>',
  subsolo:'<path d="M8 12h10v8h8v8h8v8h6"/><path d="M8 40h32"/>'
 };
-const RINGS = {missoes:'#e0b23c',armas:'#c8553a',armaduras:'#8a6f4e',capacetes:'#a8743a',calcas:'#7d8a4e',botas:'#6e5a3c',luvas:'#9a6a8a',escudos:'#4f8fd0',sets:'#b89ae0',pocoes:'#3fae8f',itens:'#b0874a',municoes:'#6a7b8a',talismas:'#3d8b6e',magias:'#7a5ad0',monstros:'#c4472f',npcs:'#e59ac0',subsolo:'#5d554b'};
-const ORDEM = ['missoes','armas','armaduras','capacetes','calcas','botas','luvas','escudos','sets','pocoes','itens','municoes','talismas','magias','monstros','npcs','subsolo'];
+const RINGS = {missoes:'#e0b23c',armas:'#c8553a',armaduras:'#8a6f4e',capacetes:'#a8743a',calcas:'#7d8a4e',botas:'#6e5a3c',luvas:'#9a6a8a',escudos:'#4f8fd0',sets:'#b89ae0',pocoes:'#3fae8f',itens:'#b0874a',municoes:'#6a7b8a',utensilios:'#7a5a32',talismas:'#3d8b6e',magias:'#7a5ad0',monstros:'#c4472f',npcs:'#e59ac0',subsolo:'#5d554b'};
+const ORDEM = ['missoes','armas','armaduras','capacetes','calcas','botas','luvas','escudos','sets','pocoes','itens','municoes','utensilios','talismas','magias','monstros','npcs','subsolo'];
 const hb = document.getElementById('hbtns');
 ORDEM.forEach(c => {
   const b = document.createElement('button'); b.className = 'hitem'; b.dataset.c = c; b.type = 'button';

@@ -245,9 +245,11 @@ async def main():
         await pg.evaluate(IDLE % "if(document.querySelector('.maplibregl-popup')) document.querySelector('.maplibregl-popup').remove(); m.jumpTo({pitch:56,bearing:-18,zoom:15.75,center:window.CIDADE.center});")
         await pg.screenshot(path=f'{D}/captura_painel_armaduras.png')
         # todos os painéis e "ver no mapa" de um monstro do subsolo
-        for c in ['armas','capacetes','calcas','escudos','sets','pocoes','itens','municoes','talismas','magias','monstros','npcs']:
+        for c in ['armas','capacetes','calcas','escudos','sets','pocoes','itens','municoes','utensilios','talismas','magias','monstros','npcs']:
             await pg.click(f'.hitem[data-c="{c}"]'); await pg.wait_for_timeout(150)
         n = await pg.evaluate("document.querySelectorAll('#sbody .card').length")
+        pic = await pg.evaluate("""(()=>{const cx=window.CIDADE.codex; const u=(cx.utensilios&&cx.utensilios.itens||[]).find(x=>x.nome==='Picareta'); const s=JSON.stringify(u||{}); return {naArmas:(cx.armas.itens||[]).some(x=>/Picareta/.test(x.nome)), naMun:(cx.municoes.itens||[]).some(x=>/Picareta/.test(x.nome)), noUten:!!u, inv:/inventário/.test(s), maos:/não é de uma nem de duas mãos/.test(s), atk:/Ataque 1|ataque 1/.test(s), desc:/Ferramenta de ferro para quebrar pedra/.test(s)};})()""")
+        print('Picareta no Códex Utensílios (fora de Armas e Munições):', pic, pic.get('noUten') and not pic.get('naArmas') and not pic.get('naMun') and pic.get('inv') and pic.get('maos') and pic.get('atk') and pic.get('desc'))
         emp = await pg.evaluate("JSON.stringify(window.CIDADE.codex.npcs.itens.find(x=>x.nome==='Émporos'))")
         itens_nomes = await pg.evaluate("window.CIDADE.codex.pocoes.itens.map(x=>x.nome).join(' | ')")
         rec_ant = await pg.evaluate("JSON.stringify(window.CIDADE.codex.pocoes.itens.filter(x=>/Antídoto/.test(x.nome)))")
