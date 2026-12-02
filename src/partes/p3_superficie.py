@@ -29,9 +29,9 @@ LOTES = {'nw': (8, 345, 200, 428),
          # sul_w (8–200) e a parte oeste de sul_h (213–355) formam o Templo de Apolo (25/11/2026).
          # sul_h: a parte oeste (213–355) passou ao Templo de Apolo (aprovado 25/11/2026; forma: Proposta).
          'sul_h': (365, -132, 500, -7),  # Casas dos jogadores, oeste da avenida (2/12/2026; local aprovado; visual: Proposta)
-         'sul_se': (580, -132, 662, -7),
-         'sul_le': (680, -132, 793, -7),
-         'sul_art': (793, -132, 905, -7),
+         'sul_se': (580, -132, 662, -7),  # extensão oeste das casas (2/12/2026, Proposta)
+         'sul_le': (680, -132, 793, -7),  # extensão oeste das casas (2/12/2026, Proposta)
+         'sul_art': (793, -132, 905, -7),  # extensão oeste das casas (2/12/2026, Proposta); não invade Ártemis
          'sul_le2': (915, -132, XE-8, -7),  # Casas dos jogadores (2/12/2026; local aprovado; visual: Proposta)
          # Expansão sul das casas (2/12/2026, Proposta): faixa imediatamente ao sul de sul_le2,
          # até o novo muro em YS_MURO_LESTE, sem invadir sul_art nem o restante da muralha sul.

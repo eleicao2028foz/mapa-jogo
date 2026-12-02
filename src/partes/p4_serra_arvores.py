@@ -94,6 +94,9 @@ if 'sul_casas_ext' in LOTES:
     blocked[:] = [b for b in blocked if b != LOTES['sul_casas_ext']]
 if 'sul_h' in LOTES:
     blocked[:] = [b for b in blocked if b != LOTES['sul_h']]
+for _k in ('sul_se', 'sul_le', 'sul_art'):
+    if _k in LOTES:
+        blocked[:] = [b for b in blocked if b != LOTES[_k]]
 if 'CASAS' in globals():
     for _typ, x0, y0, x1, y1, _door, _place in CASAS:
         blocked.append((x0 - 1.2, y0 - 1.2, x1 + 1.2, y1 + 1.2))

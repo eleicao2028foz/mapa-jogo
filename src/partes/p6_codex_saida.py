@@ -19,8 +19,8 @@ places['casas_jogadores'] = {
     'nome': 'Casas dos jogadores',
     'status': 'Parcial / com ressalva',
     'onde': 'Dois lotes, ambos aprovados em 2/12/2026 pelo pedido de criar as casas ali: (1) sul_le2 (915, -132 a 1162, -7), a faixa cinza murada ao sul da rua do Templo de Hera e das lojas/jardim (Clóris, Píros, Dríos, Selênia, Águia gigante); (2) sul_h (365, -132 a 500, -7), o lote cinza a oeste da avenida central, ao sul do prédio das lojas (Émporos, Chalkeús, Allaxos, Kápelos, Ákis) e da Torre de Hermes, junto ao Portão sul, sem invadir o Templo de Apolo.',
-    'oque': 'Casas de jogadores de vários tamanhos (pequenas, médias e grandes), com ruas internas, quarteirões, portas voltadas para as ruas, lampiões e jardins. Como se compra a casa (plataforma ou NPC) está em aberto: não foi criado NPC nem plataforma de compra. Proposta (não aprovada), tamanhos em tiles (1 tile = 1 m): pequena 8×10 m (1 piso); média 12×14 m (2 pisos); grande 16×18 m (2 pisos, com pátio). Proposta de quantidade no mapa: 40 pequenas, 32 médias e 10 grandes (82 casas no total; 60 no bairro leste / sul_le2 e expansão, 22 no lote sul_h a oeste da avenida). Proposta de preços: 5.000, 12.000 e 25.000 dracmas.',
-    'mapa': 'Visual Proposta (2/12/2026): paredes creme e telhados de terracota no estilo da cidade; ruas internas; praça com fonte no quarteirão central; lampiões e jardins. Sem NPC e sem plataforma de compra.',
+    'oque': 'Casas de jogadores de vários tamanhos (pequenas, médias e grandes), com ruas internas, quarteirões, portas voltadas para as ruas, lampiões e jardins. Como se compra a casa (plataforma ou NPC) está em aberto: não foi criado NPC nem plataforma de compra. Proposta (não aprovada), tamanhos em tiles (1 tile = 1 m): pequena 8×10 m (1 piso); média 12×14 m (2 pisos); grande 16×18 m (2 pisos, com pátio interno). Proposta de quantidade no mapa: 88 pequenas, 52 médias e 14 grandes (154 casas no total; 60 no bairro leste / sul_le2 e expansão sul, 22 no lote sul_h, 72 na extensão oeste pelos lotes sul_art, sul_le e sul_se). Proposta de preços: 5.000, 12.000 e 25.000 dracmas.',
+    'mapa': 'Visual Proposta (2/12/2026, estilo grego): paredes brancas/caiadas, telhado de terracota de pouca inclinação, pátio interno, pórtico com coluninhas na entrada, portas de madeira, detalhes azuis, vasos e oliveiras; ruas internas; praça com fonte; lampiões e jardins. Sem NPC e sem plataforma de compra. Extensão para o oeste (lotes sul_art, sul_le e sul_se, até a avenida): Proposta, sem invadir Ártemis nem Apolo.',
 }
 places['expansao_casas_sul'] = {
     'nome': 'Expansão sul das casas dos jogadores',
@@ -36,6 +36,14 @@ places['casas_avenida_sul'] = {
     'oque': 'O mesmo bairro de casas de jogadores (pequenas, médias e grandes), no mesmo estilo e regras. Visual, tamanhos, quantidade e preços: Proposta. Como comprar: em aberto (sem NPC nem plataforma).',
     'mapa': 'Visual Proposta (2/12/2026): mesmo estilo (creme e terracota), ruas internas, pracinha com fonte, lampiões e jardins. Sem NPC e sem plataforma de compra.',
 }
+places['casas_extensao_oeste'] = {
+    'nome': 'Extensão oeste das casas dos jogadores',
+    'status': 'Proposta (não aprovado)',
+    'onde': 'Lotes cinzas sul_art (793, -132 a 905, -7), sul_le (680, -132 a 793, -7) e sul_se (580, -132 a 662, -7), a oeste do sul_le2 até a avenida central, ao sul da rua. Pedido de 2/12/2026: “estenda para a esquerda”. Não invade o Templo de Ártemis (ao norte) nem o Templo de Apolo (a oeste).',
+    'oque': 'Continuação do bairro de casas (mesmo estilo grego, tamanhos e preços proposta). Quantidade desta faixa: proposta (72 casas: 48 pequenas, 20 médias, 4 grandes). Como comprar: em aberto (sem NPC nem plataforma).',
+    'mapa': 'Visual Proposta. Ruas internas ligam o bairro leste à avenida. Sem NPC e sem plataforma de compra.',
+}
+
 
 
 
@@ -116,6 +124,7 @@ labels = [
  ('Casas dos jogadores', 1038.5, -70, 'casas_jogadores', 'parcial', 'local aprovado · visual proposta · tamanhos e preços: proposta'),
  ('Expansão sul das casas (proposta)', 1038.5, -172, 'expansao_casas_sul', 'prop', 'muro sul do setor leste até y=−210 · não invade o que já existia'),
  ('Casas dos jogadores (oeste da avenida)', 432.5, -70, 'casas_avenida_sul', 'parcial', 'lote sul_h · local aprovado · visual proposta'),
+ ('Extensão oeste das casas (proposta)', 742, -70, 'casas_extensao_oeste', 'prop', 'sul_art, sul_le e sul_se · não invade Ártemis nem Apolo'),
  ('Ala da Fada', 849, 210, 'ala_fada', 'parcial', 'conteúdo a definir'),
  ('Ala do Duende', 908, 128, 'ala_duende', 'parcial', 'conteúdo a definir'),
  ('Ala da Coruja', 849, 44, 'ala_coruja', 'parcial', 'conteúdo a definir'),
@@ -150,8 +159,8 @@ labels = [
  ('Porta inquebrável de metal', 10.2, 513, 'porta_inquebravel_montanha', 'parcial', 'fechada por enquanto'),
 ]
 for key, (a, b, c, d) in LOTES.items():
-    if key in ('nw', 'sw', 'le2', 'sul_le2', 'sul_casas_ext', 'sul_h'):
-        continue  # nw: Pátio; sw: Centro; le2: Hera; sul_le2 e sul_h: casas (local aprovado 2/12); sul_casas_ext: expansão proposta
+    if key in ('nw', 'sw', 'le2', 'sul_le2', 'sul_casas_ext', 'sul_h', 'sul_se', 'sul_le', 'sul_art'):
+        continue  # nw/sw/le2 ocupados; sul_le2 e sul_h: casas (local aprovado); sul_casas_ext, sul_art, sul_le, sul_se: extensão das casas (Proposta)
     labels.append(('a definir', 265 if key == 's' else (a+c)/2, 40 if key == 's' else (b+d)/2, 'lote', 'def', ''))
 for i, (x, y) in enumerate(SUB):
     labels.append((f'Subsolo {i+1}', x, y, 'subsolo', 'prop', ''))
@@ -166,7 +175,7 @@ def tgt(key, x, y, z=17.6, a=0, p=None, pitch=55, bearing=-18):
 for n, x, y in npcs: tgt(n, x, y, 17.9, pitch=42, bearing=180)
 tgt('mercado', 358, 175, 17.6); tgt('templo', PC, 745, 17.5, pitch=62, bearing=-28); tgt('Poseidon', PC, 760, 17.7, pitch=62, bearing=-28)
 tgt('biblioteca', 386, 372, 17.4); tgt('torre', 357, 58, 16.7, pitch=62); tgt('barco', 560, 598, 18.2); tgt('farol', FAROL_X, FAROL_Y, 17.4, pitch=56, bearing=-40)
-tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_hera', 1038.5, 70, 16.9, pitch=56, bearing=28); tgt('entrada_templo_hera', 1038.5, 14, 17.8, pitch=55, bearing=10); tgt('casas_jogadores', 1038.5, -70, 16.9, pitch=54, bearing=28); tgt('expansao_casas_sul', 1038.5, -172, 16.85, pitch=52, bearing=20); tgt('casas_avenida_sul', 432.5, -70, 17.15, pitch=54, bearing=20); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
+tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_hera', 1038.5, 70, 16.9, pitch=56, bearing=28); tgt('entrada_templo_hera', 1038.5, 14, 17.8, pitch=55, bearing=10); tgt('casas_jogadores', 1038.5, -70, 16.9, pitch=54, bearing=28); tgt('expansao_casas_sul', 1038.5, -172, 16.85, pitch=52, bearing=20); tgt('casas_avenida_sul', 432.5, -70, 17.15, pitch=54, bearing=20); tgt('casas_extensao_oeste', 742, -70, 16.7, pitch=52, bearing=22); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
 tgt('guarita_desabada', -6, 440, 19.05, pitch=58, bearing=55)
 tgt('caminho_kyras', -108, 380, 17.3, a=-5, pitch=50, bearing=30)
 tgt('esconderijo_goblins', -255, 290, 17.85, a=-5, pitch=42, bearing=25)
