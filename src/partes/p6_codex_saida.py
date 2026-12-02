@@ -43,6 +43,20 @@ places['casas_extensao_oeste'] = {
     'oque': 'Continuação do bairro de casas (mesmo estilo grego, tamanhos e preços proposta). Quantidade desta faixa: proposta (72 casas: 48 pequenas, 20 médias, 4 grandes). Como comprar: em aberto (sem NPC nem plataforma).',
     'mapa': 'Visual Proposta. Ruas internas ligam o bairro leste à avenida. Sem NPC e sem plataforma de compra.',
 }
+places['estabulos'] = {
+    'nome': 'Estábulos',
+    'status': 'Proposta (não aprovado)',
+    'onde': 'Lote sul_estab_l (580, −202 a 905, −132), a leste da avenida, ao sul do bairro de casas, dentro do muro (y=−210). O local primeiro marcado a oeste da avenida (ao sul de Apolo, ao lado do Portão sul) passou ao Templo de Zeus (pedido GAM-24, 2/12/2026); os estábulos foram para este outro lugar, ainda dentro do muro. Não invade Apolo nem Ártemis. O Portão sul permanece livre.',
+    'oque': 'Local de estábulos para cavalos (o jogo é de mitologia grega; o sistema de montaria está em aberto — ver Pendências). Sem NPC novo e sem plataforma de montaria. Há baias, cercados, palheiro, bebedouros, pista de areia, ruas de acesso ao Portão sul e a casinha do tratador (sem NPC).',
+    'mapa': 'Visual Proposta (2/12/2026): estilo grego como o do bairro (paredes brancas/caiadas, telhado de terracota de pouca inclinação, pórtico com coluninhas, portas de madeira, detalhes azuis, vasos e oliveiras). Tamanhos dos edifícios: Proposta. Cavalos no mapa são só ilustrativos.',
+}
+places['templo_zeus'] = {
+    'nome': 'Templo de Zeus',
+    'status': 'Parcial / com ressalva',
+    'onde': 'Área verde a oeste da avenida central, ao sul do Templo de Apolo (cúpula dourada) e da antiga muralha sul, ao lado do Portão sul, agora dentro do muro (lote sul_zeus: 8, −352 a 488, −148). Pedido de 2/12/2026: “Aqui vai ser o maior templo, o de Zeus… faça.” A muralha avança até y=−360 a oeste da avenida (traçado Proposta). Não invade o Templo de Apolo (ao norte da rua em y=−148..−132) nem o de Ártemis. O Portão sul, na avenida em y=−210, permanece livre. Este NÃO é o templo comum de nascimento/renascimento (aquele, à esquerda do mercado, continua sendo o “Templo”).',
+    'oque': 'O maior templo do jogo. Missão, magias, nível mínimo e NPCs: a definir pelo Vinicyus (não foram definidos; não foram inventados). Sem NPC neste mapa.',
+    'mapa': 'Visual Proposta (2/12/2026): mais imponente que Hera, Ártemis e Apolo. Base escalonada (cinco degraus), colunata gigante (8×17, estilóbata 150×96 m, colunas mais altas que as de Hera), frontão com relevo de raios dourados e azuis, grande estátua de Zeus no trono (no fundo da cela, voltada a leste, com raio na mão), escadaria monumental, praça, fontes, braseiros e acesso pela avenida (propileu leste). Tamanho: Proposta.',
+}
 
 
 
@@ -95,7 +109,7 @@ labels = [
  ('Serra do noroeste', -250, 300, 'montanha', 'ok', 'montanha contínua'),
  ('Guarita desabada (entrada da montanha)', 22, 440, 'guarita_desabada', 'aprovado', '7ª missão de Atos · nível 10 · (0, 440)'),
  ('Portão leste', XE+22, 260, 'portoes', 'ok', 'saída'),
- ('Portão sul', 536, YS_MURO-18, 'portoes', 'ok', 'saída'),
+ ('Portão sul', 536, YS_MURO_LESTE-18, 'portoes', 'ok', 'saída'),
  ('Portão do píer', (PX0+PX1)/2, YN_MURO-18, 'portoes', 'ok', 'saída à praia'),
  ('Portão do porto', (NX0+NX1)/2, YN_MURO-18, 'portoes', 'ok', 'saída à praia'),
  ('Muralhas', 400, YN_MURO, 'muros', 'ok', 'norte recuada; Kórax e Pedras'),
@@ -125,6 +139,8 @@ labels = [
  ('Expansão sul das casas (proposta)', 1038.5, -172, 'expansao_casas_sul', 'prop', 'muro sul do setor leste até y=−210 · não invade o que já existia'),
  ('Casas dos jogadores (oeste da avenida)', 432.5, -70, 'casas_avenida_sul', 'parcial', 'lote sul_h · local aprovado · visual proposta'),
  ('Extensão oeste das casas (proposta)', 742, -70, 'casas_extensao_oeste', 'prop', 'sul_art, sul_le e sul_se · não invade Ártemis nem Apolo'),
+ ('Estábulos (proposta)', 742, -170, 'estabulos', 'prop', 'a leste da avenida, ao sul das casas · o local oeste passou ao Templo de Zeus'),
+ ('Templo de Zeus', 250, -250, 'templo_zeus', 'parcial', 'local do pedido · visual proposta · missão, magias, nível e NPC a definir'),
  ('Ala da Fada', 849, 210, 'ala_fada', 'parcial', 'conteúdo a definir'),
  ('Ala do Duende', 908, 128, 'ala_duende', 'parcial', 'conteúdo a definir'),
  ('Ala da Coruja', 849, 44, 'ala_coruja', 'parcial', 'conteúdo a definir'),
@@ -159,8 +175,8 @@ labels = [
  ('Porta inquebrável de metal', 10.2, 513, 'porta_inquebravel_montanha', 'parcial', 'fechada por enquanto'),
 ]
 for key, (a, b, c, d) in LOTES.items():
-    if key in ('nw', 'sw', 'le2', 'sul_le2', 'sul_casas_ext', 'sul_h', 'sul_se', 'sul_le', 'sul_art'):
-        continue  # nw/sw/le2 ocupados; sul_le2 e sul_h: casas (local aprovado); sul_casas_ext, sul_art, sul_le, sul_se: extensão das casas (Proposta)
+    if key in ('nw', 'sw', 'le2', 'sul_le2', 'sul_casas_ext', 'sul_h', 'sul_se', 'sul_le', 'sul_art', 'sul_estab_l', 'sul_zeus'):
+        continue  # nw/sw/le2 ocupados; sul_le2 e sul_h: casas; sul_casas_ext, sul_art, sul_le, sul_se: extensão das casas (Proposta); sul_estab_l: estábulos (Proposta, movidos); sul_zeus: Templo de Zeus (local do pedido)
     labels.append(('a definir', 265 if key == 's' else (a+c)/2, 40 if key == 's' else (b+d)/2, 'lote', 'def', ''))
 for i, (x, y) in enumerate(SUB):
     labels.append((f'Subsolo {i+1}', x, y, 'subsolo', 'prop', ''))
@@ -175,7 +191,7 @@ def tgt(key, x, y, z=17.6, a=0, p=None, pitch=55, bearing=-18):
 for n, x, y in npcs: tgt(n, x, y, 17.9, pitch=42, bearing=180)
 tgt('mercado', 358, 175, 17.6); tgt('templo', PC, 745, 17.5, pitch=62, bearing=-28); tgt('Poseidon', PC, 760, 17.7, pitch=62, bearing=-28)
 tgt('biblioteca', 386, 372, 17.4); tgt('torre', 357, 58, 16.7, pitch=62); tgt('barco', 560, 598, 18.2); tgt('farol', FAROL_X, FAROL_Y, 17.4, pitch=56, bearing=-40)
-tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_hera', 1038.5, 70, 16.9, pitch=56, bearing=28); tgt('entrada_templo_hera', 1038.5, 14, 17.8, pitch=55, bearing=10); tgt('casas_jogadores', 1038.5, -70, 16.9, pitch=54, bearing=28); tgt('expansao_casas_sul', 1038.5, -172, 16.85, pitch=52, bearing=20); tgt('casas_avenida_sul', 432.5, -70, 17.15, pitch=54, bearing=20); tgt('casas_extensao_oeste', 742, -70, 16.7, pitch=52, bearing=22); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
+tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_hera', 1038.5, 70, 16.9, pitch=56, bearing=28); tgt('entrada_templo_hera', 1038.5, 14, 17.8, pitch=55, bearing=10); tgt('casas_jogadores', 1038.5, -70, 16.9, pitch=54, bearing=28); tgt('expansao_casas_sul', 1038.5, -172, 16.85, pitch=52, bearing=20); tgt('casas_avenida_sul', 432.5, -70, 17.15, pitch=54, bearing=20); tgt('casas_extensao_oeste', 742, -70, 16.7, pitch=52, bearing=22); tgt('estabulos', 742, -170, 16.7, pitch=52, bearing=22); tgt('templo_zeus', 250, -250, 16.4, pitch=54, bearing=70); tgt('entrada_templo_zeus', 470, -250, 17.4, pitch=55, bearing=90); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
 tgt('guarita_desabada', -6, 440, 19.05, pitch=58, bearing=55)
 tgt('caminho_kyras', -108, 380, 17.3, a=-5, pitch=50, bearing=30)
 tgt('esconderijo_goblins', -255, 290, 17.85, a=-5, pitch=42, bearing=25)

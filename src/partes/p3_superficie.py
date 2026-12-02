@@ -1,10 +1,19 @@
 # ===== CONFIG DA CIDADE (mude aqui para expandir) =====
 XE = 1170       # muralha leste (expandida para o leste em 16/11/2026; antes 670)
 YS_MURO = -140  # muralha sul empurrada para a área verde (aprovado 23/11/2026; tamanho e traçado: Proposta)
-# Expansão sul adicional (2/12/2026, Proposta): só no setor leste das casas dos jogadores,
-# a partir do caminho 905–915 (oeste do lote sul_le2), sem invadir os outros quarteirões.
+# Expansão sul adicional (2/12/2026, Proposta). Pedido GAM-24 (2/12/2026): a
+# grama a oeste da avenida, ao sul do Templo de Apolo e da antiga muralha sul,
+# ao lado do Portão sul, é o Templo de Zeus (o maior do jogo). A muralha avança
+# para abranger essa área (“dentro do muro” / “trazer o muro mais para cá”).
+# YS_MURO_ZEUS = -360 a oeste da avenida (traçado Proposta). A leste da avenida
+# o muro permanece em YS_MURO_LESTE = -210 (casas + estábulos, que saíram da
+# área oeste para não ocupar o templo). O Portão sul fica no vão da avenida,
+# em y=−210, e permanece livre. Não invade o Templo de Apolo (ao norte da rua
+# em y=−148..−132) nem o de Ártemis.
 X_SUL_CASAS = 905
 YS_MURO_LESTE = -210
+YS_MURO_ZEUS = -360
+X_ZEUS_E = 488  # muro leste do recinto de Zeus, a oeste da avenida / torres do portão
 # Muro norte recuado (aprovado 23/11/2026): praia, porto e farol ficam FORA dos muros,
 # entre a muralha e o mar. YN é o canto nordeste (logo ao norte do Labirinto).
 YN_COSTA = 552          # antiga linha da muralha / referência da beira
@@ -20,8 +29,8 @@ F(rect(-2500, 548, 3000, 566), 'raso', 'mar')
 F(LAND, 'campo', 'fora')
 F(rect(-2500, 520, 3000, 552), 'areia', 'praia')
 F(rect(3, 455, XE-3, 552), 'areia', 'praia')
-F(rect(3, YS_MURO+3, X_SUL_CASAS, 455), 'grama', 'visao')
-F(rect(X_SUL_CASAS, YS_MURO_LESTE+3, XE-3, 455), 'grama', 'visao')
+F(rect(3, YS_MURO_ZEUS+3, X_ZEUS_E, 455), 'grama', 'visao')
+F(rect(X_ZEUS_E, YS_MURO_LESTE+3, XE-3, 455), 'grama', 'visao')
 LOTES = {'nw': (8, 345, 200, 428),
          'sw': (8, 8, 200, 125),  # Centro de Treinamento (23/11/2026; conteúdo a definir). 'w' passou ao Templo (templo comum).
          # Expansão sul (23/11/2026, aprovada; tamanho e traçado: Proposta): uma faixa de quarteirões
@@ -36,6 +45,14 @@ LOTES = {'nw': (8, 345, 200, 428),
          # Expansão sul das casas (2/12/2026, Proposta): faixa imediatamente ao sul de sul_le2,
          # até o novo muro em YS_MURO_LESTE, sem invadir sul_art nem o restante da muralha sul.
          'sul_casas_ext': (915, YS_MURO_LESTE+8, XE-8, -132),
+         # Templo de Zeus (2/12/2026, GAM-24; local do pedido; visual/tamanho: Proposta).
+         # Grama a oeste da avenida, ao sul de Apolo e da antiga muralha, ao lado
+         # do Portão sul, agora dentro do muro. Não invade Apolo nem Ártemis.
+         'sul_zeus': (8, YS_MURO_ZEUS+8, X_ZEUS_E, -148),
+         # Estábulos (2/12/2026, Proposta): o local marcado a oeste da avenida
+         # passou ao Templo de Zeus; os estábulos ficam a leste da avenida, ao
+         # sul do bairro de casas, ainda dentro do muro (YS_MURO_LESTE = -210).
+         'sul_estab_l': (580, YS_MURO_LESTE+8, 905, -132),
          # se e s saíram: ocupados (23/11/2026) pelo Centro de Guerreiros e pela Torre de Hermes.
          # le1 (metade direita do quarteirão grande à direita do Centro, 793–905) passou
          # ao Templo de Ártemis (aprovado 23/11/2026; forma no mapa: Proposta).
@@ -53,6 +70,7 @@ F(rect(NX0, -2500, NX1, 470), 'caminho', 'trevo')
 F(rect(8, -7, NX0, 8), 'caminho', 'caminho')
 F(rect(NX1, -7, XE-8, 8), 'caminho', 'caminho')
 F(rect(355, -132, 365, -7), 'caminho', 'caminho')  # caminho claro que cruza o quarteirão (oeste = Templo de Apolo)
+F(rect(8, -148, NX0, -132), 'caminho', 'caminho')  # rua entre Apolo (norte) e o Templo de Zeus (sul); Proposta
 F(rect(662, -132, 680, -7), 'caminho', 'caminho')
 F(rect(905, YS_MURO_LESTE+8, 915, -7), 'caminho', 'caminho')  # caminho oeste do lote, prolongado na expansão (Proposta)
 F(circ(536, 260, 44, 28), 'caminho', 'trevo')
@@ -64,12 +82,15 @@ F(rect(205, 112, 505, 118), 'trilha', 'mercado')
 WT, WH = 7, 10
 MTN_X = 186     # a serra ocupa o canto noroeste dentro dos muros até aqui
 MTN_Y = 440     # e desce pela muralha oeste até aqui
-segs = [((0, YS_MURO), (NX0, YS_MURO)), ((NX1, YS_MURO), (X_SUL_CASAS, YS_MURO)),
-        # dogleg da expansão das casas (Proposta, 2/12/2026): o muro desce só no setor leste
-        ((X_SUL_CASAS, YS_MURO), (X_SUL_CASAS, YS_MURO_LESTE)),
-        ((X_SUL_CASAS, YS_MURO_LESTE), (XE, YS_MURO_LESTE)),
+segs = [((0, YS_MURO_ZEUS), (X_ZEUS_E, YS_MURO_ZEUS)),
+        # recinto de Zeus (Proposta, 2/12/2026, GAM-24): muro sul em y=−360
+        # a oeste da avenida; sobe no x=488 até o Portão sul (y=−210), sem
+        # invadir as torres do portão. O Portão sul permanece livre.
+        ((X_ZEUS_E, YS_MURO_ZEUS), (X_ZEUS_E, YS_MURO_LESTE - 12)),
+        ((X_ZEUS_E, YS_MURO_LESTE - 12), (NX0 - 20, YS_MURO_LESTE - 12)),
+        ((NX1, YS_MURO_LESTE), (XE, YS_MURO_LESTE)),
         ((XE, YS_MURO_LESTE), (XE, RY0-4)), ((XE, RY1+4), (XE, YN_MURO_E)),
-        ((0, YS_MURO), (0, MTN_Y)),
+        ((0, YS_MURO_ZEUS), (0, MTN_Y)),
         # muralha norte recuada (23/11/2026): praia, porto e farol do lado de fora
         ((MTN_X, YN_MURO_W), (PX0+8, YN_MURO_W)),          # até o jamb do portão do píer, a norte da fenda
         ((PX0+8, YN_MURO_W), (PX0+8, YN_MURO)),            # jamb oeste do portão do píer
@@ -92,12 +113,12 @@ for (ax, ay), (bx, by) in segs:
         else: q = rect(ax-WT/2, min(py0, py1), ax+WT/2, max(py0, py1))
         S(q, WH, WH+1.8, '#7d7466', 'muros', 'muros')
 # torres comuns ao longo do muro (as dos cantos viraram GUARITAS, abaixo)
-for (tx, ty) in [(XE, RY0-12), (XE, RY1+12), (400, YN_MURO), (0, 220), (260, YS_MURO), (335, YN_MURO), (800, YS_MURO), (1000, YS_MURO_LESTE), (X_SUL_CASAS, YS_MURO_LESTE), (800, YN_MURO_E), (1000, YN_MURO_E), (XE, 120), (XE, 420), (XE, YS_MURO/2), (XE, (YS_MURO+YS_MURO_LESTE)/2), (0, YS_MURO/2), (X_JOG, (YN_MURO+YN_MURO_E)/2)]:
+for (tx, ty) in [(XE, RY0-12), (XE, RY1+12), (400, YN_MURO), (0, 220), (260, YS_MURO_ZEUS), (X_ZEUS_E, YS_MURO_ZEUS), (335, YN_MURO), (800, YS_MURO_LESTE), (1000, YS_MURO_LESTE), (X_SUL_CASAS, YS_MURO_LESTE), (800, YN_MURO_E), (1000, YN_MURO_E), (XE, 120), (XE, 420), (XE, YS_MURO/2), (XE, (YS_MURO+YS_MURO_LESTE)/2), (0, YS_MURO/2), (0, (YS_MURO_ZEUS+YS_MURO)/2), (X_JOG, (YN_MURO+YN_MURO_E)/2)]:
     S(rect(tx-7, ty-7, tx+7, ty+7), 0, 15, '#857c6c', 'muros', 'muros')
     S(rect(tx-8, ty-8, tx+8, ty+8), 15, 16.5, '#6f6759', 'muros', 'muros')
 # --- GUARITAS dos cantos (aprovadas 16/11/2026). Para expandir a cidade, basta mudar/adicionar itens nesta lista. ---
 GUARITAS = [  # (x, y, nome, cor do estandarte)
-    (0, YS_MURO, 'Guarita sudoeste', '#2f5fa8'), (XE, YS_MURO_LESTE, 'Guarita sudeste', '#2f5fa8'), (XE, YN_MURO_E, 'Guarita nordeste', '#2f5fa8'),
+    (0, YS_MURO_ZEUS, 'Guarita sudoeste', '#2f5fa8'), (XE, YS_MURO_LESTE, 'Guarita sudeste', '#2f5fa8'), (XE, YN_MURO_E, 'Guarita nordeste', '#2f5fa8'),
     (0, MTN_Y, 'Guarita noroeste (oeste)', '#2f5fa8'),
     (168, YN_MURO_W, 'Guarita noroeste (norte)', '#2f5fa8')]  # no encontro muro/serra, a oeste da fenda (não sobrepõe a entrada)
 GSTONE, GDARK, GTOP = '#8a8171', '#6f6759', '#a39a88'
@@ -152,14 +173,14 @@ def portao_norte(x0, x1, y, place):
 # Portão do píer (caminho do Templo de Poseidon) e portão do porto/farol (eixo N–S)
 portao_norte(PX0+8, PX1+6, YN_MURO, 'pier')
 portao_norte(NX0-8, NX1+8, YN_MURO, 'portoes')
-portao_norte(NX0-8, NX1+8, YS_MURO, 'portoes')  # Portão sul acompanha a muralha (expansão 23/11/2026; traçado Proposta)
+portao_norte(NX0-8, NX1+8, YS_MURO_LESTE, 'portoes')  # Portão sul na avenida, y=−210, livre (traçado Proposta, 2/12/2026)
 
 def dentro_da_muralha(x, y, margem=6):
     """Interior da cidade (muralha norte recuada; muralha sul expandida, 23/11/2026;
-    dogleg leste das casas, Proposta 2/12/2026)."""
+    recinto de Zeus a oeste da avenida até y=−360, Proposta 2/12/2026)."""
     if not (margem < x < XE - margem):
         return False
-    y_sul = YS_MURO_LESTE if x >= X_SUL_CASAS else YS_MURO
+    y_sul = YS_MURO_ZEUS if x < X_ZEUS_E else YS_MURO_LESTE
     if y <= y_sul + margem:
         return False
     if x < X_JOG:
@@ -169,11 +190,13 @@ for i in range(18):
     side = i % 3
     t = random.uniform(30, 500)
     t = random.uniform(30, XE-30) if side == 0 else t
-    if side == 0 and t >= X_SUL_CASAS:
+    if side == 0 and t < X_ZEUS_E:
+        x, y = (t, YS_MURO_ZEUS+7)
+    elif side == 0:
         x, y = (t, YS_MURO_LESTE+7)
     else:
-        x, y = {0: (t, YS_MURO+7), 1: (XE-7, min(t, 540)), 2: (7, min(t, 420))}[side]
-    if NX0-10 < x < NX1+10 and y < YS_MURO+20: continue
+        x, y = {1: (XE-7, min(t, 540)), 2: (7, min(t, 420))}[side]
+    if NX0-10 < x < NX1+10 and y < YS_MURO_LESTE+20: continue
     if x > XE-15 and RY0-15 < y < RY1+15: continue
     S(circ(x, y, 2.4, 6), 0, 1.4, '#9a958c', 'muros', 'pedras')
 

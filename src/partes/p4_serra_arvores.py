@@ -76,7 +76,7 @@ def serra_level(x, y):
 # --- árvores ---
 blocked = [(mx0-4, my0-4, mx1+4, my1+10), (bx0-12, by0-20, bx1+12, by1+12), (216, 10, 498, 108),  # Torre de Hermes (quarteirão atrás do mercado)
            (PX0-4, RY0-4, 3000, RY1+4), (NX0-4, -3000, NX1+4, 476), (490, 214, 582, 306), (PX0-4, RY1, PX1+4, 480), (PX0-20, 455, PX1+20, 900),
-           (-24, YS_MURO-24, 24, YS_MURO+24), (-24, YS_MURO-24, 24, MTN_Y+24), (XE-24, YS_MURO_LESTE-24, XE+24, YS_MURO_LESTE+24), (X_SUL_CASAS-24, YS_MURO_LESTE-24, X_SUL_CASAS+24, YS_MURO_LESTE+24), (X_SUL_CASAS-8, YS_MURO_LESTE-8, X_SUL_CASAS+8, YS_MURO+8), (X_SUL_CASAS-8, YS_MURO_LESTE-8, XE+8, YS_MURO_LESTE+8), (XE-24, YN_MURO_E-24, XE+24, YN_MURO_E+24), (LX0-8, LY0-14, LX1+8, LY1+8), (LX0-30, LY0-30, LX0+40, LY0+6), (590, 280, 640, 360), (MTN_X-24, YN_MURO_W-24, MTN_X+24, YN_MURO_W+24), (150, YN_MURO_W-24, 190, YN_MURO_W+24), (-8, YS_MURO-8, XE+8, YS_MURO+8), (-8, YS_MURO-8, 8, MTN_Y+5), (XE-8, YS_MURO-8, XE+8, YN_MURO_E+8),
+           (-24, YS_MURO_ZEUS-24, 24, YS_MURO_ZEUS+24), (-24, YS_MURO_ZEUS-24, 24, MTN_Y+24), (XE-24, YS_MURO_LESTE-24, XE+24, YS_MURO_LESTE+24), (X_SUL_CASAS-24, YS_MURO_LESTE-24, X_SUL_CASAS+24, YS_MURO_LESTE+24), (X_ZEUS_E-24, YS_MURO_ZEUS-24, X_ZEUS_E+10, YS_MURO_ZEUS+10), (X_ZEUS_E-8, YS_MURO_ZEUS-8, X_ZEUS_E+8, YS_MURO_LESTE-8), (-8, YS_MURO_ZEUS-8, X_ZEUS_E+8, YS_MURO_ZEUS+8), (X_ZEUS_E-8, YS_MURO_LESTE-8, XE+8, YS_MURO_LESTE+8), (XE-24, YN_MURO_E-24, XE+24, YN_MURO_E+24), (LX0-8, LY0-14, LX1+8, LY1+8), (LX0-30, LY0-30, LX0+40, LY0+6), (590, 280, 640, 360), (MTN_X-24, YN_MURO_W-24, MTN_X+24, YN_MURO_W+24), (150, YN_MURO_W-24, 190, YN_MURO_W+24), (-8, YS_MURO_ZEUS-8, 8, MTN_Y+5), (XE-8, YS_MURO-8, XE+8, YN_MURO_E+8),
            (MTN_X-8, YN_MURO_W-8, PX0+12, YN_MURO_W+8), (PX1, YN_MURO-8, X_JOG+8, YN_MURO+8), (X_JOG-8, YN_MURO-8, X_JOG+8, YN_MURO_E+8), (X_JOG-8, YN_MURO_E-8, XE+8, YN_MURO_E+8),
            (400, 455, 500, 610), (1070, 520, 1260, 750), (203, 109, 520, 121),
            (580, 8, 662, 236), (680, 8, 793, 236),  # Centro de Guerreiros ampliado (23/11/2026)
@@ -94,12 +94,16 @@ if 'sul_casas_ext' in LOTES:
     blocked[:] = [b for b in blocked if b != LOTES['sul_casas_ext']]
 if 'sul_h' in LOTES:
     blocked[:] = [b for b in blocked if b != LOTES['sul_h']]
-for _k in ('sul_se', 'sul_le', 'sul_art'):
+for _k in ('sul_se', 'sul_le', 'sul_art', 'sul_estab_l'):
     if _k in LOTES:
         blocked[:] = [b for b in blocked if b != LOTES[_k]]
+# sul_zeus permanece bloqueado (recinto do templo, como os outros templos)
 if 'CASAS' in globals():
     for _typ, x0, y0, x1, y1, _door, _place in CASAS:
         blocked.append((x0 - 1.2, y0 - 1.2, x1 + 1.2, y1 + 1.2))
+if 'ESTAB_BLOCOS' in globals():
+    for x0, y0, x1, y1 in ESTAB_BLOCOS:
+        blocked.append((x0 - 0.8, y0 - 0.8, x1 + 0.8, y1 + 0.8))
 def ok(x, y, r):
     for a, b, c, d in blocked:
         if a-r < x < c+r and b-r < y < d+r: return False
@@ -130,7 +134,7 @@ def tline(pts):
         if ok(x, y, 1.5) and not SERRA_P.contains(Point(x, y)): tree(x, y, 'cipreste')
 tline([(x, 292) for x in range(270, 500, 14)])
 tline([(505, y) for y in range(300, 452, 14)] + [(567, y) for y in range(300, 452, 14)])
-tline([(505, y) for y in range(int(YS_MURO+12), 226, 14)] + [(567, y) for y in range(int(YS_MURO+12), 226, 14)])
+tline([(505, y) for y in range(int(YS_MURO_LESTE+12), 226, 14)] + [(567, y) for y in range(int(YS_MURO_LESTE+12), 226, 14)])
 tline([(205, y) for y in range(292, 440, 13)] + [(266, y) for y in range(296, 450, 13)])
 placed = tries = 0
 while placed < 380 and tries < 60000:
@@ -138,9 +142,13 @@ while placed < 380 and tries < 60000:
     x, y = random.uniform(10, XE-10), random.uniform(10, 450)
     if ok(x, y, 4) and not SERRA_P.contains(Point(x, y)): tree(x, y, random.choice(['oliveira', 'oliveira', 'cipreste'])); placed += 1
 # --- ÁRVORES DE KERÁSI (aprovado 16/11/2026): pelo menos uma em cada esquina / cruzamento, calculado das ruas ---
-RUAS = [('h', PX0, RY0, XE-8, RY1), ('v', NX0, YS_MURO+8, NX1, 470), ('v', PX0, RY1, PX1, 476), ('h', 205, 112, 505, 118), ('h', NX0, -7, NX1, 8)]
+RUAS = [('h', PX0, RY0, XE-8, RY1), ('v', NX0, YS_MURO_LESTE+8, NX1, 470), ('v', PX0, RY1, PX1, 476), ('h', 205, 112, 505, 118), ('h', NX0, -7, NX1, 8)]
 if 'CASAS_RUAS' in globals():
     RUAS.extend(CASAS_RUAS)
+if 'ESTAB_RUAS' in globals():
+    RUAS.extend(ESTAB_RUAS)
+if 'ZEUS_RUAS' in globals():
+    RUAS.extend(ZEUS_RUAS)
 for lado_, k_ in LENT:
     if lado_ == 's': RUAS.append(('v', LX0+k_*LC+2, RY1, LX0+(k_+1)*LC-2, LY0))
     else: RUAS.append(('h', NX1, LY0+k_*LC+2, LX0, LY0+(k_+1)*LC-2))
@@ -192,7 +200,7 @@ def plant_near(cx_, cy_, r0=5, r1=40):
 PONTAS = []
 for o, a, b, c, d in RUAS:
     PONTAS += [(a, (b+d)/2), (c, (b+d)/2)] if o == 'h' else [((a+c)/2, b), ((a+c)/2, d)]
-GATES = [((NX0+NX1)/2, YS_MURO+20), (XE, (RY0+RY1)/2), ((PX0+PX1)/2, YN_MURO-20), ((NX0+NX1)/2, YN_MURO-20)]
+GATES = [((NX0+NX1)/2, YS_MURO_LESTE+20), (XE, (RY0+RY1)/2), ((PX0+PX1)/2, YN_MURO-20), ((NX0+NX1)/2, YN_MURO-20)]
 for (x, y) in PONTAS + GATES:
     if not dentro_da_muralha(x, y, 6):
         continue
@@ -221,7 +229,8 @@ while placed < 4300 and tries < 300000:
     tries += 1
     x, y = random.uniform(-650, XE+700), random.uniform(-600, 515)
     if -14 < x < XE+14 and YS_MURO-14 < y < 566: continue
-    if X_SUL_CASAS-14 < x < XE+14 and YS_MURO_LESTE-14 < y <= YS_MURO+14: continue
+    if X_ZEUS_E-14 < x < XE+14 and YS_MURO_LESTE-14 < y <= YS_MURO+14: continue
+    if -14 < x < X_ZEUS_E+14 and YS_MURO_ZEUS-14 < y <= YS_MURO+14: continue
     if not ok(x, y, 4) or SERRA_P.contains(Point(x, y)): continue
     if (math.sin(x/70)+math.cos(y/55)+math.sin((x+y)/90)) < -0.2 and random.random() < 0.75: continue
     tree(x, y, 'oliveira' if random.random() < 0.55 else 'cipreste'); placed += 1
