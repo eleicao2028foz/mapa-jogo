@@ -1,5 +1,13 @@
 
 places['templo_apolo'] = {'nome': 'Templo de Apolo', 'status': 'Aprovado', 'onde': 'Canto da muralha sul com o muro oeste, ao sul do Centro de Treinamento e da Torre de Hermes (expansão sul), até o caminho claro que cruza o quarteirão.', 'oque': 'Aprovado em 25/11/2026 (antes Torre de Apolo): templo estilo deus do sol, 4 colunas brancas de topo dourado, lira gigante de pedra na fachada e cúpula dourada. Salão grande com uma única entrada e o altar de Apolo no lado oposto. Missão do nível 8: ao entrar a lira causa sonolência (jogadores 50% mais lentos; não afeta as Harpistas); a cada 10 s, 1 Harpista de Apolo por jogador sai de uma coluna. As Harpistas de Apolo não saem do templo nem atacam para fora do templo. Ao interagir com o altar, um brilho toma conta do jogador, ele recebe a magia Ignipes e mais nada; depois precisa sair do templo voltando pelo caminho (sem teletransporte). Quando o jogador ganha a magia Ignipes no altar, para ele param de nascer Harpistas de Apolo; para os outros jogadores que estiverem na sala (que ainda não pegaram a magia), os monstros continuam nascendo normalmente.', 'mapa': 'Visual aprovado em 25/11/2026 (entrada única ao norte, altar oposto, cúpula dourada, 4 colunas brancas de topo dourado, lira de pedra no frontão). Lote ampliado para o canto sudoeste em 25/11/2026.'}
+places['templo_hera'] = {
+    'nome': 'Templo de Hera',
+    'status': 'Proposta (não aprovado)',
+    'onde': 'Lote le2, no leste da cidade: (915, 8 a 1162, 222). Posição proposta (1/12/2026).',
+    'oque': 'Local proposto para o templo das magias de deuses do nível 10. Aprovado em 1/12/2026: Impetus (Mago) e Ictus (Knight e Paladino). Missão/provação: a definir pelo Vinicyus (não bolar).',
+    'mapa': 'Visual Proposta (1/12/2026): salão com colunas, entrada ao norte, altar ilustrativo ao sul, acentos em ouro e verde. O lote inteiro é o local sugerido; o prédio desenhado no centro é ilustrativo.',
+}
+
 
 _CT_PEND = 'Acesso só a partir do level 5 (aprovado 24/11/2026). Vendedor de comidas: Sítos (aprovado). Preços aprovados em 25/11/2026: Kerási 2, Coxa de Kórax 8, Carne de Caranguejo 10, Tentáculo de Polýpous 15 dracmas de bronze. Pendente: sets/armaduras dos sparrings. Layout no mapa: Proposta.'
 places['centro_treinamento'] = {'nome': 'Centro de Treinamento', 'status': 'Parcial', 'onde': 'Quarteirão cinza ao sul do Templo, entre o muro da montanha e o mercado.', 'oque': 'Aprovado em 24/11/2026: zona sem PvP (os jogadores não se atacam nem recebem dano de outros jogadores, mas podem lançar magias); o local enche vida e mana; o jogador pode treinar com o seu bichinho; Guerreiros Sparrings espalhados pelo campo; barraca com NPC vendedor de comidas. ' + _CT_PEND, 'mapa': 'Campo de treino, sparrings (quantidade ilustrativa), área do bichinho, barraca e faixa azul de zona segura: tudo Proposta.'}
@@ -69,6 +77,7 @@ labels = [
  ('Treino com o bichinho', 181, 92, 'treino_bichinho', 'aprovado', 'layout proposta'),
  ('Zona segura (sem PvP)', 14, 14, 'zona_segura_centro', 'aprovado', 'magias liberadas'),
  ('Templo de Ártemis', 868, 148, 'templo_artemis', 'parcial', 'bichinhos aprendem habilidades · sobre as árvores · só entra quem tem a Bênção do Templo de Ártemis'),
+ ('Templo de Hera', 1038.5, 115, 'templo_hera', 'prop', 'local proposto · missão: a definir pelo Vinicyus · Impetus e Ictus'),
  ('Ala da Fada', 849, 210, 'ala_fada', 'parcial', 'conteúdo a definir'),
  ('Ala do Duende', 908, 128, 'ala_duende', 'parcial', 'conteúdo a definir'),
  ('Ala da Coruja', 849, 44, 'ala_coruja', 'parcial', 'conteúdo a definir'),
@@ -103,8 +112,8 @@ labels = [
  ('Porta inquebrável de metal', 10.2, 513, 'porta_inquebravel_montanha', 'parcial', 'fechada por enquanto'),
 ]
 for key, (a, b, c, d) in LOTES.items():
-    if key in ('nw', 'sw'):
-        continue  # nw: Pátio dos Mineiros; sw: Centro de Treinamento (23/11/2026)
+    if key in ('nw', 'sw', 'le2'):
+        continue  # nw: Pátio dos Mineiros; sw: Centro de Treinamento; le2: Templo de Hera (local proposto, 1/12/2026)
     labels.append(('a definir', 265 if key == 's' else (a+c)/2, 40 if key == 's' else (b+d)/2, 'lote', 'def', ''))
 for i, (x, y) in enumerate(SUB):
     labels.append((f'Subsolo {i+1}', x, y, 'subsolo', 'prop', ''))
@@ -119,7 +128,7 @@ def tgt(key, x, y, z=17.6, a=0, p=None, pitch=55, bearing=-18):
 for n, x, y in npcs: tgt(n, x, y, 17.9, pitch=42, bearing=180)
 tgt('mercado', 358, 175, 17.6); tgt('templo', PC, 745, 17.5, pitch=62, bearing=-28); tgt('Poseidon', PC, 760, 17.7, pitch=62, bearing=-28)
 tgt('biblioteca', 386, 372, 17.4); tgt('torre', 357, 58, 16.7, pitch=62); tgt('barco', 560, 598, 18.2); tgt('farol', FAROL_X, FAROL_Y, 17.4, pitch=56, bearing=-40)
-tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
+tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_hera', 1038.5, 115, 17.4, pitch=55, bearing=20); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
 tgt('guarita_desabada', -6, 440, 19.05, pitch=58, bearing=55)
 tgt('caminho_kyras', -108, 380, 17.3, a=-5, pitch=50, bearing=30)
 tgt('esconderijo_goblins', -255, 290, 17.85, a=-5, pitch=42, bearing=25)
