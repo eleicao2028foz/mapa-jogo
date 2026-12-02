@@ -7,9 +7,14 @@
 # Como comprar (plataforma ou NPC): em aberto — nenhum NPC nem plataforma.
 # Expansão um pouco ao sul do lote (YS_MURO_LESTE = -210, só neste setor):
 # Proposta, sem invadir o que já existia.
+# Também no lote sul_h (365, -132, 500, -7), a oeste da avenida central, ao sul
+# do prédio das lojas e da Torre de Hermes, junto ao Portão sul (pedido extra
+# de 2/12/2026: “e nesse lugar, também coloque casas”). Local aprovado pelo
+# pedido; visual Proposta. Não invade o Templo de Apolo (oeste do caminho 355–365).
 
 P_CASAS = 'casas_jogadores'
 P_EXT = 'expansao_casas_sul'
+P_OESTE = 'casas_avenida_sul'
 
 # ruas internas (também usadas depois para Kerási em p4_serra_arvores)
 # ('h'|'v', x0, y0, x1, y1)
@@ -21,12 +26,29 @@ CASAS_RUAS = [
     ('h', 915, -97, 1162, -87),
     ('h', 915, -142, 1162, -132),
     ('h', 915, -177, 1162, -167),
+    # lote sul_h, oeste da avenida (local aprovado 2/12/2026)
+    ('v', 355, -132, 365, 8),          # caminho já existente (Apolo a oeste)
+    ('v', 427, -132, 439, -7),
+    # (não entra no eixo da avenida/portão: a faixa 500–508 é só calçada visual, abaixo)
+    ('h', 365, -52, 500, -42),
+    ('h', 365, -97, 500, -87),
 ]
 
+_RUAS_JA = {
+    (905, YS_MURO_LESTE + 8, 915, 8),
+    (355, -132, 365, 8),  # em p3 só vai até y=-7; o trecho até 8 já é a rua leste–oeste
+}
 for o, a, b, c, d in CASAS_RUAS:
-    if (a, b, c, d) == (905, YS_MURO_LESTE + 8, 915, 8):
+    if (a, b, c, d) in _RUAS_JA:
+        # o caminho 355–365 existente cobre só y=-132..-7; não redesenhar
+        if (a, b, c, d) == (355, -132, 365, 8):
+            continue
         continue
-    F(rect(a, b, c, d), 'caminho', P_CASAS)
+    place = P_OESTE if c <= 520 else P_CASAS
+    F(rect(a, b, c, d), 'caminho', place)
+# caminho 355–365 já existe até y=-7; nada a acrescentar
+# calçada visual entre o lote sul_h e a avenida, parando antes da torre do Portão sul
+F(rect(500, -120, 508, -7), 'caminho', P_OESTE)
 
 # quarteirões gramados (por cima do lote cinza)
 for boxc, place in (
@@ -45,6 +67,12 @@ for boxc, place in (
         ((915, -202, 991, -177), P_EXT),
         ((1003, -202, 1076, -177), P_EXT),
         ((1088, -202, 1162, -177), P_EXT),
+        ((365, -42, 427, -7), P_OESTE),
+        ((439, -42, 500, -7), P_OESTE),
+        ((365, -87, 427, -52), P_OESTE),
+        ((439, -87, 500, -52), P_OESTE),
+        ((365, -132, 427, -97), P_OESTE),
+        ((439, -132, 500, -97), P_OESTE),
 ):
     F(rect(*boxc), 'grama', place)
 
@@ -314,6 +342,38 @@ for x in (1008, 1022, 1036, 1050):
 for x in (1094, 1108, 1122, 1136):
     _add('peq', x, -187, x + 8, -177, 'n', P_EXT)
 
+
+# ===== lote sul_h, oeste da avenida (local aprovado 2/12/2026) =====
+# C1-N (365–427, -42..-7): 3+3 pequenas
+for x in (368, 382, 396):
+    _add('peq', x, -17, x + 8, -7, 'n', P_OESTE)
+for x in (370, 384, 398):
+    _add('peq', x, -42, x + 8, -32, 's', P_OESTE)
+
+# C2-N (439–500, -42..-7): 2 grandes voltadas para a rua das lojas
+_add('grd', 446, -25, 462, -7, 'n', P_OESTE)
+_add('grd', 476, -25, 492, -7, 'n', P_OESTE)
+
+# C1-M (365–427, -87..-52): 2+2 médias
+for x in (370, 396):
+    _add('med', x, -66, x + 12, -52, 'n', P_OESTE)
+for x in (374, 400):
+    _add('med', x, -87, x + 12, -73, 's', P_OESTE)
+
+# C2-M: pracinha (sem casas) — abaixo
+
+# C1-S (365–427, -132..-97): 3+3 pequenas
+for x in (368, 382, 396):
+    _add('peq', x, -107, x + 8, -97, 'n', P_OESTE)
+for x in (370, 384, 398):
+    _add('peq', x, -132, x + 8, -122, 's', P_OESTE)
+
+# C2-S (439–500, -132..-97): 2+2 médias
+for x in (446, 470):
+    _add('med', x, -111, x + 12, -97, 'n', P_OESTE)
+for x in (450, 474):
+    _add('med', x, -132, x + 12, -118, 's', P_OESTE)
+
 # conferir sobreposição grosseira
 for i, a in enumerate(CASAS):
     ax0, ay0, ax1, ay1 = a[1], a[2], a[3], a[4]
@@ -360,8 +420,23 @@ for i, (x, y, place) in enumerate((
         (1152, -114, P_CASAS), (1066, -124, P_CASAS),
         (976, -155, P_EXT), (1066, -155, P_EXT), (1152, -155, P_EXT),
         (976, -196, P_EXT), (1066, -196, P_EXT), (1152, -196, P_EXT),
+        (410, -24, P_OESTE), (410, -70, P_OESTE), (410, -114, P_OESTE),
+        (488, -24, P_OESTE), (488, -114, P_OESTE),
 )):
     _olive_baixa(x, y, place=place, seed=80 + i)
+
+# pracinha do lote sul_h (C2-M), visual Proposta
+OXC, OYC = 469.5, -69.5
+S(circ(OXC, OYC, 4.4, 12), 0, 0.45, _STONE_S, 'predios', P_OESTE)
+S(circ(OXC, OYC, 3.5, 12), 0.45, 0.7, '#d9b343', 'predios', P_OESTE)
+F(circ(OXC, OYC, 2.8, 12), 'agua', P_OESTE)
+S(circ(OXC, OYC, 0.55, 8), 0.5, 1.4, MARBLE, 'predios', P_OESTE)
+for ang, r in ((0.5, 8.2), (2.1, 8.0), (3.7, 8.2), (5.3, 8.0)):
+    _banco_casa(OXC + r * math.cos(ang), OYC + r * math.sin(ang), horiz=abs(math.cos(ang)) < 0.7, place=P_OESTE)
+for boxc in ((443, -84, 455, -80), (483, -84, 495, -80), (443, -58, 455, -54), (483, -58, 495, -54)):
+    _cantero(*boxc, place=P_OESTE)
+for x, y in ((443, -53), (496, -53), (443, -86), (496, -86)):
+    _lampiao_casa(x, y, P_OESTE)
 
 # lampiões ao longo das ruas (dois lados, ~20 m)
 _lamp_pts = []
@@ -369,18 +444,22 @@ for o, a, b, c, d in CASAS_RUAS:
     if o == 'h':
         y0, y1 = b, d
         for x in range(int(a) + 8, int(c) - 6, 20):
-            _lamp_pts.append((x + 0.5, y0 + 1.1, P_CASAS if y0 > -150 else P_EXT))
-            _lamp_pts.append((x + 10.5, y1 - 1.1, P_CASAS if y0 > -150 else P_EXT))
+            _lamp_pts.append((x + 0.5, y0 + 1.1, P_OESTE if a < 600 else (P_CASAS if y0 > -150 else P_EXT)))
+            _lamp_pts.append((x + 10.5, y1 - 1.1, P_OESTE if a < 600 else (P_CASAS if y0 > -150 else P_EXT)))
     else:
         x0, x1 = a, c
         y_lo, y_hi = b, d
         for y in range(int(y_lo) + 8, int(y_hi) - 6, 20):
-            _lamp_pts.append((x0 + 1.1, y + 0.5, P_CASAS if y > -150 else P_EXT))
-            _lamp_pts.append((x1 - 1.1, y + 10.5, P_CASAS if y > -150 else P_EXT))
-# também na rua norte do lote (já existente, y=-7..8)
+            pl = P_OESTE if x0 < 600 else (P_CASAS if y > -150 else P_EXT)
+            _lamp_pts.append((x0 + 1.1, y + 0.5, pl))
+            _lamp_pts.append((x1 - 1.1, y + 10.5, pl))
+# também na rua norte dos dois bairros (já existente, y=-7..8)
 for x in range(923, 1155, 20):
     _lamp_pts.append((x, -6.0, P_CASAS))
     _lamp_pts.append((x + 10, 6.5, P_CASAS))
+for x in range(373, 500, 20):
+    _lamp_pts.append((x, -6.0, P_OESTE))
+    _lamp_pts.append((x + 10, 6.5, P_OESTE))
 
 _seen = set()
 for x, y, place in _lamp_pts:
@@ -395,12 +474,16 @@ for x, y, place in _lamp_pts:
 
 _n = {'peq': 0, 'med': 0, 'grd': 0}
 _n_ext = {'peq': 0, 'med': 0, 'grd': 0}
+_n_oe = {'peq': 0, 'med': 0, 'grd': 0}
 for typ, *_, place in CASAS:
     _n[typ] += 1
     if place == P_EXT:
         _n_ext[typ] += 1
+    if place == P_OESTE:
+        _n_oe[typ] += 1
 print(
     'casas dos jogadores: total', len(CASAS),
     'pequenas', _n['peq'], 'médias', _n['med'], 'grandes', _n['grd'],
-    '(na expansão proposta:', _n_ext['peq'], _n_ext['med'], _n_ext['grd'], ')'
+    '(expansão leste proposta:', _n_ext['peq'], _n_ext['med'], _n_ext['grd'],
+    '; lote sul_h / oeste da avenida:', _n_oe['peq'], _n_oe['med'], _n_oe['grd'], ')'
 )

@@ -28,7 +28,7 @@ LOTES = {'nw': (8, 345, 200, 428),
          # 'a definir' alinhada às colunas da cidade, com rua leste–oeste no traçado da antiga muralha.
          # sul_w (8–200) e a parte oeste de sul_h (213–355) formam o Templo de Apolo (25/11/2026).
          # sul_h: a parte oeste (213–355) passou ao Templo de Apolo (aprovado 25/11/2026; forma: Proposta).
-         'sul_h': (365, -132, 500, -7),
+         'sul_h': (365, -132, 500, -7),  # Casas dos jogadores, oeste da avenida (2/12/2026; local aprovado; visual: Proposta)
          'sul_se': (580, -132, 662, -7),
          'sul_le': (680, -132, 793, -7),
          'sul_art': (793, -132, 905, -7),
