@@ -1,6 +1,10 @@
 # ===== CONFIG DA CIDADE (mude aqui para expandir) =====
 XE = 1170       # muralha leste (expandida para o leste em 16/11/2026; antes 670)
 YS_MURO = -140  # muralha sul empurrada para a área verde (aprovado 23/11/2026; tamanho e traçado: Proposta)
+# Expansão sul adicional (2/12/2026, Proposta): só no setor leste das casas dos jogadores,
+# a partir do caminho 905–915 (oeste do lote sul_le2), sem invadir os outros quarteirões.
+X_SUL_CASAS = 905
+YS_MURO_LESTE = -210
 # Muro norte recuado (aprovado 23/11/2026): praia, porto e farol ficam FORA dos muros,
 # entre a muralha e o mar. YN é o canto nordeste (logo ao norte do Labirinto).
 YN_COSTA = 552          # antiga linha da muralha / referência da beira
@@ -16,7 +20,8 @@ F(rect(-2500, 548, 3000, 566), 'raso', 'mar')
 F(LAND, 'campo', 'fora')
 F(rect(-2500, 520, 3000, 552), 'areia', 'praia')
 F(rect(3, 455, XE-3, 552), 'areia', 'praia')
-F(rect(3, YS_MURO+3, XE-3, 455), 'grama', 'visao')
+F(rect(3, YS_MURO+3, X_SUL_CASAS, 455), 'grama', 'visao')
+F(rect(X_SUL_CASAS, YS_MURO_LESTE+3, XE-3, 455), 'grama', 'visao')
 LOTES = {'nw': (8, 345, 200, 428),
          'sw': (8, 8, 200, 125),  # Centro de Treinamento (23/11/2026; conteúdo a definir). 'w' passou ao Templo (templo comum).
          # Expansão sul (23/11/2026, aprovada; tamanho e traçado: Proposta): uma faixa de quarteirões
@@ -27,7 +32,10 @@ LOTES = {'nw': (8, 345, 200, 428),
          'sul_se': (580, -132, 662, -7),
          'sul_le': (680, -132, 793, -7),
          'sul_art': (793, -132, 905, -7),
-         'sul_le2': (915, -132, XE-8, -7),
+         'sul_le2': (915, -132, XE-8, -7),  # Casas dos jogadores (2/12/2026; local aprovado; visual: Proposta)
+         # Expansão sul das casas (2/12/2026, Proposta): faixa imediatamente ao sul de sul_le2,
+         # até o novo muro em YS_MURO_LESTE, sem invadir sul_art nem o restante da muralha sul.
+         'sul_casas_ext': (915, YS_MURO_LESTE+8, XE-8, -132),
          # se e s saíram: ocupados (23/11/2026) pelo Centro de Guerreiros e pela Torre de Hermes.
          # le1 (metade direita do quarteirão grande à direita do Centro, 793–905) passou
          # ao Templo de Ártemis (aprovado 23/11/2026; forma no mapa: Proposta).
@@ -46,7 +54,7 @@ F(rect(8, -7, NX0, 8), 'caminho', 'caminho')
 F(rect(NX1, -7, XE-8, 8), 'caminho', 'caminho')
 F(rect(355, -132, 365, -7), 'caminho', 'caminho')  # caminho claro que cruza o quarteirão (oeste = Templo de Apolo)
 F(rect(662, -132, 680, -7), 'caminho', 'caminho')
-F(rect(905, -132, 915, -7), 'caminho', 'caminho')
+F(rect(905, YS_MURO_LESTE+8, 915, -7), 'caminho', 'caminho')  # caminho oeste do lote, prolongado na expansão (Proposta)
 F(circ(536, 260, 44, 28), 'caminho', 'trevo')
 F(circ(536, 260, 15, 20), 'grama', 'trevo')
 F(rect(PX0, RY1, PX1, 476), 'caminho_prop', 'caminho_prop')
@@ -56,8 +64,11 @@ F(rect(205, 112, 505, 118), 'trilha', 'mercado')
 WT, WH = 7, 10
 MTN_X = 186     # a serra ocupa o canto noroeste dentro dos muros até aqui
 MTN_Y = 440     # e desce pela muralha oeste até aqui
-segs = [((0, YS_MURO), (NX0, YS_MURO)), ((NX1, YS_MURO), (XE, YS_MURO)),
-        ((XE, YS_MURO), (XE, RY0-4)), ((XE, RY1+4), (XE, YN_MURO_E)),
+segs = [((0, YS_MURO), (NX0, YS_MURO)), ((NX1, YS_MURO), (X_SUL_CASAS, YS_MURO)),
+        # dogleg da expansão das casas (Proposta, 2/12/2026): o muro desce só no setor leste
+        ((X_SUL_CASAS, YS_MURO), (X_SUL_CASAS, YS_MURO_LESTE)),
+        ((X_SUL_CASAS, YS_MURO_LESTE), (XE, YS_MURO_LESTE)),
+        ((XE, YS_MURO_LESTE), (XE, RY0-4)), ((XE, RY1+4), (XE, YN_MURO_E)),
         ((0, YS_MURO), (0, MTN_Y)),
         # muralha norte recuada (23/11/2026): praia, porto e farol do lado de fora
         ((MTN_X, YN_MURO_W), (PX0+8, YN_MURO_W)),          # até o jamb do portão do píer, a norte da fenda
@@ -81,12 +92,12 @@ for (ax, ay), (bx, by) in segs:
         else: q = rect(ax-WT/2, min(py0, py1), ax+WT/2, max(py0, py1))
         S(q, WH, WH+1.8, '#7d7466', 'muros', 'muros')
 # torres comuns ao longo do muro (as dos cantos viraram GUARITAS, abaixo)
-for (tx, ty) in [(XE, RY0-12), (XE, RY1+12), (400, YN_MURO), (0, 220), (260, YS_MURO), (335, YN_MURO), (800, YS_MURO), (1000, YS_MURO), (800, YN_MURO_E), (1000, YN_MURO_E), (XE, 120), (XE, 420), (XE, YS_MURO/2), (0, YS_MURO/2), (X_JOG, (YN_MURO+YN_MURO_E)/2)]:
+for (tx, ty) in [(XE, RY0-12), (XE, RY1+12), (400, YN_MURO), (0, 220), (260, YS_MURO), (335, YN_MURO), (800, YS_MURO), (1000, YS_MURO_LESTE), (X_SUL_CASAS, YS_MURO_LESTE), (800, YN_MURO_E), (1000, YN_MURO_E), (XE, 120), (XE, 420), (XE, YS_MURO/2), (XE, (YS_MURO+YS_MURO_LESTE)/2), (0, YS_MURO/2), (X_JOG, (YN_MURO+YN_MURO_E)/2)]:
     S(rect(tx-7, ty-7, tx+7, ty+7), 0, 15, '#857c6c', 'muros', 'muros')
     S(rect(tx-8, ty-8, tx+8, ty+8), 15, 16.5, '#6f6759', 'muros', 'muros')
 # --- GUARITAS dos cantos (aprovadas 16/11/2026). Para expandir a cidade, basta mudar/adicionar itens nesta lista. ---
 GUARITAS = [  # (x, y, nome, cor do estandarte)
-    (0, YS_MURO, 'Guarita sudoeste', '#2f5fa8'), (XE, YS_MURO, 'Guarita sudeste', '#2f5fa8'), (XE, YN_MURO_E, 'Guarita nordeste', '#2f5fa8'),
+    (0, YS_MURO, 'Guarita sudoeste', '#2f5fa8'), (XE, YS_MURO_LESTE, 'Guarita sudeste', '#2f5fa8'), (XE, YN_MURO_E, 'Guarita nordeste', '#2f5fa8'),
     (0, MTN_Y, 'Guarita noroeste (oeste)', '#2f5fa8'),
     (168, YN_MURO_W, 'Guarita noroeste (norte)', '#2f5fa8')]  # no encontro muro/serra, a oeste da fenda (não sobrepõe a entrada)
 GSTONE, GDARK, GTOP = '#8a8171', '#6f6759', '#a39a88'
@@ -144,8 +155,12 @@ portao_norte(NX0-8, NX1+8, YN_MURO, 'portoes')
 portao_norte(NX0-8, NX1+8, YS_MURO, 'portoes')  # Portão sul acompanha a muralha (expansão 23/11/2026; traçado Proposta)
 
 def dentro_da_muralha(x, y, margem=6):
-    """Interior da cidade (muralha norte recuada; muralha sul expandida, 23/11/2026)."""
-    if not (margem < x < XE - margem and y > YS_MURO + margem):
+    """Interior da cidade (muralha norte recuada; muralha sul expandida, 23/11/2026;
+    dogleg leste das casas, Proposta 2/12/2026)."""
+    if not (margem < x < XE - margem):
+        return False
+    y_sul = YS_MURO_LESTE if x >= X_SUL_CASAS else YS_MURO
+    if y <= y_sul + margem:
         return False
     if x < X_JOG:
         return y < YN_MURO - margem
@@ -154,7 +169,10 @@ for i in range(18):
     side = i % 3
     t = random.uniform(30, 500)
     t = random.uniform(30, XE-30) if side == 0 else t
-    x, y = {0: (t, YS_MURO+7), 1: (XE-7, min(t, 540)), 2: (7, min(t, 420))}[side]
+    if side == 0 and t >= X_SUL_CASAS:
+        x, y = (t, YS_MURO_LESTE+7)
+    else:
+        x, y = {0: (t, YS_MURO+7), 1: (XE-7, min(t, 540)), 2: (7, min(t, 420))}[side]
     if NX0-10 < x < NX1+10 and y < YS_MURO+20: continue
     if x > XE-15 and RY0-15 < y < RY1+15: continue
     S(circ(x, y, 2.4, 6), 0, 1.4, '#9a958c', 'muros', 'pedras')
