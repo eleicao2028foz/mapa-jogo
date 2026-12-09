@@ -321,7 +321,7 @@ sets = {}
 for d in sets_rows: sets.setdefault(d['Set'], []).append(d)
 setsL = []
 for sname, pcs in sets.items():
-    campos = [[fmt(p.get('Peça', '')), ' · '.join(fmt(p[k]) for k in ('Tipo / slot', 'Atributo principal', 'Peso (oz)', 'Vocação') if k in p)] for p in pcs]
+    campos = [[fmt(p.get('Peça', '')), ' · '.join(fmt(p[k]) for k in ('Tipo / slot', 'Atributo principal', 'Peso (oz)', 'Vocação') if k in p) + ((' · ' + fmt(p['Notas'])) if p.get('Peça') == 'Talismã Selḗnē' and p.get('Notas') else '')] for p in pcs]
     notas = [p.get('Notas') for p in pcs if p.get('Notas')]
     e = {'nome': sname, 'status': fmt(pcs[0].get('Status da atribuição', '')), 'campos': campos + ([['Notas', notas[0]]] if notas else [])}
     if sname == 'Set Hóplon':
