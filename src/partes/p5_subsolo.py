@@ -296,7 +296,7 @@ _n = 6
 for _i in range(_n):
     _y1 = EYN_ - _i*2.0; _y0 = _y1 - 2.0
     SG(box(EX0_, _y0, EX1_, _y1), 0, max(0.15, 2.4 - _i*0.42), '#9aa3ad' if _i % 2 == 0 else '#6b7480', 'sub-escadas', 'escada_sala_nova_sul', a=-2)
-SL('Escada para baixo', EX0_-13, 4.0, 'escada_sala_nova_sul', -2, 'conteúdo a definir pelo Vinicyus')
+SL('Escada para baixo', EX0_-13, 4.0, 'escada_sala_nova_sul', -2, 'desce para a área de mineração com pedras de lava (aprovado 09/12/2026)')
 
 # andar −3: TEMPLO DE HADES (tema, forma e posições aprovados em princípio em 1/12/2026; números do desenho não alterados)
 T3 = box(200, 30, 500, 225)                                    # salão escuro e muito grande (estilo biblioteca da Atena)

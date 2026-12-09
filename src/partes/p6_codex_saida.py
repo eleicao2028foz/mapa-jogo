@@ -351,6 +351,10 @@ for e in alq: e.pop('alvo', None)
 magias = [entrada(d, alvo_txt=d.get('Como aprende', '')) for d in tabela('Magias')]
 for e in magias: e['nome'] = e['nome'] + ' — ' + next((v for k, v in e['campos'] if k == 'Vocação'), '')
 monstros = [entrada(d, alvo_txt=d.get('Local', '')) for d in tabela('Monstros')]
+monstros.insert(0, {'nome': 'Regras gerais dos monstros', 'status': 'Aprovado', 'campos': [
+    ['Regra de monstros e escadas (aprovada em 09/12/2026)', 'Monstro não sobe escada nem desce: os monstros ficam presos ao andar deles. Palavras do Vinicyus: “monstro não sobem escadas, nem descem”.'],
+    ['Regra de lurar monstro para longe (aprovada em 09/12/2026)', 'Se alguém tentar lurar um monstro muito longe do local de origem dele, o monstro desaparece. Palavras do Vinicyus: “se alguém tentar lurar muito longe do local de origem de um monstro ele desaparece”. Distância máxima: Proposta minha, 50 quadrados (50 m); referência: deSpawnRadius = 50 do config.lua padrão do TFS (servidores OT).'],
+]})
 for e in monstros:
     if DROPS.get(e['nome']): e['lista'] = ['Loot (aba Drops e Loot)'] + DROPS[e['nome']]
 trocas = tabela('Trocas e Preços')

@@ -110,7 +110,7 @@ function setAndar(a){
     const f = JSON.parse(JSON.stringify(base)); f[f.length-1] = ['==',['get','a'],a];
     map.setFilter(id, f);
   });
-  document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5);
+  document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5); document.body.classList.toggle('a6', a === -6);
   document.querySelectorAll('#subbar [data-andar]').forEach(b => b.classList.toggle('on', +b.dataset.andar === a));
 }
 function setModo(m, a){

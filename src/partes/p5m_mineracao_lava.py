@@ -1,0 +1,56 @@
+# 09/12/2026 — andar abaixo da escada no fundo da sala nova (Catacumbas −2).
+# Palavras do Vinicyus: “a escada para baixo, vai dar um loca de mineração, com umas pedras que tem tipo uma lava derretida nelas...
+# um local nem grande nem pequeno de mineração com algumas pedras dessas ai, para poder minerar”.
+# Aprovado: a área de mineração e as pedras com lava derretida, mineráveis. Sem monstros (ele não pediu).
+# Proposta minha: identificação do andar no mapa (a=-6), tamanho, quantidade e visual das pedras, nome da área e da pedra.
+A6 = -6
+MIN_X0, MIN_X1 = 162.0, 210.0     # 48 m leste-oeste
+MIN_Y0, MIN_Y1 = -27.0, 11.0      # 38 m norte-sul  → ≈ 1 800 m² (proposta)
+_cave = blob((MIN_X0+MIN_X1)/2, (MIN_Y0+MIN_Y1)/2, (MIN_X1-MIN_X0)/2, (MIN_Y1-MIN_Y0)/2, n=28, j=0.07, seed=606)
+CAVE_MIN = Polygon(_cave)
+# chegada da escada: a escada do andar −2 ocupa x 181..191, y −2..10 e desce para o sul; o pé fica em y≈−2.
+ESC_X0, ESC_X1 = 181.0, 191.0
+LIGA_ESC = box(ESC_X0, -4.0, ESC_X1, 10.0)
+floor6 = unary_union([CAVE_MIN, LIGA_ESC]).buffer(0)
+assert floor6.contains(Point(186, -2.5)), 'pé da escada fora da área de mineração'
+walls6 = floor6.buffer(6, join_style=2).difference(floor6)
+FG(floor6, 'sub-piso2', 'mineracao_lava', a=A6)
+SG(walls6, 0, 9, '#3e3a3a', 'sub-paredes', 'mineracao_lava', a=A6)
+# escada (continuação da escada do −2): degraus subindo para o norte até o andar −2
+FG(box(ESC_X0, -2.0, ESC_X1, 10.0), 'sub-poco', 'escada_sala_nova_sul', a=A6)
+for _i in range(6):
+    _y0 = -2.0 + _i*2.0
+    SG(box(ESC_X0, _y0, ESC_X1, _y0+2.0), 0, 0.15 + _i*0.42, '#9aa3ad' if _i % 2 == 0 else '#6b7480', 'sub-escadas', 'escada_sala_nova_sul', a=A6)
+SL('Escada ↑ para a sala nova (−2)', 186, 12.5, 'escada_sala_nova_sul', A6, 'liga a escada do fundo da sala nova')
+# pedras mineráveis com veios de lava derretida (quantidade: Proposta — 8)
+PEDRAS_LAVA = [(172, -4), (176, -17), (190, -20), (201, -12), (202, 2), (170, -11), (186, -12), (195, -19)]
+_rnd_l = random.Random(1209)
+for _k, (_px, _py) in enumerate(PEDRAS_LAVA):
+    _r = 3.2 + (_k % 3) * 0.5
+    _rock = blob(_px, _py, _r, _r*0.8, n=9, j=0.2, seed=300+_k)
+    SG(Polygon(_rock), 0, 2.6 + (_k % 2)*0.6, '#4a4340', 'sub-paredes', 'pedras_lava', a=A6)
+    SG(Polygon(blob(_px, _py, _r*0.7, _r*0.55, n=8, j=0.2, seed=400+_k)), 2.6 + (_k % 2)*0.6, 3.6 + (_k % 2)*0.6, '#554c47', 'sub-paredes', 'pedras_lava', a=A6)
+    # veios de lava derretida (laranja/vermelho brilhante) sobre a pedra
+    _top = 3.6 + (_k % 2)*0.6
+    for _v in range(3):
+        _ang = _rnd_l.uniform(0, math.pi)
+        _ln = _r*0.75
+        _cx = _px + _rnd_l.uniform(-0.8, 0.8); _cy = _py + _rnd_l.uniform(-0.6, 0.6)
+        _dx, _dy = math.cos(_ang)*_ln, math.sin(_ang)*_ln
+        _nx, _ny = -math.sin(_ang)*0.35, math.cos(_ang)*0.35
+        _veio = Polygon([(_cx-_dx+_nx, _cy-_dy+_ny), (_cx+_dx+_nx, _cy+_dy+_ny), (_cx+_dx-_nx, _cy+_dy-_ny), (_cx-_dx-_nx, _cy-_dy-_ny)])
+        SG(_veio, _top-0.05, _top+0.25, '#ff6a1a' if _v % 2 == 0 else '#e0341a', 'sub-paredes', 'pedras_lava', a=A6)
+    SG(Point(_px, _py).buffer(0.9, quad_segs=4), _top+0.2, _top+0.45, '#ffb347', 'sub-paredes', 'pedras_lava', a=A6)
+print('mineração de lava: pedras', len(PEDRAS_LAVA), 'área m²', round(floor6.area))
+SL('Área de mineração (proposta)', 176, -22, 'mineracao_lava', A6, 'abaixo da escada da sala nova · pedras com lava derretida · tamanho proposta')
+# 09/12/2026 — aprovado pelo Vinicyus: “e uma unica - Erínia vagando por ali”: UMA única Erínia vagando na área de mineração; nenhum outro monstro.
+# Posição ilustrativa. Regra aprovada 09/12/2026: monstro não sobe nem desce escadas (fica presa ao andar −6).
+SL('Erínias (única, vagando)', 195, 4, 'mon_Erínias', A6, '1 única · aprovado 09/12/2026 · não sobe a escada')
+SL('Pedras com lava derretida', 199, -6, 'pedras_lava', A6, 'mineráveis · quantidade proposta (8)')
+
+for a_ in (A6,):
+    F(rect(0, 0, X_JOG, YN_MURO), 'sub-fantasma', 'subsolo', a=a_)
+    F(rect(X_JOG, 0, XE, YN_MURO_E), 'sub-fantasma', 'subsolo', a=a_)
+
+places['mineracao_lava'] = {'nome': 'Área de mineração abaixo da escada da sala nova (Catacumbas −2)', 'status': 'Parcial / com ressalva', 'onde': 'Andar abaixo da escada que fica no fundo (lado sul) da sala nova, no fim do corredor com bolsões das Catacumbas −2. Chega-se pelo pé da escada.', 'oque': 'Aprovado em 09/12/2026, palavras do Vinicyus: “a escada para baixo, vai dar um loca de mineração, com umas pedras que tem tipo uma lava derretida nelas... um local nem grande nem pequeno de mineração com algumas pedras dessas ai, para poder minerar”. A área de mineração e as pedras com lava derretida, mineráveis, estão aprovadas. Visual de caverna no estilo das Catacumbas. Aprovado em 09/12/2026, palavras do Vinicyus: “e uma unica - Erínia vagando por ali”: UMA única Erínias vagando pela área e nenhum outro monstro. Regra aprovada 09/12/2026: monstro não sobe nem desce escadas, então a Erínias fica presa a este andar. Proposta minha: tamanho ≈48 × 38 m (≈1 400 m² de piso), entre o Barreiro (32 × 20 m) e a sala nova acima (44 × 34 m); 8 pedras com veios de lava; nome da área e da pedra; o que sai ao minerar e a chance; skill de Mineração exigido.', 'mapa': 'Tamanho, quantidade e visual das pedras: Proposta.'}
+places['pedras_lava'] = {'nome': 'Pedras com lava derretida (mineráveis)', 'status': 'Parcial / com ressalva', 'onde': 'Área de mineração abaixo da escada da sala nova (Catacumbas −2).', 'oque': 'Aprovado em 09/12/2026: pedras com tipo uma lava derretida nelas, para poder minerar. Proposta minha: nome “Pedra de Lava”; quantidade 8; Proposta minha de material: “Fragmento de Lava” (item novo proposto; peso 3 oz; descrição “Fragmento quente, com um brilho vermelho por dentro.”), 1 por clique; skill exigido: Mineração 16 (Proposta); tempo de volta da pedra: 5 min (Proposta, como o Barreiro).', 'mapa': 'Visual (rocha escura com veios laranja/vermelho): Proposta.'}

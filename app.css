@@ -30,7 +30,7 @@ ul.lst{margin:4px 0 0;padding-left:16px}ul.lst li{margin:3px 0}
 .mis{cursor:pointer;transform:translate(16px,-30px)}.mis b{position:absolute;right:-8px;top:-7px;background:#c4643c;color:#fff;border-radius:8px;font-size:9px;padding:0 4px}
 .hide-lbl .lbl,.hide-npc .npc,.hide-npc .mis,.hide-sub .lbl.prop{display:none}
 body.sub .lbl,body.sub .npc,body.sub .mis{display:none}
-.slbl{display:none}body.sub.a1 .slbl[data-a="-1"],body.sub.a2 .slbl[data-a="-2"],body.sub.a3 .slbl[data-a="-3"],body.sub.a4 .slbl[data-a="-4"],body.sub.a5 .slbl[data-a="-5"]{display:block}
+.slbl{display:none}body.sub.a1 .slbl[data-a="-1"],body.sub.a2 .slbl[data-a="-2"],body.sub.a3 .slbl[data-a="-3"],body.sub.a4 .slbl[data-a="-4"],body.sub.a5 .slbl[data-a="-5"],body.sub.a6 .slbl[data-a="-6"]{display:block}
 .maplibregl-popup{max-width:min(380px,86vw)!important}
 .maplibregl-popup-content{border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.4;max-height:min(52vh,440px);overflow-y:auto;overscroll-behavior:contain}
 .pp h3{margin:0 18px 4px 0;font-size:15px}.pp p{margin:5px 0}.pp .k{color:#8a7f6a;font-weight:700;font-size:11px;text-transform:uppercase}
