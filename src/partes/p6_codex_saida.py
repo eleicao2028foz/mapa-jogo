@@ -121,7 +121,7 @@ labels = [
  ('Hera Viva', LX0+36*LC, LY0+8*LC, 'mon_Hera Viva', 'ok', 'no Labirinto de Dédalo'),
  ('Escada ↓ Labirinto −1', LSX, LSY+10, 'escada_lab', 'prop', 'só com a Bênção do Labirinto de Dédalo · posição proposta'),
  ('Baú da Fórmula do Antídoto', BAX, BAY, 'formula_antidoto', 'ok', '4ª missão de Atos'),
- ('Fórmula da Pedra Astra Reforçada (escondida)', FRX-14, FRY+9, 'formula_pedra_astra_reforcada', 'ok', 'canto sudeste do labirinto · Alquimia 15'),
+ ('Estátua escondida (Fórmula da Pedra Astra Reforçada)', FRX+4, FRY-12, 'formula_pedra_astra_reforcada', 'ok', 'beco sem saída · canto noroeste do labirinto · Alquimia 15'),
  ('Fora da cidade', XE+150, 120, 'fora', 'def', 'a definir'),
  ('Centro de Guerreiros', CG_CX, CGY1+6, 'centro_guerreiros', 'ok', 'quarteirões aprovados · forma ilustrativa'),
  ('Templo', 104, 235, 'templo_comum', 'ok', 'nascimento e renascimento dos jogadores · visual proposta'),

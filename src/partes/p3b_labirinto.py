@@ -86,14 +86,15 @@ S(rect(BAX-2.4, BAY-1.8, BAX+2.4, BAY+1.8), 0, 0.3, '#cfc6b4', 'labirinto', 'for
 S(rect(BAX-1.5, BAY-0.95, BAX+1.5, BAY+0.95), 0.3, 1.6, '#8a5a32', 'labirinto', 'formula_antidoto')
 S(rect(BAX-1.6, BAY-1.05, BAX+1.6, BAY+1.05), 1.6, 2.0, '#6e4624', 'labirinto', 'formula_antidoto')
 S(rect(BAX-0.35, BAY-0.18, BAX+0.35, BAY+0.18), 2.0, 2.35, GOLD, 'labirinto', 'formula_antidoto')
-# Fórmula da Pedra Astra Reforçada escondida (aprovado 09/12/2026: “vai ficar escondida”) — cantinho sudeste do labirinto de sebe, célula (54, 0)
-FRX, FRY = LX0 + 54.5*LC, LY0 + 0.5*LC
-# pergaminho pequeno (forma ilustrativa)
-S(rect(FRX-1.1, FRY-1.1, FRX+1.1, FRY+1.1), 0, 0.25, '#cfc6b4', 'labirinto', 'formula_pedra_astra_reforcada')
-S(rect(FRX-0.8, FRY-3.0, FRX+0.8, FRY+0.6), 0.25, 0.75, '#f1e6c4', 'labirinto', 'formula_pedra_astra_reforcada')
-S(circ(FRX, FRY-3.0, 0.5, 8), 0.25, 0.85, '#d8c79a', 'labirinto', 'formula_pedra_astra_reforcada')
-S(circ(FRX, FRY+0.6, 0.5, 8), 0.25, 0.85, '#d8c79a', 'labirinto', 'formula_pedra_astra_reforcada')
-S(rect(FRX-0.85, FRY-1.35, FRX+0.85, FRY-1.05), 0.75, 0.95, '#8a2f2f', 'labirinto', 'formula_pedra_astra_reforcada')
+# Estátua escondida (Fórmula da Pedra Astra Reforçada) — aprovado 09/12/2026: mudada do canto sudeste para um beco sem saída no canto noroeste, célula (1, 17).
+# O jogador clica na estátua e recebe o pergaminho (1 clique, 1 vez por personagem; aprovado). Estilo/figura: Proposta.
+FRX, FRY = LX0 + 1.5*LC, LY0 + 17.5*LC
+S(rect(FRX-1.4, FRY-1.4, FRX+1.4, FRY+1.4), 0, 0.5, '#d9d2c3', 'labirinto', 'formula_pedra_astra_reforcada')      # base
+S(rect(FRX-1.0, FRY-1.0, FRX+1.0, FRY+1.0), 0.5, 2.6, MARBLE, 'labirinto', 'formula_pedra_astra_reforcada')       # pedestal
+S(rect(FRX-1.2, FRY-1.2, FRX+1.2, FRY+1.2), 2.6, 2.9, '#e8e0cd', 'labirinto', 'formula_pedra_astra_reforcada')    # tampo
+S(circ(FRX, FRY, 0.55, 8), 2.9, 5.2, MARBLE, 'labirinto', 'formula_pedra_astra_reforcada')                        # corpo da figura
+S(circ(FRX, FRY, 0.35, 8), 5.2, 5.9, MARBLE, 'labirinto', 'formula_pedra_astra_reforcada')                        # cabeça
+S(rect(FRX+0.3, FRY-0.25, FRX+1.1, FRY+0.25), 4.0, 4.4, '#e9dcb8', 'labirinto', 'formula_pedra_astra_reforcada')  # pergaminho na mão
 # escada para o labirinto subterrâneo (poço com degraus, ao norte da fonte)
 LSX, LSY = pcx, pcy+15
 F(rect(LSX-6, LSY-4, LSX+6, LSY+5), 'buraco', 'escada_lab')
