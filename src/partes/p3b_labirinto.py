@@ -86,6 +86,14 @@ S(rect(BAX-2.4, BAY-1.8, BAX+2.4, BAY+1.8), 0, 0.3, '#cfc6b4', 'labirinto', 'for
 S(rect(BAX-1.5, BAY-0.95, BAX+1.5, BAY+0.95), 0.3, 1.6, '#8a5a32', 'labirinto', 'formula_antidoto')
 S(rect(BAX-1.6, BAY-1.05, BAX+1.6, BAY+1.05), 1.6, 2.0, '#6e4624', 'labirinto', 'formula_antidoto')
 S(rect(BAX-0.35, BAY-0.18, BAX+0.35, BAY+0.18), 2.0, 2.35, GOLD, 'labirinto', 'formula_antidoto')
+# Fórmula da Pedra Astra Reforçada escondida (aprovado 09/12/2026: “vai ficar escondida”) — cantinho sudeste do labirinto de sebe, célula (54, 0)
+FRX, FRY = LX0 + 54.5*LC, LY0 + 0.5*LC
+# pergaminho pequeno (forma ilustrativa)
+S(rect(FRX-1.1, FRY-1.1, FRX+1.1, FRY+1.1), 0, 0.25, '#cfc6b4', 'labirinto', 'formula_pedra_astra_reforcada')
+S(rect(FRX-0.8, FRY-3.0, FRX+0.8, FRY+0.6), 0.25, 0.75, '#f1e6c4', 'labirinto', 'formula_pedra_astra_reforcada')
+S(circ(FRX, FRY-3.0, 0.5, 8), 0.25, 0.85, '#d8c79a', 'labirinto', 'formula_pedra_astra_reforcada')
+S(circ(FRX, FRY+0.6, 0.5, 8), 0.25, 0.85, '#d8c79a', 'labirinto', 'formula_pedra_astra_reforcada')
+S(rect(FRX-0.85, FRY-1.35, FRX+0.85, FRY-1.05), 0.75, 0.95, '#8a2f2f', 'labirinto', 'formula_pedra_astra_reforcada')
 # escada para o labirinto subterrâneo (poço com degraus, ao norte da fonte)
 LSX, LSY = pcx, pcy+15
 F(rect(LSX-6, LSY-4, LSX+6, LSY+5), 'buraco', 'escada_lab')

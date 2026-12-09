@@ -328,6 +328,14 @@ places['formula_antidoto'] = {
     'mapa': 'Local aprovado (centro do labirinto); a forma do baú é ilustrativa.',
     'missoes': mtext('4ª missão de Atos'),
 }
+places['formula_pedra_astra_reforcada'] = {
+    'nome': 'Fórmula da Pedra Astra Reforçada (escondida)',
+    'status': 'Aprovado',
+    'onde': 'Labirinto de Dédalo (labirinto de sebe da superfície), no cantinho sudeste (inferior direito), junto ao canto do labirinto perto da borda de baixo, num beco escondido.',
+    'oque': 'Aprovado em 09/12/2026: a Fórmula da Pedra Astra Reforçada (Fórmula consumível, 0,5 oz, descrição “Ensina a preparar a Pedra Astra Reforçada.”) também fica escondida aqui (“vai ficar escondida”), além de ser vendida pelo Émporos por 3000 dracmas (só libera com Alquimia 15). Consumida, libera fabricar a Pedra Astra Reforçada (Alquimia 15).',
+    'notas': 'Mecânica de pegar (clicar, 1 vez por personagem): Proposta, não aprovada.',
+    'mapa': 'O canto sudeste é alcançável pelo caminho do labirinto a partir das duas entradas; não foi preciso abrir passagem. O pergaminho pequeno é ilustrativo.',
+}
 places['labirinto_sub'] = {'nome': 'Labirinto subterrâneo (Labirinto −1)', 'status': 'Proposta', 'onde': 'Embaixo do Labirinto de Dédalo; escada a partir da praça central (só desce quem tem a Bênção do Labirinto de Dédalo, dada pelo Atos ao pedir a 6ª missão).', 'oque': 'O andar no subsolo está aprovado; o traçado continua Proposta. Aprovado em 23/11/2026: conteúdo (aranhas, caranguejos, água com Echînos e ponte estreita, Laços de Cipó fixos que prendem só o jogador, Hera Viva nas paredes) e a Raiz de Dédalo (respawn em pelo menos 5 lugares a cada 10 minutos). Quantidades pela regra geral (depois). Pendente: tempo e quantidade dos laços fixos.', 'mapa': 'Traçado gerado com semente fixa (proposta). Aprovado em 23/11/2026: espalhados, Arachnídion, Arachnos e todos os caranguejos (Karkínion, Karkinos, Karkíos, Karkóchlos); uma parte com água com Echînos e uma ponte/passagem estreita onde eles atacam de longe; Laços de Cipó fixos que prendem apenas o jogador (tempo e quantidade pendentes); Hera Viva nas paredes, para ligar ao labirinto de cima. Quantidades pela regra geral (depois). Posições no mapa (água, ponte, monstros, plantas, laços e spawns da Raiz) são Proposta. Sem Polýpous e sem baú neste andar.'}
 places['escada_lab'] = {'nome': 'Escada do Labirinto de Dédalo', 'status': 'Proposta', 'onde': 'No meio do Labirinto de Dédalo, na praça central (ao norte da fonte).', 'oque': 'Liga a praça central do labirinto ao labirinto subterrâneo. Aprovado em 23/11/2026: só desce quem tem a Bênção do Labirinto de Dédalo (dada pelo Atos ao pedir a 6ª missão, no início, não é recompensa). A posição da escada no mapa é Proposta.', 'mapa': 'Posição proposta (não aprovada): no meio do labirinto, na praça central, ao norte da fonte.'}
 places['expansao'] = L('Expansão da cidade para o leste')
