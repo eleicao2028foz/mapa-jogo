@@ -92,13 +92,17 @@ FLOOR2_ORIG = floor2   # salão/galerias originais (usado para a zona do Eídolo
 # Proposta minha / a definir pelo Vinicyus: ponto exato da passagem, traçado, largura e comprimento do corredor, quantidade e
 # tamanho dos bolsões, tamanho, nome e conteúdo da sala nova e conteúdo dos bolsões.
 CORR_SUL_PTS = [(206, 118), (205.5, 100), (204, 85), (200, 70), (194, 56), (188, 44), (185, 34)]
+# 09/12/2026 (Vinicyus: “mas tem que ter acesso a sala ali”): o eixo terminava em (185, 34), 0,85 m antes da parede norte
+# da sala nova (y=32), e essa faixa de parede fechava a entrada. O eixo agora segue na mesma direção até dentro da sala.
+_dx, _dy = 185-188, 34-44; _n = math.hypot(_dx, _dy)
+CORR_SUL_PTS = CORR_SUL_PTS + [(185 + _dx/_n*12, 34 + _dy/_n*12)]
 CORR_SUL_LARG = 8.0
 CORR_SUL = LineString(CORR_SUL_PTS).buffer(CORR_SUL_LARG/2, cap_style=2, join_style=1)
 def _corr_sul_em(s):
     p_ = CORR_SUL_CL.interpolate(s); q_ = CORR_SUL_CL.interpolate(min(CORR_SUL_CL.length, s+0.5)); r_ = CORR_SUL_CL.interpolate(max(0, s-0.5))
     tx_, ty_ = q_.x-r_.x, q_.y-r_.y; n_ = math.hypot(tx_, ty_)
     return p_, (tx_/n_, ty_/n_)
-CORR_SUL_CL = LineString(CORR_SUL_PTS)
+CORR_SUL_CL = LineString(CORR_SUL_PTS[:-1])   # eixo original (sem a extensão para dentro da sala) para manter os bolsões onde estavam
 BOLSOES_SUL = []
 for _i, _f in enumerate((0.24, 0.40, 0.56, 0.72)):
     for _lado in (+1, -1):
