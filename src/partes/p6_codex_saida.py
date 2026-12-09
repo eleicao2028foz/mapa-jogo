@@ -121,7 +121,7 @@ labels = [
  ('Hera Viva', LX0+36*LC, LY0+8*LC, 'mon_Hera Viva', 'ok', 'no Labirinto de Dédalo'),
  ('Escada ↓ Labirinto −1', LSX, LSY+10, 'escada_lab', 'prop', 'só com a Bênção do Labirinto de Dédalo · posição proposta'),
  ('Baú da Fórmula do Antídoto', BAX, BAY, 'formula_antidoto', 'ok', '4ª missão de Atos'),
- ('Estátua escondida (Fórmula da Pedra Astra Reforçada)', FRX+4, FRY-12, 'formula_pedra_astra_reforcada', 'ok', 'beco sem saída · canto noroeste do labirinto · Alquimia 15'),
+ ('Estátua com compartimento secreto (Fórmula da Pedra Astra Reforçada)', FRX+4, FRY-12, 'formula_pedra_astra_reforcada', 'ok', 'compartimento secreto · beco sem saída · canto noroeste do labirinto · Alquimia 15'),
  ('Fora da cidade', XE+150, 120, 'fora', 'def', 'a definir'),
  ('Centro de Guerreiros', CG_CX, CGY1+6, 'centro_guerreiros', 'ok', 'quarteirões aprovados · forma ilustrativa'),
  ('Templo', 104, 235, 'templo_comum', 'ok', 'nascimento e renascimento dos jogadores · visual proposta'),
@@ -260,7 +260,7 @@ for r in rec_rows:
                                           'min': fmt(r.get('Mínimo obrigatório (nível 20%)', '')), 'niveis': niveis, 'status': r.get('Status', '')})
 REC_NOTA = str(ws.cell(rec_title + 1, 1).value or '')
 def eh_talisma_nome(nome):
-    return str(nome or '') == 'Talismã Arachnos'
+    return str(nome or '').startswith('Talismã ')
 
 def eh_municao_tipo(d):
     return str(d.get('Tipo') or '').lower().startswith('munição')
@@ -422,7 +422,7 @@ def com_alquimia(e):
     det = str(d.get('Detalhe', ''))
     mat = _re.search(r'Materiais: ([^.]*)', det)
     form = _re.search(r'(Precisa ter consumido [^.]*\.|Fórmula vendida[^.]*\.)', det)
-    rotulo_rec = "Receita" if 'Pedra Astra Reforçada' in str(d.get('Tema', '')) else "Receita por frasco"
+    rotulo_rec = "Receita" if any(x in str(d.get('Tema', '')) for x in ('Pedra Astra Reforçada', 'Orvalho de Selḗnē')) else "Receita por frasco"
     alq = ' · '.join(x for x in [f"Nível: {fmt(d.get('Valor', ''))}", f"{rotulo_rec}: {mat.group(1).replace(', por frasco', '')}" if mat else '', f"Fórmula: {form.group(1)}" if form else ''] if x)
     campos = [c for c in e['campos'] if c[0] != 'Notas'] + [['Alquimia', alq]]
     notas = next((v for k, v in e['campos'] if k == 'Notas'), '')
