@@ -421,7 +421,8 @@ def com_alquimia(e):
     det = str(d.get('Detalhe', ''))
     mat = _re.search(r'Materiais: ([^.]*)', det)
     form = _re.search(r'(Precisa ter consumido [^.]*\.|Fórmula vendida[^.]*\.)', det)
-    alq = ' · '.join(x for x in [f"Nível: {fmt(d.get('Valor', ''))}", f"Receita por frasco: {mat.group(1).replace(', por frasco', '')}" if mat else '', f"Fórmula: {form.group(1)}" if form else ''] if x)
+    rotulo_rec = "Receita" if 'Pedra Astra Reforçada' in str(d.get('Tema', '')) else "Receita por frasco"
+    alq = ' · '.join(x for x in [f"Nível: {fmt(d.get('Valor', ''))}", f"{rotulo_rec}: {mat.group(1).replace(', por frasco', '')}" if mat else '', f"Fórmula: {form.group(1)}" if form else ''] if x)
     campos = [c for c in e['campos'] if c[0] != 'Notas'] + [['Alquimia', alq]]
     notas = next((v for k, v in e['campos'] if k == 'Notas'), '')
     notas = _re.sub(r'\s*Receita: [^.]*(\.[^A-Z]*)?\.', '', notas).strip()
