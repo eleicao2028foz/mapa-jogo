@@ -118,6 +118,18 @@ for _i, _f in enumerate((0.24, 0.40, 0.56, 0.72)):
         BOLSOES_SUL.append(Polygon(_cs))
 SALA_NOVA_SUL = box(164, -2, 208, 32)     # sala nova ~44 × 34 m (proposta), mesmo estilo das Catacumbas −2
 floor2 = unary_union([floor2, CORR_SUL, SALA_NOVA_SUL] + BOLSOES_SUL).buffer(0)
+
+# 10/12/2026 — Vinicyus: “quero que voce faça alguns corredores aleatorios com curbas etc trazendo mais karkios”.
+# Corredores saindo das paredes livres do salão azul dos Karkíos (CA, x 330..510, y 230..370): norte, leste (abaixo da escada ↑ −1) e sul.
+# Não tocam a escada ↑ para o andar −1 (nordeste), a barreira mágica (oeste) nem as passagens existentes (oeste e sudoeste).
+# Traçado, quantidade (3), largura (7 m) e Karkíos por corredor: Proposta minha.
+KARK_CORR = {
+    'norte': [(392, 366), (391, 384), (398, 398), (394, 412), (404, 426), (414, 434)],          # sai da parede norte, curva, beco sem saída
+    'leste': [(506, 300), (524, 303), (538, 296), (552, 302), (566, 294)],                      # sai da parede leste, sinuoso, beco sem saída
+    'sul':   [(452, 234), (455, 216), (446, 202), (456, 188), (450, 172), (462, 160)],          # sai da parede sul, curvas, beco sem saída
+}
+KARK_CORR_GEOM = {k: LineString(v).buffer(3.5, cap_style=1, join_style=1) for k, v in KARK_CORR.items()}
+floor2 = unary_union([floor2] + list(KARK_CORR_GEOM.values())).buffer(0)
 walls2 = floor2.buffer(6, join_style=2).difference(floor2)
 # GAM-20: vão na parede oeste do salão (ponto vermelho) para a barreira de nível 15
 # centro y=181 (entre as colunas 164 e 198); NÃO mistura com a barreira da Bênção de Hades (x≈322)
@@ -182,6 +194,13 @@ SL('Barreira mágica', 322, 300, 'barreira_hades', -2, 'só com a Bênção de H
 Z_KARKIOS = CA.buffer(-6)
 FG(Z_KARKIOS, 'sub-zona', 'mon_Karkíos', color='#3f7fd0', a=-2)
 SL('Karkíos (azul)', 400, 345, 'mon_Karkíos', -2, 'início das catacumbas · acesso livre')
+FG(unary_union(list(KARK_CORR_GEOM.values())).buffer(-0.4), 'sub-zona', 'mon_Karkíos', color='#3f7fd0', a=-2)
+# Karkíos nos corredores novos (quantidade: Proposta — 2 por corredor; posições ilustrativas)
+for (_kx, _ky, _kc) in ((395, 402, 'corredor norte'), (409, 429, 'corredor norte'),
+                        (536, 298, 'corredor leste'), (560, 296, 'corredor leste'),
+                        (449, 204, 'corredor sul'), (456, 166, 'corredor sul')):
+    SL('Karkíos', _kx, _ky, 'mon_Karkíos', -2, _kc + ' (proposta) · quantidade proposta')
+SL('Corredores dos Karkíos (proposta)', 470, 440, 'corredores_karkios', -2, '3 corredores com curvas · becos sem saída · traçado proposta')
 SL('Catacumbas −2 · partes simples', 300, 250, 'subsolo2', -2, 'atrás da barreira · traçado proposta')
 SL('Catacumbas −2 · parte complexa', CX0+CW*CC/2+38, CY0-8, 'catacumbas_complexas', -2, 'atrás da barreira · salão vasto')   # deslocado para leste em 09/12/2026 para não cobrir a passagem do corredor sul
 # Eídolon e árvores do submundo (local aceito 20/11/2026; posições e quantidade desenhadas: proposta)
@@ -293,10 +312,19 @@ EX0_, EX1_ = 181.0, 191.0          # escada de 10 m de largura, encostada na par
 EYS_, EYN_ = -2.0, 10.0           # desce para o sul, do lado de dentro (y=10) até a parede (y=-2)
 FG(box(EX0_, EYS_, EX1_, EYN_), 'sub-poco', 'escada_sala_nova_sul', a=-2)
 _n = 6
+# 10/12/2026 — Vinicyus: “mas essa escada que deve ligar esse lugar de mineiração ai” (confirmou “isso” para o plano).
+# Escada refeita como objeto 3D bem visível: degraus claros, mais altos, muretas laterais e pilares nos cantos (indicador vertical da ligação).
+# A etiqueta saiu da borda sudoeste (x=168) e foi para cima da própria escada (x=186).
+_ESC = box(EX0_, EYS_, EX1_, EYN_)
 for _i in range(_n):
     _y1 = EYN_ - _i*2.0; _y0 = _y1 - 2.0
-    SG(box(EX0_, _y0, EX1_, _y1), 0, max(0.15, 2.4 - _i*0.42), '#9aa3ad' if _i % 2 == 0 else '#6b7480', 'sub-escadas', 'escada_sala_nova_sul', a=-2)
-SL('Escada para baixo', EX0_-13, 4.0, 'escada_sala_nova_sul', -2, 'desce para a área de mineração com pedras de lava (aprovado 09/12/2026)')
+    SG(box(EX0_, _y0, EX1_, _y1), 0, 6.0 - _i*1.0, '#efe6cf' if _i % 2 == 0 else '#c9bda0', 'sub-escadas', 'escada_sala_nova_sul', a=-2)
+for _wx in (EX0_-1.2, EX1_):
+    SG(box(_wx, EYS_, _wx+1.2, EYN_), 0, 6.6, '#8c7f66', 'sub-escadas', 'escada_sala_nova_sul', a=-2)
+for _px in (EX0_-1.2, EX1_):
+    for _py in (EYS_, EYN_-1.2):
+        SG(box(_px-0.4, _py-0.4, _px+1.6, _py+1.6), 0, 9.5, '#f2c14e', 'sub-escadas', 'escada_sala_nova_sul', a=-2)
+SL('Escada para baixo', 186, 4.0, 'escada_sala_nova_sul', -2, 'desce para a área de mineração · alinhada com a chegada embaixo (10/12/2026)')
 
 # andar −3: TEMPLO DE HADES (tema, forma e posições aprovados em princípio em 1/12/2026; números do desenho não alterados)
 T3 = box(200, 30, 500, 225)                                    # salão escuro e muito grande (estilo biblioteca da Atena)
@@ -347,6 +375,7 @@ places['templo_hades']['mapa'] = 'Aprovado: o Templo de Hades é o andar −3 do
 places['subsolo3'] = {'nome': 'Subsolo — andar −3 (Templo de Hades)', 'status': 'Aprovado', 'onde': 'Abaixo das catacumbas; escada direta a partir da área dos Karkíos (início das catacumbas)', 'oque': 'Templo de Hades: colunas, braseiros e a estátua de Hades, onde, na Missão de Hades (nível 4), o jogador ganha a magia Vocare e a Bênção de Hades. Abaixo do nível 4: “Volte quando for mais forte”. Aprovado em 1/12/2026: tema, forma e posições aprovados em princípio.', 'notas': 'Aprovado em princípio em 1/12/2026 (números do desenho não alterados).', 'mapa': 'Andar −3: Templo de Hades, aprovado em princípio em 1/12/2026 (tema, forma, posições das estátuas, escada no início das catacumbas −2 e estátua de Hades escondida, nível 4 / Vocare).'}
 places['catacumbas_complexas'] = {'nome': 'Catacumbas — parte complexa (salão vasto)', 'status': 'Proposta', 'onde': 'Andar −2, lado oeste, atrás da barreira mágica da Bênção de Hades', 'oque': 'Aprovado em 23/11/2026: não é um labirinto. É um espaço amplo e aberto (salão/cripta vasta), com algumas colunas e túmulos ou sarcófagos espalhados, sem corredores de labirinto. Continua atrás da barreira mágica (só passa quem tem a Bênção de Hades). Eídolon e árvores do submundo permanecem. A decoração desenhada é ilustrativa; o traçado exato é Proposta. Aprovado em 1/12/2026: na parede oeste (esquerda) deste salão (ponto vermelho) há uma NOVA barreira mágica de nível 15, distinta da barreira da Bênção de Hades; resolvido em 1/12/2026: “lvl 15 libera já” (a partir do nível 15, inclusive).', 'mapa': PROP}
 places['estatuas_dreno'] = {'nome': 'Estátuas menores do Templo de Hades', 'status': 'Aprovado', 'onde': 'Espalhadas pelo salão do Templo de Hades (−3)', 'oque': 'Sugam a vida e a mana do jogador: cancelam a regeneração natural e tiram 1% da vida máxima e 1% da mana máxima por segundo (perda líquida sempre 1%/s). O dreno pode matar, sem proteção de 1 de vida. É preciso usar poções para aguentar.', 'notas': 'Suposição pendente: arredondar para cima, mínimo 1 (o jogo só usa inteiros). Pendente: alcance das estátuas.', 'mapa': 'Aprovado em 1/12/2026: posições aprovadas em princípio (números do desenho não alterados).'}
+places['corredores_karkios'] = {'nome': 'Corredores novos dos Karkíos (salão azul, Catacumbas −2) (proposta)', 'status': 'Proposta (não aprovado)', 'onde': 'Andar −2, saindo das paredes livres do salão azul “Karkíos (azul) · início das catacumbas · acesso livre”: um da parede norte, um da parede leste (abaixo da escada ↑ para o andar −1) e um da parede sul.', 'oque': 'Pedido do Vinicyus em 10/12/2026, palavras dele: “quero que voce faça alguns corredores aleatorios com curbas etc trazendo mais karkios”. Desenhados 3 corredores irregulares, com curvas e trechos tortos, todos terminando em beco sem saída. Não bloqueiam a escada ↑ para o andar −1, a barreira mágica nem as passagens existentes. Monstros: mais Karkíos (2 por corredor, Proposta). Monstros não usam escada (regra aprovada em 09/12/2026). Proposta minha: quantidade (3), traçado, largura (7 m), comprimentos (norte ≈70 m, leste ≈60 m, sul ≈80 m) e quantidade de Karkíos.', 'mapa': 'Tudo Proposta.'}
 places['barreira_hades'] = {'nome': 'Barreira mágica das catacumbas', 'status': 'Aprovado', 'onde': 'Andar −2, entre a área dos Karkíos e o resto das catacumbas', 'oque': 'Barreira mágica (não é portal). Só deixa passar quem tem a Bênção de Hades, ganha na Missão de Hades. Não confundir com a barreira mágica do nível 15, que fica na parede oeste do salão da parte complexa (aprovada em 1/12/2026) e é uma barreira distinta.', 'mapa': 'Existência e função aprovadas em 20/11/2026; posição e aparência desenhadas são proposta.'}
 places['barreira_nivel15'] = {'nome': 'Barreira mágica do nível 15 e área dos 3 corredores (Catacumbas −2)', 'status': 'Parcial / com ressalva', 'onde': 'Parede oeste (esquerda) do salão da parte complexa das Catacumbas −2 (o ponto vermelho no mapa). Já atrás da barreira da Bênção de Hades.', 'oque': 'Correção de 1/12/2026: a Barreira mágica (nível 15) NÃO é a entrada. Existe uma entrada separada (proposta) no caminho até ela; o jogador passa por essa entrada e depois chega na barreira, mais adiante (sem a entrada não teria como chegar nela). Aprovado em 1/12/2026: a barreira é a divisória entre as duas salas (a sala da entrada e a sala depois da barreira); a parede que ficava atrás (a oeste) da barreira, no vão, foi removida, sem abrir passagem alternativa fora da barreira. A barreira libera a partir do nível 15. Distinta da Bênção de Hades. Aprovado em 1/12/2026: barreira mágica NOVA, distinta da barreira da Bênção de Hades. Quando o personagem atingir o nível 15, os guias dos jogadores avisarão dessa missão. Resolvido em 1/12/2026: “lvl 15 libera já” — a barreira libera a partir do nível 15, inclusive (o nível 15 já passa). Quando o personagem atingir o nível 15, os guias dos jogadores avisarão dessa missão. O layout atrás da barreira (entrada pelo lado direito, 3 corredores) é Proposta. Aprovado em 1/12/2026: nesses corredores terão os mortos-vivos e 3 Erínias (uma no fim de cada corredor) e 3 Eídolon por corredor (9 no total; os do salão não se movem), aprovado em 1/12/2026. Aprovado em 1/12/2026: nos corredores ficam só Eídolon, 3 por corredor (9 no total). Os Eídolon do salão não se movem. Aprovado em 1/12/2026: no corredor mais ao norte haverá o Escudo Estígio (defesa 8, refinável no Chalkeús até 11; peso 55 oz, sem custo; recompensa da quest comum do nível 15). Aprovado em 1/12/2026: vocação Qualquer; descrição “Escudo escuro e pesado, de face opaca, frio como água parada.” Aprovado em 1/12/2026: nome da quest “A Prova das Erínias”; conteúdo das três salas só atmosfera (sem monstro ou loot novos). A recompensa é o Escudo Estígio. É quest comum (não missão especial); quem não tem nível 15 não entra (barreira já registrada).', 'mapa': 'Função e o ponto (parede oeste do salão) aprovados em 1/12/2026; o marcador da barreira permanece neste local (160, 181; não foi movido). A barreira é a divisória entre a sala da entrada e a sala depois da barreira: a parede imediatamente a oeste (atrás), no vão, foi retirada; o vão acompanha a barreira, sem passagem alternativa pelos lados. A entrada até a barreira é um ponto separado (proposta, 178, 181). Posição exata e aparência desenhadas do layout da área depois da barreira são proposta. Não confundir com a Barreira mágica só com a Bênção de Hades.'}
 places['entrada_barreira_nivel15'] = {'nome': 'Entrada no caminho até a barreira mágica do nível 15 (Catacumbas −2)', 'status': 'Proposta', 'onde': 'No salão da parte complexa das Catacumbas −2, no caminho até a barreira mágica do nível 15 (antes da barreira; a barreira fica mais adiante).', 'oque': 'Proposta de 1/12/2026: existe uma entrada separada; o jogador passa por ela e depois chega na barreira, mais adiante (sem a entrada não teria como chegar na barreira). A barreira em si não é a entrada; ela libera a partir do nível 15 e é distinta da Bênção de Hades. Nada além da existência dessa entrada e de que ela fica antes da barreira foi definido (não inventar).', 'notas': 'Decisão de 1/12/2026 (correção). Ponto desenhado em (178, 181), no eixo do salão até a barreira em (160, 181); só como posição proposta.', 'mapa': 'Posição proposta no salão, antes da barreira. Sem parede ou vão novo inventado: o marcador fica no chão já existente do salão, no caminho até a barreira.'}

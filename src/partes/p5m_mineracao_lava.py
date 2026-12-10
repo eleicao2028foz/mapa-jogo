@@ -18,10 +18,22 @@ FG(floor6, 'sub-piso2', 'mineracao_lava', a=A6)
 SG(walls6, 0, 9, '#3e3a3a', 'sub-paredes', 'mineracao_lava', a=A6)
 # escada (continuação da escada do −2): degraus subindo para o norte até o andar −2
 FG(box(ESC_X0, -2.0, ESC_X1, 10.0), 'sub-poco', 'escada_sala_nova_sul', a=A6)
+# 10/12/2026 — chegada da escada dentro da área de mineração, no mesmo ponto (x 181..191, y −2..10) da escada da sala nova.
+# Mesmo objeto 3D do −2: degraus claros subindo para o norte (em direção à sala nova), muretas laterais e pilares dourados nos cantos.
 for _i in range(6):
     _y0 = -2.0 + _i*2.0
-    SG(box(ESC_X0, _y0, ESC_X1, _y0+2.0), 0, 0.15 + _i*0.42, '#9aa3ad' if _i % 2 == 0 else '#6b7480', 'sub-escadas', 'escada_sala_nova_sul', a=A6)
-SL('Escada ↑ para a sala nova (−2)', 186, 12.5, 'escada_sala_nova_sul', A6, 'liga a escada do fundo da sala nova')
+    SG(box(ESC_X0, _y0, ESC_X1, _y0+2.0), 0, 1.0 + _i*1.0, '#efe6cf' if _i % 2 == 0 else '#c9bda0', 'sub-escadas', 'escada_sala_nova_sul', a=A6)
+for _wx in (ESC_X0-1.2, ESC_X1):
+    SG(box(_wx, -2.0, _wx+1.2, 10.0), 0, 6.6, '#8c7f66', 'sub-escadas', 'escada_sala_nova_sul', a=A6)
+for _px in (ESC_X0-1.2, ESC_X1):
+    for _py in (-2.0, 8.8):
+        SG(box(_px-0.4, _py-0.4, _px+1.6, _py+1.6), 0, 9.5, '#f2c14e', 'sub-escadas', 'escada_sala_nova_sul', a=A6)
+SL('Escada para cima · volta à sala nova', 186, -6.0, 'escada_sala_nova_sul', A6, 'chegada da escada do fundo da sala nova (−2) · mesmo ponto nos dois andares')
+# contornos de ligação entre andares (linha tracejada laranja): no −2, o contorno da área de mineração de baixo; no −6, o contorno da sala nova de cima.
+FG(floor6, 'liga-andares', 'ligacao_escada_mineracao', color='#ff9a3c', a=-2)
+FG(SALA_NOVA_SUL, 'liga-andares', 'ligacao_escada_mineracao', color='#ff9a3c', a=A6)
+SL('Contorno da área de mineração (embaixo)', 186, -25, 'ligacao_escada_mineracao', -2, 'tracejado laranja · andar de baixo, ligado por esta escada')
+SL('Contorno da sala nova (em cima)', 186, 29, 'ligacao_escada_mineracao', A6, 'tracejado laranja · sala nova do −2, ligada por esta escada')
 # pedras mineráveis com veios de lava derretida (quantidade: Proposta — 8)
 PEDRAS_LAVA = [(172, -4), (176, -17), (190, -20), (201, -12), (202, 2), (170, -11), (186, -12), (195, -19)]
 _rnd_l = random.Random(1209)
@@ -45,8 +57,8 @@ print('mineração de lava: pedras', len(PEDRAS_LAVA), 'área m²', round(floor6
 SL('Área de mineração (proposta)', 176, -22, 'mineracao_lava', A6, 'abaixo da escada da sala nova · pedras com lava derretida · tamanho proposta')
 # 09/12/2026 — aprovado pelo Vinicyus: “e uma unica - Erínia vagando por ali”: UMA única Erínia vagando na área de mineração; nenhum outro monstro.
 # Posição ilustrativa. Regra aprovada 09/12/2026: monstro não sobe nem desce escadas (fica presa ao andar −6).
-SL('Erínias (única, vagando)', 195, 4, 'mon_Erínias', A6, '1 única · aprovado 09/12/2026 · não sobe a escada')
-SL('Pedra de Lava', 199, -6, 'pedras_lava', A6, 'mineráveis · Mineração 16 · sem Luvas Cheirís · quantidade proposta (8)')
+SL('Erínias (única, vagando)', 204, 6, 'mon_Erínias', A6, '1 única · aprovado 09/12/2026 · não sobe a escada')
+SL('Pedra de Lava', 204, -13, 'pedras_lava', A6, 'mineráveis · Mineração 16 · sem Luvas Cheirís · quantidade proposta (8)')
 
 for a_ in (A6,):
     F(rect(0, 0, X_JOG, YN_MURO), 'sub-fantasma', 'subsolo', a=a_)

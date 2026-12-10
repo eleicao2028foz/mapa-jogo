@@ -35,7 +35,8 @@ const style = {
     {id:'s-zona-borda', type:'line', source:'flats', filter:['all',K('sub-zona'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'line-color':['get','c'],'line-width':2,'line-dasharray':[2,1.5]}},
     {id:'s-agua', type:'fill', source:'flats', filter:['all',K('sub-agua'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'fill-color':'#2f7fb0','fill-opacity':0.9}},
     {id:'s-poco', type:'fill', source:'flats', filter:['all',K('sub-poco'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'fill-color':'#14110f'}},
-    ext('s-ext', ['all',['in',['get','k'],['literal',['sub-paredes','sub-escadas']]],['==',['get','a'],-1]], {layout:{visibility:'none'}})
+    ext('s-ext', ['all',['in',['get','k'],['literal',['sub-paredes','sub-escadas']]],['==',['get','a'],-1]], {layout:{visibility:'none'}}),
+    {id:'s-liga', type:'line', source:'flats', filter:['all',K('liga-andares'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'line-color':['get','c'],'line-width':3.5,'line-dasharray':[2,1.2],'line-opacity':0.95}},
   ]
 };
 const SURF = style.layers.filter(l => !l.id.startsWith('s-') && l.id !== 'bg').map(l => l.id);
@@ -191,10 +192,11 @@ const ICON = {
  magias:'<path d="M24 6l4 11 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1z"/>',
  monstros:'<path d="M10 22c0-6 6-10 14-10s14 4 14 10-6 12-14 12-14-6-14-12z"/><path d="M14 14l-6-6M34 14l6-6M10 30l-4 6M38 30l4 6"/><circle cx="19" cy="21" r="1.5"/><circle cx="29" cy="21" r="1.5"/>',
  npcs:'<circle cx="24" cy="15" r="7"/><path d="M10 40c0-8 6-14 14-14s14 6 14 14"/>',
- subsolo:'<path d="M8 12h10v8h8v8h8v8h6"/><path d="M8 40h32"/>'
+ subsolo:'<path d="M8 12h10v8h8v8h8v8h6"/><path d="M8 40h32"/>',
+ armadilhas:'<circle cx="24" cy="26" r="13"/><path d="M24 13v-5"/><path d="M14 16l-4-4M34 16l4-4"/><path d="M17 24c4 3 10 3 14 0M17 30c4-3 10-3 14 0"/>'
 };
-const RINGS = {missoes:'#e0b23c',armas:'#c8553a',armaduras:'#8a6f4e',capacetes:'#a8743a',calcas:'#7d8a4e',botas:'#6e5a3c',luvas:'#9a6a8a',escudos:'#4f8fd0',sets:'#b89ae0',pocoes:'#3fae8f',itens:'#b0874a',municoes:'#6a7b8a',utensilios:'#7a5a32',talismas:'#3d8b6e',magias:'#7a5ad0',monstros:'#c4472f',npcs:'#e59ac0',subsolo:'#5d554b'};
-const ORDEM = ['missoes','armas','armaduras','capacetes','calcas','botas','luvas','escudos','sets','pocoes','itens','municoes','utensilios','talismas','magias','monstros','npcs','subsolo'];
+const RINGS = {missoes:'#e0b23c',armas:'#c8553a',armaduras:'#8a6f4e',capacetes:'#a8743a',calcas:'#7d8a4e',botas:'#6e5a3c',luvas:'#9a6a8a',escudos:'#4f8fd0',sets:'#b89ae0',pocoes:'#3fae8f',itens:'#b0874a',municoes:'#6a7b8a',utensilios:'#7a5a32',talismas:'#3d8b6e',magias:'#7a5ad0',monstros:'#c4472f',npcs:'#e59ac0',armadilhas:'#6b8e23',subsolo:'#5d554b'};
+const ORDEM = ['missoes','armas','armaduras','capacetes','calcas','botas','luvas','escudos','sets','pocoes','itens','municoes','utensilios','talismas','magias','monstros','npcs','armadilhas','subsolo'];
 const hb = document.getElementById('hbtns');
 ORDEM.forEach(c => {
   const b = document.createElement('button'); b.className = 'hitem'; b.dataset.c = c; b.type = 'button';

@@ -467,6 +467,9 @@ CODEX = {
  'magias': {'titulo': 'Magias', 'itens': magias},
  'monstros': {'titulo': 'Monstros', 'itens': monstros},
  'npcs': {'titulo': 'NPCs', 'itens': npcsL},
+ # 10/12/2026 — Vinicyus: “aqui em baixo coloque um item para a armadilha... igual aquele pergaminho que criamos lá”.
+ # Nova seção “Armadilhas”. A única armadilha aprovada é o Laço de Cipó (armado pelo Selo de Dionísio); ele continua também em Itens.
+ 'armadilhas': {'titulo': 'Armadilhas', 'itens': [dict(e) for e in itens if e['nome'] == 'Laço de Cipó']},
 }
 # marcadores de missão
 MIS_MK = {}
