@@ -14,6 +14,7 @@ const style = {
     {id:'espuma2', type:'fill', source:'flats', filter:K('espuma2'), paint:{'fill-color':'#9fd0e6','fill-opacity':0.7}},
     {id:'espuma', type:'fill', source:'flats', filter:K('espuma'), paint:{'fill-color':'#eef8fb','fill-opacity':0.85}},
     {id:'campo', type:'fill', source:'flats', filter:['in',['get','k'],['literal',['campo','grama']]], paint:{'fill-color':'#78a447'}},
+    {id:'floresta-chao', type:'fill', source:'flats', filter:K('floresta-chao'), paint:{'fill-color':'#5b8a3c'}},
     {id:'areia', type:'fill', source:'flats', filter:K('areia'), paint:{'fill-color':'#e9d49c'}},
     {id:'lab-chao', type:'fill', source:'flats', filter:K('lab-chao'), paint:{'fill-color':'#d3c6a0'}},
     {id:'lote', type:'fill', source:'flats', filter:K('lote'), paint:{'fill-color':'#c7c3b8','fill-opacity':0.92}},
@@ -42,7 +43,7 @@ const style = {
 const SURF = style.layers.filter(l => !l.id.startsWith('s-') && l.id !== 'bg').map(l => l.id);
 const SUBL = style.layers.filter(l => l.id.startsWith('s-')).map(l => l.id);
 const SUBF = {'s-fantasma':'sub-fantasma','s-piso':null,'s-zona':'sub-zona','s-zona-borda':'sub-zona','s-agua':'sub-agua','s-poco':'sub-poco','s-ext':null};
-const map = new maplibregl.Map({container:'map', style, center:D.center, zoom:15.75, pitch:56, bearing:-18, maxPitch:75, minZoom:14.6, maxZoom:20, maxBounds:D.bounds, attributionControl:false, antialias:true, canvasContextAttributes:{preserveDrawingBuffer:true}, preserveDrawingBuffer:true});
+const map = new maplibregl.Map({container:'map', style, center:D.center, zoom:15.75, pitch:56, bearing:-18, maxPitch:75, minZoom:13.9, maxZoom:20, maxBounds:D.bounds, attributionControl:false, antialias:true, canvasContextAttributes:{preserveDrawingBuffer:true}, preserveDrawingBuffer:true});
 window._map = map;
 const wide = () => window.innerWidth > 760;
 function pad(){ map.setPadding({left: wide()?280:0, right: (!document.getElementById('side').hidden && wide())?400:0, top:0, bottom: wide()?130:100}); }
@@ -131,7 +132,8 @@ window._setModo = setModo;
 function verSubsolo(a){ setModo('sub', a || -1); map.flyTo({center: D.subCentro, zoom:16.35, pitch:48, bearing:-12, duration:1200}); }
 window._verSubsolo = verSubsolo;
 document.getElementById('bvoltar').onclick = () => { setModo('sup'); map.flyTo({center:D.center, zoom:15.75, pitch:56, bearing:-18, duration:1200}); };
-document.querySelectorAll('#subbar [data-andar]').forEach(b => b.onclick = () => setAndar(+b.dataset.andar));
+const FOCO_ANDAR = {'-4': D.torreCentro, '-6': D.torreCentro, '-5': D.escCentro};
+document.querySelectorAll('#subbar [data-andar]').forEach(b => b.onclick = () => { const a = +b.dataset.andar; setAndar(a); const c = FOCO_ANDAR[String(a)]; if (c) map.flyTo({center:c, zoom:(a === -5 ? 17.6 : 19.6), pitch:50, bearing:-10, duration:1100}); });
 // ---------- ir até um alvo ----------
 function irPara(key){
   const t = D.alvos[key]; if (!t) return;

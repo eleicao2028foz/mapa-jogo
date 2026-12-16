@@ -1,17 +1,38 @@
 # --- SERRA DO NOROESTE (aprovada 16/11/2026): uma cordilheira contínua, em terraços ---
-SERRA = Polygon([(-640, 575), (MTN_X, 575), (MTN_X, 470), (120, 446), (40, 436), (-10, 425), (-14, 300), (-20, 120),
+# Ampliada em 16/12/2026 (pedido do Vinicyus: “essa montanha tem que ser bem maior. De altura e largura para
+# ambos os lados” e “tem que ser tudo isso ai e entrar um pouco pro mar ainda... E alta...”).
+# A área marcada vai da costa, desce colada na muralha oeste, passa ao sul da cidade e segue muito para oeste.
+# Contorno exato e alturas: PROPOSTA. A parte antiga (perto da cidade, cavernas, trilha) fica no mesmo lugar.
+SERRA_ANTIGA = Polygon([(-640, 575), (MTN_X, 575), (MTN_X, 470), (120, 446), (40, 436), (-10, 425), (-14, 300), (-20, 120),
                  (-40, -40), (-110, -190), (-230, -300), (-420, -310), (-600, -200), (-680, 60), (-700, 350)])
+SERRA_EXT = Polygon([(-640, 575), (-780, 575), (-840, 628), (-1050, 640), (-1300, 626), (-1420, 560), (-1480, 300),
+                     (-1500, -100), (-1460, -500), (-1340, -820), (-1120, -1040), (-820, -1130), (-520, -1110),
+                     (-300, -1020), (-140, -860), (-60, -640), (-24, -420), (-22, -200), (-30, -40), (-40, -40),
+                     (-110, -190), (-230, -300), (-420, -310), (-600, -200), (-680, 60), (-700, 350)])
+SERRA = unary_union([SERRA_ANTIGA, SERRA_EXT]).buffer(0)
+SERRA = Polygon(SERRA.exterior) if SERRA.geom_type == 'Polygon' else max(SERRA.geoms, key=lambda g: g.area)
 SERRA_P = prep(SERRA)
-RIDGE = LineString([(-80, 520), (-260, 380), (-330, 150), (-300, -80), (-380, -230)])
+RIDGE = unary_union([
+    LineString([(-80, 520), (-260, 380), (-330, 150), (-300, -80), (-380, -230)]),   # crista antiga
+    LineString([(-380, -230), (-540, -480), (-720, -730), (-920, -900)]),             # segue para o sudoeste
+    LineString([(-330, 150), (-620, 170), (-930, 110), (-1230, 20)]),                 # braço para oeste
+    LineString([(-260, 380), (-560, 430), (-900, 420), (-1220, 340)]),                # braço noroeste (lado do mar)
+    LineString([(-300, -80), (-230, -420), (-260, -780)]),                            # espinhaço ao lado da muralha oeste
+])
+_SERRA_EXT_ = SERRA.exterior
 def serra_h(x, y):
     p = Point(x, y)
     if not SERRA_P.contains(p): return 0.0
-    d = SERRA.exterior.distance(p)
+    d = _SERRA_EXT_.distance(p)
     base = min(1.0, d/150.0) ** 0.9
     rd = RIDGE.distance(p)
-    ridge = math.exp(-(rd*rd)/(2*170*170))
+    ridge = math.exp(-(rd*rd)/(2*190*190))
     n = (math.sin(x/53.0) + math.cos(y/47.0) + math.sin((x-y)/71.0) + 0.6*math.cos((x+2*y)/37.0)) / 3.6
-    return max(0.0, 110.0 * base * (0.30 + 0.70*ridge) * (0.78 + 0.32*n))
+    # mais alta longe da cidade (16/12/2026, proposta): 1,0 perto da boca da montanha até ~2,1 no maciço oeste/sudoeste
+    dc = math.hypot(x - 60.0, y - 470.0)
+    t = min(1.0, max(0.0, (dc - 140.0) / 620.0)); t = t*t*(3 - 2*t)
+    K = 1.0 + 1.1*t
+    return max(0.0, 110.0 * K * base * (0.30 + 0.70*ridge) * (0.78 + 0.32*n))
 STEP, CELL = 6.0, 9.0
 minx, miny, maxx, maxy = SERRA.bounds
 H = {}
@@ -22,6 +43,8 @@ for x in xs:
         h = serra_h(x, y)
         if h > 0: H[(x, y)] = h
 MAXL = int(max(H.values())/STEP) + 1
+# terraço de cima no ponto da parede de gelo (antes fixo em 90 m; agora acompanha a montanha mais alta)
+Z_GELO = STEP * math.floor(serra_h(*SUBIDA_PAREDE_GELO) / STEP)
 SCOLS = ['#8c9a5a', '#86935a', '#8a8a5a', '#8b7f5c', '#86775a', '#7f7058', '#7a6c58', '#776b5c', '#7d7468', '#8a8278', '#9b958c', '#aea99f',
          '#c2beb5', '#d6d3cc', '#e8e6e1', '#f4f3f0', '#fafaf8', '#ffffff', '#ffffff', '#ffffff']
 LEVELS = []
@@ -39,7 +62,7 @@ for L_ in range(MAXL):
         pecas = [p for p in polys(g) if p.area > 80]
         g = unary_union(pecas) if pecas else g
     # Só os terraços de cima no recorte da parede de gelo e do altar (evita engolir o gelo).
-    if L_ * STEP >= 90 and 'SUBIDA_GELO_CUT' in globals() and SUBIDA_GELO_CUT is not None:
+    if L_ * STEP >= Z_GELO and 'SUBIDA_GELO_CUT' in globals() and SUBIDA_GELO_CUT is not None:
         g = g.difference(SUBIDA_GELO_CUT).buffer(0)
         pecas = [p for p in polys(g) if p.area > 80]
         g = unary_union(pecas) if pecas else g
@@ -63,7 +86,7 @@ for L_ in range(MAXL):
         pecas = [p for p in polys(g) if p.area > 80]
         g = unary_union(pecas) if pecas else g
     LEVELS.append(g)
-    SG(g, L_*STEP, (L_+1)*STEP, SCOLS[min(L_, len(SCOLS)-1)], 'montanha', 'montanha')
+    SG(g, L_*STEP, (L_+1)*STEP, SCOLS[min(len(SCOLS)-1, int(((L_ / MAXL) ** 1.5) * len(SCOLS)))], 'montanha', 'montanha')
 print('serra níveis', len(LEVELS), 'pico', round(max(H.values()), 1), 'peças nível 0', len(polys(LEVELS[0])))
 LEVELS_P = [prep(g) for g in LEVELS]
 def serra_level(x, y):
@@ -73,6 +96,13 @@ def serra_level(x, y):
         else: break
     return lv
 
+# --- FLORESTA DO LESTE (pedido do Vinicyus em 16/12/2026: “Quero uma floresta bem grande nesse lugar de vermelho ai...
+# Mas o personagem poderá andar por ela, entre as arvores. Essa floresta deve ser bem grande, se extender muito para a
+# direita e para baixo.”). Área: a leste da muralha leste, da costa (perto do farol) para a direita e para baixo.
+# Contorno exato, densidade e nome: PROPOSTA. As árvores ficam desenhadas em p4g_floresta.py.
+FLORESTA = Polygon([(1200, 512), (1900, 514), (2650, 512), (2720, 260), (2700, -300), (2640, -800), (2470, -1090),
+                    (2020, -1170), (1620, -1100), (1390, -920), (1270, -660), (1212, -420), (1200, -240)])
+FLORESTA_P = prep(FLORESTA)
 # --- árvores ---
 blocked = [(mx0-4, my0-4, mx1+4, my1+10), (bx0-12, by0-20, bx1+12, by1+12), (216, 10, 498, 108),  # Torre de Hermes (quarteirão atrás do mercado)
            (PX0-4, RY0-4, 3000, RY1+4), (NX0-4, -3000, NX1+4, 476), (490, 214, 582, 306), (PX0-4, RY1, PX1+4, 480), (PX0-20, 455, PX1+20, 900),
@@ -231,7 +261,7 @@ while placed < 4300 and tries < 300000:
     if -14 < x < XE+14 and YS_MURO-14 < y < 566: continue
     if X_ZEUS_E-14 < x < XE+14 and YS_MURO_LESTE-14 < y <= YS_MURO+14: continue
     if -14 < x < X_ZEUS_E+14 and YS_MURO_ZEUS-14 < y <= YS_MURO+14: continue
-    if not ok(x, y, 4) or SERRA_P.contains(Point(x, y)): continue
+    if not ok(x, y, 4) or SERRA_P.contains(Point(x, y)) or FLORESTA_P.contains(Point(x, y)): continue
     if (math.sin(x/70)+math.cos(y/55)+math.sin((x+y)/90)) < -0.2 and random.random() < 0.75: continue
     tree(x, y, 'oliveira' if random.random() < 0.55 else 'cipreste'); placed += 1
 # pinheiros nas encostas da serra (em cima do terraço)

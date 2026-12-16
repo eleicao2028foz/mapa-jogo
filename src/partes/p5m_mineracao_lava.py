@@ -33,7 +33,11 @@ for _px in (ESC_X0-1.2, ESC_X1):
 SL('Escada para cima · volta à sala nova', 186, -6.0, 'escada_sala_nova_sul', A6, 'chegada da escada do fundo da sala nova (−2) · mesmo ponto nos dois andares')
 # contornos de ligação entre andares (linha tracejada laranja): no −2, o contorno da área de mineração de baixo; no −6, o contorno da sala nova de cima.
 FG(floor6, 'liga-andares', 'ligacao_escada_mineracao', color='#ff9a3c', a=-2)
-FG(SALA_NOVA_SUL, 'liga-andares', 'ligacao_escada_mineracao', color='#ff9a3c', a=A6)
+# 16/12/2026: o tracejado da sala nova encostava ~10 m no canto do Templo de Hades (−3). Recortado com folga de 8 m
+# em volta do templo e das paredes dele, para não parecer ligação/passagem (continua sem passagem entre os dois).
+SALA_NOVA_SUL_M3 = SALA_NOVA_SUL.difference(floor3.buffer(8, join_style=2)).buffer(0)
+assert SALA_NOVA_SUL_M3.distance(floor3) >= 7.9, 'contorno da sala nova encostando no Templo de Hades'
+FG(SALA_NOVA_SUL_M3, 'liga-andares', 'ligacao_escada_mineracao', color='#ff9a3c', a=A6)
 SL('Contorno da área de mineração (andar −3)', 186, -25, 'ligacao_escada_mineracao', -2, 'tracejado laranja · andar −3, ligado por esta escada')
 SL('Contorno da sala nova (em cima)', 186, 29, 'ligacao_escada_mineracao', A6, 'tracejado laranja · sala nova do −2, ligada por esta escada')
 # pedras mineráveis com veios de lava derretida (quantidade: 8, aprovado em 10/12/2026)

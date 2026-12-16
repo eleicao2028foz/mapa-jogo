@@ -2,20 +2,34 @@
 # Traçado exato e quantidades de monstros: PROPOSTA (ilustrativo).
 # Trilha de superfície a partir da saída da bifurcação; não é túnel.
 
+# 16/12/2026: as trilhas, pedras, árvores e monstros da subida ficam EM CIMA do terraço (topo do degrau),
+# e não no meio do volume (antes usava serra_h, que fica abaixo do topo do terraço e escondia a trilha).
+_GELO_P = prep(SUBIDA_GELO_CUT)
 def _sz(x, y):
-    return float(serra_h(x, y))
+    if _GELO_P.contains(Point(x, y)):
+        return Z_GELO + 6.12
+    lv = serra_level(x, y)
+    return float((lv + 1) * STEP) if lv >= 0 else 0.0
 
 def _strip(pts, width, color, place, dz=0.32):
+    # pedaços de ~3 m; cada pedaço desce até o degrau mais baixo das suas pontas (fica como um degrau de escada)
     for i in range(len(pts) - 1):
         ax, ay = pts[i]; bx, by = pts[i + 1]
-        steps = max(2, int(math.hypot(bx - ax, by - ay) / 6.0) + 1)
+        steps = max(2, int(math.hypot(bx - ax, by - ay) / 3.0) + 1)
         for k in range(steps):
             t0 = k / steps; t1 = (k + 1) / steps
             x0, y0 = ax + (bx - ax) * t0, ay + (by - ay) * t0
             x1, y1 = ax + (bx - ax) * t1, ay + (by - ay) * t1
             z = _sz((x0 + x1) / 2.0, (y0 + y1) / 2.0)
+            zb = min(z, _sz(x0, y0), _sz(x1, y1))
             poly = LineString([(x0, y0), (x1, y1)]).buffer(width / 2.0, cap_style=2, join_style=2)
-            _floor_poly(poly, z - 0.12, z + dz, color, place)
+            _floor_poly(poly, zb - 0.12, z + dz, color, place)
+
+def _marco(x, y, cor, place, h=4.2):
+    # poste de sinalização da trilha (16/12/2026, proposta visual): poste escuro + bandeira colorida
+    z = _sz(x, y)
+    S(circ(x, y, 0.35, 6), z, z + h, '#3a2e22', 'montanha', place)
+    S(rect(x + 0.3, y - 0.12, x + 2.1, y + 0.12), z + h - 1.3, z + h - 0.2, cor, 'montanha', place)
 
 def _rock(x, y, place, r=1.6, h=1.3, col='#6a655c'):
     z = _sz(x, y)
@@ -102,9 +116,12 @@ def _tree_fixo(x, y, kind='pinheiro', place='vertentes_subida_montanha'):
 _trilha_superficie = [p for p in SUBIDA_TRILHA if not (p[0] > 128 and p[1] < 516)]
 if SUBIDA_TRILHA[2] not in _trilha_superficie:
     _trilha_superficie = SUBIDA_TRILHA[2:]
-_strip(_trilha_superficie, 4.4, '#9a8a6a', 'caminho_sobe_montanha')
-# beira de grama
-_strip(_trilha_superficie, 7.2, '#5a7040', 'caminho_sobe_montanha', dz=0.16)
+_strip(_trilha_superficie, 4.4, '#f2dc9a', 'caminho_sobe_montanha', dz=0.42)
+# borda escura (para a trilha se destacar dos terraços)
+_strip(_trilha_superficie, 7.4, '#4a3a26', 'caminho_sobe_montanha', dz=0.22)
+for _i in range(0, len(_trilha_superficie), 2):
+    _px, _py = _trilha_superficie[_i]
+    _marco(_px + 4.6, _py + 1.0, '#f2c23a', 'caminho_sobe_montanha')
 
 # Pedras ao longo da trilha (proposta / ilustrativo)
 for x, y in [(118, 520), (90, 531), (50, 545), (20, 548), (-8, 546),
@@ -136,8 +153,9 @@ for x, y in [(116, 520), (96, 522), (78, 540)]:
 
 # Vertentes que continuam sem saída (proposta / ilustrativo)
 for v in SUBIDA_VERTENTES:
-    _strip(v, 3.4, '#8e8064', 'vertentes_subida_montanha')
-    _strip(v, 6.0, '#556838', 'vertentes_subida_montanha', dz=0.14)
+    _strip(v, 3.4, '#e9a25a', 'vertentes_subida_montanha', dz=0.4)
+    _strip(v, 6.2, '#5a3a20', 'vertentes_subida_montanha', dz=0.2)
+    _marco(v[-1][0] + 2.5, v[-1][1], '#d0402a', 'vertentes_subida_montanha')
 
 # Árvores e Arachnos no fim das 6 vertentes, perto das árvores (proposta)
 # (árvores, arachnos) por vertente
@@ -157,8 +175,10 @@ for trees, spiders in _vert_detalhe:
 # Caminho da vertente ao mar (aprovado 23/11/2026): contorna a montanha pela beirada alta,
 # lado do mar, com o mar bem abaixo. Traçado e quantidades de Glaux: PROPOSTA.
 # No fim: entrada de caverna mediana à beira-mar (aprovado). Interior: em aberto (não inventar).
-_strip(SUBIDA_CAMINHO_MAR, 3.6, '#8e8064', 'caminho_vertente_mar')
-_strip(SUBIDA_CAMINHO_MAR, 6.4, '#556838', 'caminho_vertente_mar', dz=0.14)
+_strip(SUBIDA_CAMINHO_MAR, 3.6, '#9fd3ec', 'caminho_vertente_mar', dz=0.4)
+_strip(SUBIDA_CAMINHO_MAR, 6.6, '#24465a', 'caminho_vertente_mar', dz=0.2)
+for _px, _py in SUBIDA_CAMINHO_MAR[::2]:
+    _marco(_px, _py - 4.4, '#3a8fd0', 'caminho_vertente_mar')
 for x, y in [(-200, 550), (-248, 562), (-310, 564), (-380, 562),
              (-450, 558), (-510, 554), (-532, 556)]:
     _rock(x, y, 'caminho_vertente_mar', r=1.3 + (abs(x) % 5) * 0.08, h=1.15 + (abs(y) % 4) * 0.1)
@@ -264,12 +284,12 @@ _rock(_cx - 9, _cy - 6, 'topo_verde_montanha', r=1.4, h=1.2)
 # Parede de gelo no fim da trilha (aprovada 23/11/2026; posição em relação ao campo verde: PROPOSTA).
 # Por enquanto não quebra e não dá passagem; quebrar no futuro é ideia, não pendência.
 _wx, _wy = SUBIDA_PAREDE_GELO
-# O terraço de cima aqui é 90–96 m; serra_h (~94) fica no meio do volume e engolia a parede.
-_zw = 96.15
+# O terraço de cima aqui era 90–96 m; desde 16/12/2026 acompanha a montanha mais alta (Z_GELO).
+_zw = Z_GELO + 6.15
 ICE, ICE2, ICE3 = '#9ad3e4', '#d4f0f8', '#6fb7cb'
 # Piso no recorte, para não abrir um poço na montanha.
-_floor_poly(SUBIDA_GELO_CUT, 90.0, 96.05, '#e8e6e1', 'parede_gelo_montanha')
-_floor_poly(SUBIDA_GELO_CUT, 95.85, 96.12, '#eef3f6', 'parede_gelo_montanha')
+_floor_poly(SUBIDA_GELO_CUT, Z_GELO, Z_GELO + 6.05, '#e8e6e1', 'parede_gelo_montanha')
+_floor_poly(SUBIDA_GELO_CUT, Z_GELO + 5.85, Z_GELO + 6.12, '#eef3f6', 'parede_gelo_montanha')
 S(rect(_wx - 5.8, _wy - 1.15, _wx + 5.8, _wy + 1.15), _zw, _zw + 8.0, ICE, 'montanha', 'parede_gelo_montanha')
 S(rect(_wx - 5.1, _wy - 0.8, _wx + 5.1, _wy + 0.8), _zw + 0.25, _zw + 7.6, ICE2, 'montanha', 'parede_gelo_montanha')
 S(rect(_wx - 6.0, _wy - 1.3, _wx + 6.0, _wy + 1.3), _zw + 7.8, _zw + 8.4, ICE2, 'montanha', 'parede_gelo_montanha')
@@ -289,7 +309,7 @@ for x, y, r, h in [
 
 # Altar de pedra coberto de neve ao lado da parede (aprovado 23/11/2026; não é baú).
 _ax, _ay = SUBIDA_ALTAR
-_za = 96.15
+_za = Z_GELO + 6.15
 S(rect(_ax - 1.3, _ay - 1.0, _ax + 1.3, _ay + 1.0), _za, _za + 0.95, '#7a756c', 'montanha', 'altar_neve_montanha')
 S(rect(_ax - 1.75, _ay - 1.3, _ax + 1.75, _ay + 1.3), _za + 0.95, _za + 1.38, '#8a8478', 'montanha', 'altar_neve_montanha')
 S(rect(_ax - 1.9, _ay - 1.42, _ax + 1.9, _ay + 1.42), _za + 1.34, _za + 1.64, '#f3f7fb', 'montanha', 'altar_neve_montanha')
@@ -302,3 +322,12 @@ print('subida da montanha: trilha', round(LineString(SUBIDA_TRILHA).length, 1),
       'm, 5 vertentes sem saída + caminho ao mar', len(SUBIDA_CAMINHO_MAR), 'pts, topo verde em', SUBIDA_TOPO[:2], 'h', round(_z_topo, 1),
       'parede de gelo', SUBIDA_PAREDE_GELO, 'altar', SUBIDA_ALTAR,
       'entrada beira-mar', SUBIDA_ENTRADA_MAR, 'salão megaglaux', (SUBIDA_SALAO_MAR_CX, SUBIDA_SALAO_MAR_CY), 'estátua coruja', SUBIDA_ESTATUA_CORUJA)
+# Como os caminhos da montanha estão feitos no mapa (16/12/2026, pedido: “Eu precisava que deixasse mais claro os caminhos nas montanhas”)
+_COMO = ('Como está feito no mapa (16/12/2026): a montanha é desenhada em terraços de 6 m. Cada caminho é uma faixa colorida colocada EM CIMA do terraço '
+         '(antes ficava no meio do volume e sumia); onde passa de um terraço para outro, a faixa vira um degrau. ① Trilha da subida: amarela com borda escura e postes '
+         'com bandeira amarela, da saída da bifurcação até a parede de gelo e o altar no topo. ② Vertentes sem saída: laranja, com poste vermelho no fim. '
+         '③ Caminho ao mar: azul, com postes azuis, até a caverna à beira-mar. As cavernas (bifurcação, descida longa, salão) e o caminho entre rochedos são cortes '
+         'abertos nos terraços, para ver o interior. Traçados: Proposta.')
+for _k in ('caminho_sobe_montanha', 'vertentes_subida_montanha', 'caminho_vertente_mar', 'montanha'):
+    if _k in places:
+        places[_k]['mapa'] = (str(places[_k].get('mapa', '')) + ' ' + _COMO).strip()

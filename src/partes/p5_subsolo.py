@@ -360,7 +360,7 @@ SL('Templo de Hades', 350, 130, 'templo_hades', -3, 'aprovado em princípio')
 SL('Estátua de Hades', HSX, HSY, 'Hades', -3, 'escondida · nível 4 · Vocare · aprovado em princípio')
 SL('Estátuas que drenam vida e mana', 400, 160, 'estatuas_dreno', -3, 'dezenas · posições aprovadas em princípio')
 # contorno da cidade (fantasma) para orientar nos dois andares
-for a_ in (-1, -2, -3, -4):
+for a_ in (-1, -2, -3, -4, -6):
     F(rect(0, 0, X_JOG, YN_MURO), 'sub-fantasma', 'subsolo', a=a_)
     F(rect(X_JOG, 0, XE, YN_MURO_E), 'sub-fantasma', 'subsolo', a=a_)
 PROP = 'Subsolo com 3 andares (aprovado 20/11/2026): −1 esgoto, −2 catacumbas, −3 Templo de Hades. O tema de cada andar está aprovado; o traçado exato (galerias, câmaras, água, escadas) é PROPOSTA. Sem ratos e sem aranhas. Nome oficial do local ainda não definido.'
@@ -398,24 +398,24 @@ places['mon_Karkinos'] = monplace('Karkinos', 'Zona no andar −1: o andar está
 places['mon_Karkíos'] = monplace('Karkíos', 'Zona nas catacumbas (−2): o andar está aprovado; o traçado desenhado é proposta. Aprovado em 23/11/2026: também espalhado pelo labirinto subterrâneo do Labirinto de Dédalo (quantidades pela regra geral, depois; posições: Proposta).')
 places['mon_Eídolon'] = monplace('Eídolon', 'Zona atrás da barreira mágica no andar −2 (local aceito em 20/11/2026; traçado da zona do salão: proposta). Aprovado em 1/12/2026: também 3 Eídolon em cada um dos 3 corredores da barreira de nível 15 (9 no total). Os do salão não se movem. Posições nos corredores no mapa: ilustrativas do total aprovado.')
 places['arvore_submundo'] = {'nome': 'Árvores do submundo — clique e colha 1 a 3', 'status': 'Aprovado', 'onde': 'Catacumbas do andar −2, atrás da barreira mágica (local aceito em 20/11/2026)', 'oque': 'Árvores do submundo que dão a Romã de Perséfone (0,5 oz). O jogador colhe clicando na árvore: 1 a 3 por clique, a árvore volta em 5 minutos.', 'notas': 'Coleta aprovada em 21/11/2026: 1 a 3 por clique (substitui 2 a 3); volta em 5 min. Posições desenhadas no mapa: proposta.', 'mapa': 'Local aceito em 20/11/2026; posições das árvores no mapa são proposta.'}
-SL('Escada ↑ Labirinto de Dédalo', LSX, LSY, 'escada_lab', -4, 'sobe para a praça central')
-SL('Labirinto subterrâneo', LX0+8*UC, UY0+UH*UC+10, 'labirinto_sub', -4, 'layout proposto')
+SL('Escada ↑ Labirinto de Dédalo', LSX, LSY, 'escada_lab', -1, 'sobe para a praça central')
+SL('Labirinto subterrâneo', LX0+8*UC, UY0+UH*UC+10, 'labirinto_sub', -1, 'layout proposto')
 for i, (rx, ry) in enumerate(RAIZ_SPAWNS, 1):
-    SL(f'Raiz de Dédalo ({i}/5)', rx, ry, 'raiz_dedalo', -4, 'spawn proposta · a cada 10 min')
-SL('Ponte estreita sobre a água', (PONTE_X0+PONTE_X1)/2, (PONTE_Y0+PONTE_Y1)/2, 'ponte_lab_sub', -4, 'Echînos atacam de longe · posição proposta')
-SL('Água com Echînos', AGUA_X0+8, (AGUA_Y0+AGUA_Y1)/2, 'agua_lab_sub', -4, 'ouriços que jogam espinhos · proposta')
-SL('Echînos', 926.0, 408.0, 'mon_Echînos', -4, 'atacam a ponte de longe · proposta')
-SL('Arachnídion', 711.0, 337.0, 'mon_Arachnídion', -4, 'espalhado · quantidades depois · proposta')
-SL('Arachnos', 1019.0, 351.0, 'mon_Arachnos', -4, 'espalhado · quantidades depois · proposta')
-SL('Karkínion', 599.0, 337.0, 'mon_Karkínion', -4, 'espalhado · quantidades depois · proposta')
-SL('Karkinos', 669.0, 393.0, 'mon_Karkinos', -4, 'espalhado · quantidades depois · proposta')
-SL('Karkíos', 949.0, 323.0, 'mon_Karkíos', -4, 'espalhado · quantidades depois · proposta')
-SL('Karkóchlos', 627.0, 463.0, 'mon_Karkóchlos', -4, 'espalhado · quantidades depois · proposta')
-SL('Hera Viva (paredes)', 820.0, 450.0, 'mon_Hera Viva', -4, 'nas paredes · liga ao labirinto de cima · proposta')
-SL('Laço de Cipó (armadilha fixa)', 800.0, 340.0, 'laco_cipo_fixo', -4, 'prende só o jogador · quantidade e tempo pendentes · proposta')
+    SL(f'Raiz de Dédalo ({i}/5)', rx, ry, 'raiz_dedalo', -1, 'spawn proposta · a cada 10 min')
+SL('Ponte estreita sobre a água', (PONTE_X0+PONTE_X1)/2, (PONTE_Y0+PONTE_Y1)/2, 'ponte_lab_sub', -1, 'Echînos atacam de longe · posição proposta')
+SL('Água com Echînos', AGUA_X0+8, (AGUA_Y0+AGUA_Y1)/2, 'agua_lab_sub', -1, 'ouriços que jogam espinhos · proposta')
+SL('Echînos', 926.0, 408.0, 'mon_Echînos', -1, 'atacam a ponte de longe · proposta')
+SL('Arachnídion', 711.0, 337.0, 'mon_Arachnídion', -1, 'espalhado · quantidades depois · proposta')
+SL('Arachnos', 1019.0, 351.0, 'mon_Arachnos', -1, 'espalhado · quantidades depois · proposta')
+SL('Karkínion', 599.0, 337.0, 'mon_Karkínion', -1, 'espalhado · quantidades depois · proposta')
+SL('Karkinos', 669.0, 393.0, 'mon_Karkinos', -1, 'espalhado · quantidades depois · proposta')
+SL('Karkíos', 949.0, 323.0, 'mon_Karkíos', -1, 'espalhado · quantidades depois · proposta')
+SL('Karkóchlos', 627.0, 463.0, 'mon_Karkóchlos', -1, 'espalhado · quantidades depois · proposta')
+SL('Hera Viva (paredes)', 820.0, 450.0, 'mon_Hera Viva', -1, 'nas paredes · liga ao labirinto de cima · proposta')
+SL('Laço de Cipó (armadilha fixa)', 800.0, 340.0, 'laco_cipo_fixo', -1, 'prende só o jogador · quantidade e tempo pendentes · proposta')
 
 places['labirinto'] = L('Labirinto de Dédalo')
-places['labirinto']['mapa'] = 'Nome definitivo aprovado em 21/11/2026: Labirinto de Dédalo. O traçado (gerado por computador com semente fixa, com caminho das entradas até o centro) é PROPOSTA. Use "Subsolo" → "Labirinto −1" para ver o andar subterrâneo. No centro, num baú, fica a Fórmula do Antídoto (4ª missão de Atos; cura envenenamento, combina com a picada do Arachnídion). Monstros aprovados na superfície: Arachnídion e Hera Viva. Aprovado em 23/11/2026 o conteúdo do subsolo (ver Labirinto −1): aranhas e caranguejos espalhados, água com Echînos e ponte estreita, Laços de Cipó fixos (prendem só o jogador), Hera Viva nas paredes.'
+places['labirinto']['mapa'] = 'Nome definitivo aprovado em 21/11/2026: Labirinto de Dédalo. O traçado (gerado por computador com semente fixa, com caminho das entradas até o centro) é PROPOSTA. Use "Subsolo" → "−1" para ver o andar subterrâneo (desde 16/12/2026 o labirinto subterrâneo aparece junto com o andar −1, sem botão próprio). No centro, num baú, fica a Fórmula do Antídoto (4ª missão de Atos; cura envenenamento, combina com a picada do Arachnídion). Monstros aprovados na superfície: Arachnídion e Hera Viva. Aprovado em 23/11/2026 o conteúdo do subsolo (ver Labirinto −1): aranhas e caranguejos espalhados, água com Echînos e ponte estreita, Laços de Cipó fixos (prendem só o jogador), Hera Viva nas paredes.'
 places['labirinto']['missoes'] = mtext('4ª missão de Atos')
 places['formula_antidoto'] = {
     'nome': 'Baú da Fórmula do Antídoto',
@@ -434,7 +434,7 @@ places['formula_pedra_astra_reforcada'] = {
     'notas': 'Aprovado em 09/12/2026: a estátua tem um compartimento secreto (funciona como um baú). Ao clicar, mensagem: “Esta estátua tem um compartimento secreto! Você ganhou a Fórmula da Pedra Astra Reforçada.” 1 clique, 1 vez por personagem. Exceção aprovada em 09/12/2026 à regra de 20/11/2026 (fórmulas de missão ficam sempre num baú, nunca em altar nem em estátua): estátua com compartimento secreto vale como baú. O beco do canto noroeste é alcançável pelo caminho do labirinto a partir das duas entradas; não foi preciso abrir passagem. Fica longe do centro (baú da Fórmula do Antídoto) e longe do canto sudeste anterior.',
     'mapa': 'Estilo/figura da estátua: Proposta (pedestal de mármore com pequena figura grega segurando um pergaminho).',
 }
-places['labirinto_sub'] = {'nome': 'Labirinto subterrâneo (Labirinto −1)', 'status': 'Proposta', 'onde': 'Embaixo do Labirinto de Dédalo; escada a partir da praça central (só desce quem tem a Bênção do Labirinto de Dédalo, dada pelo Atos ao pedir a 6ª missão).', 'oque': 'O andar no subsolo está aprovado; o traçado continua Proposta. Aprovado em 23/11/2026: conteúdo (aranhas, caranguejos, água com Echînos e ponte estreita, Laços de Cipó fixos que prendem só o jogador, Hera Viva nas paredes) e a Raiz de Dédalo (respawn em pelo menos 5 lugares a cada 10 minutos). Quantidades pela regra geral (depois). Pendente: tempo e quantidade dos laços fixos.', 'mapa': 'Traçado gerado com semente fixa (proposta). Aprovado em 23/11/2026: espalhados, Arachnídion, Arachnos e todos os caranguejos (Karkínion, Karkinos, Karkíos, Karkóchlos); uma parte com água com Echînos e uma ponte/passagem estreita onde eles atacam de longe; Laços de Cipó fixos que prendem apenas o jogador (tempo e quantidade pendentes); Hera Viva nas paredes, para ligar ao labirinto de cima. Quantidades pela regra geral (depois). Posições no mapa (água, ponte, monstros, plantas, laços e spawns da Raiz) são Proposta. Sem Polýpous e sem baú neste andar.'}
+places['labirinto_sub'] = {'nome': 'Labirinto subterrâneo (andar −1)', 'status': 'Proposta', 'onde': 'Embaixo do Labirinto de Dédalo; escada a partir da praça central (só desce quem tem a Bênção do Labirinto de Dédalo, dada pelo Atos ao pedir a 6ª missão).', 'oque': 'O andar no subsolo está aprovado; o traçado continua Proposta. Aprovado em 23/11/2026: conteúdo (aranhas, caranguejos, água com Echînos e ponte estreita, Laços de Cipó fixos que prendem só o jogador, Hera Viva nas paredes) e a Raiz de Dédalo (respawn em pelo menos 5 lugares a cada 10 minutos). Quantidades pela regra geral (depois). Pendente: tempo e quantidade dos laços fixos.', 'mapa': 'Traçado gerado com semente fixa (proposta). Aprovado em 23/11/2026: espalhados, Arachnídion, Arachnos e todos os caranguejos (Karkínion, Karkinos, Karkíos, Karkóchlos); uma parte com água com Echînos e uma ponte/passagem estreita onde eles atacam de longe; Laços de Cipó fixos que prendem apenas o jogador (tempo e quantidade pendentes); Hera Viva nas paredes, para ligar ao labirinto de cima. Quantidades pela regra geral (depois). Posições no mapa (água, ponte, monstros, plantas, laços e spawns da Raiz) são Proposta. Sem Polýpous e sem baú neste andar. Pedido do Vinicyus em 16/12/2026: “O labirindo pode aparecer nesse mesmo andar ai (-1) não precisa de um botão em separado.” Agora aparece junto com o andar −1 (esgoto), no mesmo botão; continua sendo uma área separada, sem passagem para o esgoto (a regra “sem ratos e sem aranhas” é do esgoto/catacumbas da cidade, não deste labirinto).'}
 places['escada_lab'] = {'nome': 'Escada do Labirinto de Dédalo', 'status': 'Proposta', 'onde': 'No meio do Labirinto de Dédalo, na praça central (ao norte da fonte).', 'oque': 'Liga a praça central do labirinto ao labirinto subterrâneo. Aprovado em 23/11/2026: só desce quem tem a Bênção do Labirinto de Dédalo (dada pelo Atos ao pedir a 6ª missão, no início, não é recompensa). A posição da escada no mapa é Proposta.', 'mapa': 'Posição proposta (não aprovada): no meio do labirinto, na praça central, ao norte da fonte.'}
 places['expansao'] = L('Expansão da cidade para o leste')
 places['mon_Arachnídion'] = monplace('Arachnídion', 'Área do Labirinto de Dédalo (contorno roxo tracejado). Monstro aprovado em 16/11/2026 (atributos e loot). Aprovado em 23/11/2026: também aparece no início da subida da montanha (quantidades: Proposta). Aprovado em 23/11/2026: também espalhado pelo labirinto subterrâneo (quantidades pela regra geral, depois; posições: Proposta).')

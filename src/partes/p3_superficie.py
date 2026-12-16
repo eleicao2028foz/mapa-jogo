@@ -104,17 +104,28 @@ for (ax, ay), (bx, by) in segs:
     if ay == by: x0, x1 = min(ax, bx), max(ax, bx); poly = rect(x0, ay-WT/2, x1, ay+WT/2)
     else: y0, y1 = min(ay, by), max(ay, by); poly = rect(ax-WT/2, y0, ax+WT/2, y1)
     S(poly, 0, WH, '#8f8676', 'muros', 'muros')
-    L_ = math.hypot(bx-ax, by-ay); n = int(L_/5)
-    for i in range(n):
-        if i % 2: continue
-        t0, t1 = i/n, (i+0.6)/n
-        px0, py0 = ax+(bx-ax)*t0, ay+(by-ay)*t0; px1, py1 = ax+(bx-ax)*t1, ay+(by-ay)*t1
-        if ay == by: q = rect(min(px0, px1), ay-WT/2, max(px0, px1), ay+WT/2)
-        else: q = rect(ax-WT/2, min(py0, py1), ax+WT/2, max(py0, py1))
-        S(q, WH, WH+1.8, '#7d7466', 'muros', 'muros')
+    # 16/12/2026: as ameias de largura total saíram; o adarve (caminho em cima do muro) é desenhado mais abaixo.
+# --- ADARVE: andar por cima das muralhas (pedido do Vinicyus em 16/12/2026: “Essas muralhas todas, deve permitir
+# que os jogadores andem por cima deles.”). Desenho (largura, parapeito, passagens nas torres e escadas): PROPOSTA.
+WALK_LINES = [LineString(sg) for sg in segs]
+ADARVE_COR, ADARVE_BORDA = '#e8dab2', '#b59a62'
+def corredor_torre(boxg, w=2.2):
+    """Passagem do adarve atravessando uma torre/guarita no nível do muro (10–13 m)."""
+    ls = [l.buffer(w, cap_style=3) for l in WALK_LINES if l.intersects(boxg)]
+    return unary_union(ls).intersection(boxg) if ls else None
+def torre_com_passagem(boxg, z0, z1, cor, place, zc0=WH, zc1=WH + 3.2):
+    c = corredor_torre(boxg)
+    if c is None or c.is_empty or not (z0 < zc0 < z1):
+        SG(boxg, z0, z1, cor, 'muros', place); return
+    SG(boxg, z0, zc0, cor, 'muros', place)
+    SG(boxg.difference(c), zc0, min(zc1, z1), cor, 'muros', place)
+    SG(c, zc0, zc0 + 0.15, ADARVE_COR, 'muros', 'adarve')   # piso do adarve dentro da torre
+    if z1 > zc1: SG(boxg, zc1, z1, cor, 'muros', place)
+TORRES_PORTAO = [(XE, RY0-12), (XE, RY1+12)]   # torres coladas ao Portão leste: o adarve termina nelas (há escada)
 # torres comuns ao longo do muro (as dos cantos viraram GUARITAS, abaixo)
 for (tx, ty) in [(XE, RY0-12), (XE, RY1+12), (400, YN_MURO), (0, 220), (260, YS_MURO_ZEUS), (X_ZEUS_E, YS_MURO_ZEUS), (335, YN_MURO), (800, YS_MURO_LESTE), (1000, YS_MURO_LESTE), (X_SUL_CASAS, YS_MURO_LESTE), (800, YN_MURO_E), (1000, YN_MURO_E), (XE, 120), (XE, 420), (XE, YS_MURO/2), (XE, (YS_MURO+YS_MURO_LESTE)/2), (0, YS_MURO/2), (0, (YS_MURO_ZEUS+YS_MURO)/2), (X_JOG, (YN_MURO+YN_MURO_E)/2)]:
-    S(rect(tx-7, ty-7, tx+7, ty+7), 0, 15, '#857c6c', 'muros', 'muros')
+    if (tx, ty) in TORRES_PORTAO: S(rect(tx-7, ty-7, tx+7, ty+7), 0, 15, '#857c6c', 'muros', 'muros')
+    else: torre_com_passagem(box(tx-7, ty-7, tx+7, ty+7), 0, 15, '#857c6c', 'muros')
     S(rect(tx-8, ty-8, tx+8, ty+8), 15, 16.5, '#6f6759', 'muros', 'muros')
 # --- GUARITAS dos cantos (aprovadas 16/11/2026). Para expandir a cidade, basta mudar/adicionar itens nesta lista. ---
 GUARITAS = [  # (x, y, nome, cor do estandarte)
@@ -125,7 +136,7 @@ GSTONE, GDARK, GTOP = '#8a8171', '#6f6759', '#a39a88'
 def guarita(cx, cy, cor, place='guarita'):
     R = lambda r: rect(cx-r, cy-r, cx+r, cy+r)
     S(R(19), 0, 5, GDARK, 'muros', place)                       # base em talude
-    S(R(17), 5, 30, GSTONE, 'muros', place)                     # corpo
+    torre_com_passagem(box(cx-17, cy-17, cx+17, cy+17), 5, 30, GSTONE, place)   # corpo (com passagem do adarve, 16/12/2026)
     S(R(17.6), 14, 15.2, GTOP, 'muros', place)                  # cinta de pedra
     for side in range(4):                                       # seteiras (frestas escuras) nas 4 faces
         for h0 in (9, 20):
@@ -186,6 +197,56 @@ def dentro_da_muralha(x, y, margem=6):
     if x < X_JOG:
         return y < YN_MURO - margem
     return y < YN_MURO_E - margem
+# adarve: piso claro em cima de cada trecho, parapeito com ameias do lado de fora e mureta do lado de dentro
+ADARVE_SEGS = []
+for (ax, ay), (bx, by) in segs:
+    L_ = math.hypot(bx-ax, by-ay)
+    if L_ < 4: continue
+    ux, uy = (bx-ax)/L_, (by-ay)/L_; nx, ny = -uy, ux
+    mx, my = (ax+bx)/2, (ay+by)/2
+    out = -1 if dentro_da_muralha(mx + nx*(WT/2+6), my + ny*(WT/2+6), 0) else 1   # lado de fora (+n ou −n)
+    def faixa(o0, o1, a=ax, b=ay, c=bx, d=by):
+        return Polygon([(a+nx*o0, b+ny*o0), (c+nx*o0, d+ny*o0), (c+nx*o1, d+ny*o1), (a+nx*o1, b+ny*o1)])
+    h = WT/2
+    po = (out*h - out*1.2, out*h)            # parapeito externo (1,2 m)
+    pi_ = (-out*h, -out*h + out*0.45)        # mureta interna (0,45 m)
+    piso = (-out*h + out*0.45, out*h - out*1.2)
+    SG(faixa(min(piso), max(piso)), WH, WH + 0.14, ADARVE_COR, 'muros', 'adarve')
+    SG(faixa(min(pi_), max(pi_)), WH, WH + 0.7, '#7d7466', 'muros', 'muros')
+    SG(faixa(min(po), max(po)), WH, WH + 1.1, '#7d7466', 'muros', 'muros')
+    n = int(L_/5)
+    for i in range(0, n, 2):
+        t0, t1 = i/n, (i+0.6)/n
+        q = faixa(min(po), max(po), ax+(bx-ax)*t0, ay+(by-ay)*t0, ax+(bx-ax)*t1, ay+(by-ay)*t1)
+        SG(q, WH + 1.1, WH + 2.0, '#7d7466', 'muros', 'muros')
+    # linha do caminho no meio do adarve (para ficar visível de longe)
+    oc = (min(piso) + max(piso)) / 2
+    SG(faixa(oc - 0.35, oc + 0.35), WH + 0.14, WH + 0.2, ADARVE_BORDA, 'muros', 'adarve')
+    ADARVE_SEGS.append(((ax, ay), (bx, by)))
+# escadas de acesso ao adarve, do lado de dentro, junto dos portões e das guaritas (posições: PROPOSTA)
+ESCADAS_MURO = []
+def escada_muro(xt, yt, dx, dy, nx, ny, nome):
+    """Topo em (xt, yt) na face interna do muro; desce 20 m na direção (dx, dy); largura 3 m para (nx, ny)."""
+    for i in range(10):
+        a0, a1 = 2.0*i, 2.0*(i+1)
+        p0 = (xt + dx*a0, yt + dy*a0); p1 = (xt + dx*a1, yt + dy*a1)
+        q = [p0, p1, (p1[0]+nx*3, p1[1]+ny*3), (p0[0]+nx*3, p0[1]+ny*3)]
+        S(q, 0, WH - i*1.0, '#cbbd98' if i % 2 == 0 else '#bfb08a', 'muros', 'escada_muro')
+    S([(xt, yt), (xt+dx*20, yt+dy*20), (xt+dx*20+nx*0.4, yt+dy*20+ny*0.4), (xt+nx*0.4, yt+ny*0.4)], 0, 0.01, '#cbbd98', 'muros', 'escada_muro')
+    ESCADAS_MURO.append((xt + nx*1.5 + dx*10, yt + ny*1.5 + dy*10, nome))
+h = WT/2
+escada_muro(XE-h, RY0-19, 0, -1, -1, 0, 'Portão leste (sul)')
+escada_muro(XE-h, RY1+19, 0, 1, -1, 0, 'Portão leste (norte)')
+escada_muro(NX1+17, YS_MURO_LESTE+h, 1, 0, 0, 1, 'Portão sul (leste)')
+escada_muro(X_ZEUS_E-h, YS_MURO_LESTE-12, 0, -1, -1, 0, 'Portão sul (oeste, muro do Templo de Zeus)')
+escada_muro(PX0-2, YN_MURO_W-h, -1, 0, 0, -1, 'Portão do píer (oeste)')
+escada_muro(PX1+15, YN_MURO-h, 1, 0, 0, -1, 'Portão do píer (leste)')
+escada_muro(NX0-17, YN_MURO-h, -1, 0, 0, -1, 'Portão do porto (oeste)')
+escada_muro(NX1+17, YN_MURO-h, 1, 0, 0, -1, 'Portão do porto (leste)')
+escada_muro(XE-h, YS_MURO_LESTE+19, 0, 1, -1, 0, 'Guarita sudeste')
+escada_muro(XE-19, YN_MURO_E-h, -1, 0, 0, -1, 'Guarita nordeste')
+escada_muro(h, YS_MURO_ZEUS+19, 0, 1, 1, 0, 'Guarita sudoeste')
+print('adarve: trechos', len(ADARVE_SEGS), 'escadas de acesso', len(ESCADAS_MURO))
 for i in range(18):
     side = i % 3
     t = random.uniform(30, 500)
@@ -524,3 +585,11 @@ for i, (x, y) in enumerate(SUB):
     F(circ(x, y, 3.0, 10), 'buraco', 'subsolo')
     for k in (-1.8, -0.6, 0.6, 1.8):   # grade do bueiro (esgoto)
         S(rect(x+k-0.2, y-2.9, x+k+0.2, y+2.9), 0.9, 1.1, '#3b3b3b', 'subsolo', 'subsolo')
+# popups do adarve e das escadas de acesso (16/12/2026)
+_AD = 'Adarve — caminho em cima das muralhas'
+places['adarve'] = dict(L(_AD)) if _AD in loc else {'nome': _AD, 'status': 'Parcial / com ressalva', 'onde': '', 'oque': '', 'notas': ''}
+places['adarve']['mapa'] = ('Piso claro com linha no meio em cima de todos os trechos da muralha (10 m de altura), parapeito com ameias do lado de fora, '
+                            'mureta do lado de dentro e passagem pelas torres e guaritas. Desenho: Proposta.')
+places['escada_muro'] = {'nome': 'Escada de acesso ao adarve (muralha)', 'status': 'Proposta', 'onde': 'Do lado de dentro da muralha: ' + '; '.join(n for _x, _y, n in ESCADAS_MURO) + '.',
+                         'oque': 'Escada de 10 degraus (20 m) colada na face de dentro do muro, do chão até o adarve. Pedido do Vinicyus em 16/12/2026: “Essas muralhas todas, deve permitir que os jogadores andem por cima deles.”',
+                         'notas': 'Posição e quantidade das escadas: proposta minha.', 'mapa': 'Proposta.'}

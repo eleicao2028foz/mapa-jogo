@@ -115,47 +115,47 @@ for lado, k_ in LENT:
     else: portal(LX0, LY0+(k_+0.5)*LC, False); F(rect(NX1, LY0+k_*LC+2, LX0, LY0+(k_+1)*LC-2), 'caminho', 'labirinto')
 # zona do Arachnídion (aranhas "de grama") — contorno tracejado do labirinto
 F(rect(LX0-3, LY0-3, LX1+3, LY1+3), 'zona-sup', 'mon_Arachnídion', color='#7b3fa0')
-# --- LABIRINTO SUBTERRÂNEO (andar "Labirinto −1", a=-4): traçado proposta ---
+# --- LABIRINTO SUBTERRÂNEO (aparece no andar −1, sem botão próprio; pedido do Vinicyus em 16/12/2026): traçado proposta ---
 UC = 14.0; UW, UH = 39, 13
 UX0, UY0 = LX0, LY0
 ui, uj = int((LSX-UX0)//UC), int((LSY-UY0)//UC)
 LABU = gerar_labirinto(UW, UH, 1611, salas=[(ui-1, uj-1, ui+1, uj+1)])
 segU = paredes(UW, UH, LABU, UX0, UY0, UC, set())
 paredeU = unary_union([LineString(s_).buffer(2.0, cap_style=3, join_style=2) for s_ in segU])
-F(rect(UX0, UY0, UX0+UW*UC, UY0+UH*UC), 'sub-piso', 'labirinto_sub', a=-4)
-SG(paredeU, 0, 6.5, '#5f574c', 'sub-paredes', 'labirinto_sub', a=-4)
-SG(paredeU.buffer(-0.6), 6.5, 7.0, '#4a433b', 'sub-paredes', 'labirinto_sub', a=-4)
-for i in range(5): SG(box(LSX-6, LSY-4+i*1.8, LSX+6, LSY-2.2+i*1.8), 0, 0.4*(5-i), '#a39a8a', 'sub-escadas', 'escada_lab', a=-4)
+F(rect(UX0, UY0, UX0+UW*UC, UY0+UH*UC), 'sub-piso', 'labirinto_sub', a=-1)
+SG(paredeU, 0, 6.5, '#5f574c', 'sub-paredes', 'labirinto_sub', a=-1)
+SG(paredeU.buffer(-0.6), 6.5, 7.0, '#4a433b', 'sub-paredes', 'labirinto_sub', a=-1)
+for i in range(5): SG(box(LSX-6, LSY-4+i*1.8, LSX+6, LSY-2.2+i*1.8), 0, 0.4*(5-i), '#a39a8a', 'sub-escadas', 'escada_lab', a=-1)
 # Parte com água + ponte estreita (aprovado 23/11/2026; posições: Proposta).
 # Corredor vertical em i=22, j=5..9; água dos dois lados; passagem estreita no eixo do corredor.
 AGUA_X0, AGUA_Y0, AGUA_X1, AGUA_Y1 = 880.0, 372.0, 934.0, 442.0
 PONTE_X0, PONTE_X1 = 905.2, 908.8
 PONTE_Y0, PONTE_Y1 = 376.0, 438.0
-F(rect(AGUA_X0, AGUA_Y0, AGUA_X1, AGUA_Y1), 'sub-agua', 'agua_lab_sub', a=-4)
+F(rect(AGUA_X0, AGUA_Y0, AGUA_X1, AGUA_Y1), 'sub-agua', 'agua_lab_sub', a=-1)
 # margens
-S(rect(AGUA_X0, AGUA_Y0, AGUA_X0+8, AGUA_Y1), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-4)
-S(rect(AGUA_X1-8, AGUA_Y0, AGUA_X1, AGUA_Y1), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-4)
-S(rect(AGUA_X0, AGUA_Y0, AGUA_X1, AGUA_Y0+3), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-4)
-S(rect(AGUA_X0, AGUA_Y1-3, AGUA_X1, AGUA_Y1), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-4)
+S(rect(AGUA_X0, AGUA_Y0, AGUA_X0+8, AGUA_Y1), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-1)
+S(rect(AGUA_X1-8, AGUA_Y0, AGUA_X1, AGUA_Y1), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-1)
+S(rect(AGUA_X0, AGUA_Y0, AGUA_X1, AGUA_Y0+3), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-1)
+S(rect(AGUA_X0, AGUA_Y1-3, AGUA_X1, AGUA_Y1), 0, 0.45, '#6a5a44', 'sub-paredes', 'agua_lab_sub', a=-1)
 # ponte / passagem estreita sobre a água
-S(rect(PONTE_X0, PONTE_Y0, PONTE_X1, PONTE_Y1), 0.15, 0.85, '#8a7350', 'sub-escadas', 'ponte_lab_sub', a=-4)
-S(rect(PONTE_X0-0.25, PONTE_Y0, PONTE_X0, PONTE_Y1), 0.85, 1.45, '#6e5a3c', 'sub-escadas', 'ponte_lab_sub', a=-4)
-S(rect(PONTE_X1, PONTE_Y0, PONTE_X1+0.25, PONTE_Y1), 0.85, 1.45, '#6e5a3c', 'sub-escadas', 'ponte_lab_sub', a=-4)
+S(rect(PONTE_X0, PONTE_Y0, PONTE_X1, PONTE_Y1), 0.15, 0.85, '#8a7350', 'sub-escadas', 'ponte_lab_sub', a=-1)
+S(rect(PONTE_X0-0.25, PONTE_Y0, PONTE_X0, PONTE_Y1), 0.85, 1.45, '#6e5a3c', 'sub-escadas', 'ponte_lab_sub', a=-1)
+S(rect(PONTE_X1, PONTE_Y0, PONTE_X1+0.25, PONTE_Y1), 0.85, 1.45, '#6e5a3c', 'sub-escadas', 'ponte_lab_sub', a=-1)
 # pilares da ponte
 for yb in (380.0, 396.0, 412.0, 428.0):
-    S(rect(PONTE_X0-0.6, yb-0.5, PONTE_X1+0.6, yb+0.5), 0, 0.85, '#5a4a34', 'sub-paredes', 'ponte_lab_sub', a=-4)
+    S(rect(PONTE_X0-0.6, yb-0.5, PONTE_X1+0.6, yb+0.5), 0, 0.85, '#5a4a34', 'sub-paredes', 'ponte_lab_sub', a=-1)
 p_ = caminho(UW, UH, LABU, (ui, uj), (0, 0)); print('labirinto subterrâneo: escada → canto em', len(p_), 'células')
 
 # 6ª missão de Atos (aprovado 23/11/2026): Raiz de Dédalo no labirinto subterrâneo.
 # Aprovado: respawn em pelo menos 5 lugares, a cada 10 minutos.
 # Proposta (não aprovada): estas 5 posições no mapa, espalhadas e alcançáveis a partir da escada.
 def raiz_dedalo(x, y, place='raiz_dedalo'):
-    S(circ(x, y, 1.8, 8), 0, 0.35, '#3a2a18', 'sub-escadas', place, a=-4)
-    S(circ(x, y, 0.7, 8), 0, 2.4, '#6b3f1f', 'sub-escadas', place, a=-4)
-    S(rect(x+0.3, y-0.25, x+1.6, y+0.25), 1.4, 2.0, '#7a4a24', 'sub-escadas', place, a=-4)
-    S(rect(x-1.3, y-0.2, x-0.2, y+0.2), 0.8, 1.5, '#5c3418', 'sub-escadas', place, a=-4)
-    S(circ(x+0.2, y+0.15, 1.1, 8), 2.2, 2.9, '#d7e8a8', 'sub-escadas', place, a=-4)
-    S(circ(x+0.2, y+0.15, 0.45, 6), 2.9, 3.5, '#f3f6c8', 'sub-escadas', place, a=-4)
+    S(circ(x, y, 1.8, 8), 0, 0.35, '#3a2a18', 'sub-escadas', place, a=-1)
+    S(circ(x, y, 0.7, 8), 0, 2.4, '#6b3f1f', 'sub-escadas', place, a=-1)
+    S(rect(x+0.3, y-0.25, x+1.6, y+0.25), 1.4, 2.0, '#7a4a24', 'sub-escadas', place, a=-1)
+    S(rect(x-1.3, y-0.2, x-0.2, y+0.2), 0.8, 1.5, '#5c3418', 'sub-escadas', place, a=-1)
+    S(circ(x+0.2, y+0.15, 1.1, 8), 2.2, 2.9, '#d7e8a8', 'sub-escadas', place, a=-1)
+    S(circ(x+0.2, y+0.15, 0.45, 6), 2.9, 3.5, '#f3f6c8', 'sub-escadas', place, a=-1)
 RAIZ_SPAWNS = [(669.0, 337.0), (669.0, 463.0), (865.0, 323.0), (1075.0, 337.0), (1075.0, 463.0)]
 for (rx, ry) in RAIZ_SPAWNS:
     raiz_dedalo(rx, ry)
@@ -167,35 +167,35 @@ def _m_z(poly_fn, *a, **k):
     return poly_fn(*a, **k)
 
 def crab_sub(x, y, r, col, place):
-    S(circ(x, y, r, 8), 0, r * 0.55, col, 'sub-escadas', place, a=-4)
-    S(circ(x - r * 0.9, y + 0.1, r * 0.35, 6), 0, r * 0.38, col, 'sub-escadas', place, a=-4)
-    S(circ(x + r * 0.9, y + 0.1, r * 0.35, 6), 0, r * 0.38, col, 'sub-escadas', place, a=-4)
-    S(circ(x, y, r * 0.5, 6), r * 0.5, r * 0.85, col, 'sub-escadas', place, a=-4)
+    S(circ(x, y, r, 8), 0, r * 0.55, col, 'sub-escadas', place, a=-1)
+    S(circ(x - r * 0.9, y + 0.1, r * 0.35, 6), 0, r * 0.38, col, 'sub-escadas', place, a=-1)
+    S(circ(x + r * 0.9, y + 0.1, r * 0.35, 6), 0, r * 0.38, col, 'sub-escadas', place, a=-1)
+    S(circ(x, y, r * 0.5, 6), r * 0.5, r * 0.85, col, 'sub-escadas', place, a=-1)
 
 def aranha_sub(x, y, r, col, place):
-    S(circ(x, y, r, 8), 0, r * 0.7, col, 'sub-escadas', place, a=-4)
-    S(circ(x, y, r * 0.5, 6), r * 0.65, r * 1.15, col, 'sub-escadas', place, a=-4)
+    S(circ(x, y, r, 8), 0, r * 0.7, col, 'sub-escadas', place, a=-1)
+    S(circ(x, y, r * 0.5, 6), r * 0.65, r * 1.15, col, 'sub-escadas', place, a=-1)
     for dx, dy in ((-1.1, 0.45), (1.1, 0.45), (-1.1, -0.4), (1.1, -0.4)):
-        S(circ(x + dx * r, y + dy * r, r * 0.18, 5), 0, 0.25, col, 'sub-escadas', place, a=-4)
+        S(circ(x + dx * r, y + dy * r, r * 0.18, 5), 0, 0.25, col, 'sub-escadas', place, a=-1)
 
 def echinus_sub(x, y, place='mon_Echînos'):
-    S(circ(x, y, 0.95, 9), 0, 0.85, '#c9a070', 'sub-escadas', place, a=-4)
+    S(circ(x, y, 0.95, 9), 0, 0.85, '#c9a070', 'sub-escadas', place, a=-1)
     for k in range(8):
         ang = k * 3.1416 / 4
-        S(circ(x + 1.05 * math.cos(ang), y + 1.05 * math.sin(ang), 0.18, 5), 0.3, 1.55, '#e8d0a0', 'sub-escadas', place, a=-4)
-    S(circ(x, y, 0.4, 6), 0.8, 1.15, '#a87840', 'sub-escadas', place, a=-4)
+        S(circ(x + 1.05 * math.cos(ang), y + 1.05 * math.sin(ang), 0.18, 5), 0.3, 1.55, '#e8d0a0', 'sub-escadas', place, a=-1)
+    S(circ(x, y, 0.4, 6), 0.8, 1.15, '#a87840', 'sub-escadas', place, a=-1)
 
 def hera_parede(x, y, place='mon_Hera Viva'):
     # planta nas paredes (um pouco acima do chão)
-    S(circ(x, y, 0.55, 7), 1.6, 3.0, '#2f5a28', 'sub-paredes', place, a=-4)
-    S(circ(x, y, 0.95, 8), 2.6, 3.8, '#3d7a34', 'sub-paredes', place, a=-4)
-    S(circ(x + 0.5, y - 0.25, 0.4, 6), 2.0, 3.3, '#356a2e', 'sub-paredes', place, a=-4)
-    S(circ(x - 0.4, y + 0.35, 0.35, 6), 1.8, 3.1, '#2a5824', 'sub-paredes', place, a=-4)
+    S(circ(x, y, 0.55, 7), 1.6, 3.0, '#2f5a28', 'sub-paredes', place, a=-1)
+    S(circ(x, y, 0.95, 8), 2.6, 3.8, '#3d7a34', 'sub-paredes', place, a=-1)
+    S(circ(x + 0.5, y - 0.25, 0.4, 6), 2.0, 3.3, '#356a2e', 'sub-paredes', place, a=-1)
+    S(circ(x - 0.4, y + 0.35, 0.35, 6), 1.8, 3.1, '#2a5824', 'sub-paredes', place, a=-1)
 
 def laco_fixo(x, y, place='laco_cipo_fixo'):
-    S(circ(x, y, 1.15, 10), 0, 0.18, '#3a5a28', 'sub-escadas', place, a=-4)
-    S(circ(x, y, 0.85, 10), 0.18, 0.42, '#4a7a34', 'sub-escadas', place, a=-4)
-    S(circ(x, y, 0.55, 8), 0.42, 0.7, '#2f5a28', 'sub-escadas', place, a=-4)
+    S(circ(x, y, 1.15, 10), 0, 0.18, '#3a5a28', 'sub-escadas', place, a=-1)
+    S(circ(x, y, 0.85, 10), 0.18, 0.42, '#4a7a34', 'sub-escadas', place, a=-1)
+    S(circ(x, y, 0.55, 8), 0.42, 0.7, '#2f5a28', 'sub-escadas', place, a=-1)
 
 # Echînos nas margens da água (atacam de longe quem cruza a ponte)
 ECHINOS_SUB = [(888.0, 390.0), (888.0, 414.0), (888.0, 430.0), (926.0, 386.0), (926.0, 408.0), (926.0, 426.0)]
@@ -221,7 +221,7 @@ for x, y in KARKIOS_SUB:
     crab_sub(x, y, 1.35, '#3f7fd0', 'mon_Karkíos')
 for x, y in KARKOCHLOS_SUB:
     crab_sub(x, y, 1.55, '#8a6240', 'mon_Karkóchlos')
-    S(circ(x, y, 1.05, 8), 0.7, 1.35, '#6a4a30', 'sub-escadas', 'mon_Karkóchlos', a=-4)
+    S(circ(x, y, 1.05, 8), 0.7, 1.35, '#6a4a30', 'sub-escadas', 'mon_Karkóchlos', a=-1)
 
 # Hera Viva nas paredes (para ligar ao labirinto de cima); posições Proposta
 HERA_PAREDES_SUB = [
