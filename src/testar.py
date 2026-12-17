@@ -57,7 +57,7 @@ async def main():
         await pg.evaluate("document.querySelector('.maplibregl-popup')?.remove()")
         await pg.evaluate(IDLE % "window._popup('lithobras', window.CIDADE.alvos['lithobras'].ll);")
         pb4 = await pg.evaluate("document.querySelector('.maplibregl-popup-content')?.innerText || ''")
-        pb4l = pb4.lower(); print('POPUP Lithobras (aprovado, loot, bota, braço, dano, XP 60, vel 150, corredores, sem Tetrácheir):', all(x in pb4l for x in ['quatro braços', 'mais forte do jogo até agora', 'lithobras', 'vida 80', 'defesa 5', 'poder 2', 'xp 60', 'velocidade 150', '5..20', '10..30', '4 quadrados', 'corredores', '2..15 dracmas', 'bota hóplon', 'não é forjada', 'chalkeús', 'braço de pedra', '0,8 s', 'proposta']) and 'tetrácheir' not in pb4l and 'só neste' not in pb4l and 'armadura, xp e velocidade' not in pb4l)
+        pb4l = pb4.lower(); print('POPUP Lithobras (aprovado, loot, bota, braço, dano, XP 60, vel 150, corredores, sem Tetrácheir):', all(x in pb4l for x in ['quatro braços', 'mais forte do jogo até agora', 'lithobras', 'vida 80', 'defesa 5', 'rank e', 'xp 60', 'velocidade 150', '5..20', '10..30', '4 quadrados', 'corredores', '2..15 dracmas', 'bota hóplon', 'não é forjada', 'chalkeús', 'braço de pedra', '0,8 s', 'proposta']) and 'tetrácheir' not in pb4l and 'só neste' not in pb4l and 'armadura, xp e velocidade' not in pb4l)
         await pg.evaluate("document.querySelector('.maplibregl-popup')?.remove()")
         await pg.evaluate(IDLE % "window._popup('grande_entrada_esculpida', window.CIDADE.alvos['grande_entrada_esculpida'].ll);")
         pge = await pg.evaluate("document.querySelector('.maplibregl-popup-content')?.innerText || ''")
@@ -151,7 +151,7 @@ async def main():
         await pg.evaluate(IDLE % "window._popup('mon_Arachnos', window.CIDADE.alvos['mon_Arachnos'].ll);")
         par = await pg.evaluate("document.querySelector('.maplibregl-popup-content')?.innerText || ''")
         parl = par.lower()
-        print('POPUP Arachnos (vida 55, def 3, arm 1, XP 55, vel 160 aprovados; poder 2 proposta):', all(x in parl for x in ['arachnos', 'arachnídion', '20', 'mágico', '25%', 't=2 s', 't=4 s', 't=8 s', '100', 'não acumula', '5 a 15', 'presas', 'proposta', '55', 'poder 2', 'vida 55', 'defesa 3', 'armadura 1', 'xp 55', '160']) and 'em aberto' in parl and 'vida 55 e poder 2' not in parl and '110' not in parl)
+        print('POPUP Arachnos (vida 55, def 3, arm 1, XP 55, vel 160 aprovados; poder 2 proposta):', all(x in parl for x in ['arachnos', 'arachnídion', '20', 'mágico', '25%', 't=2 s', 't=4 s', 't=8 s', '100', 'não acumula', '5 a 15', 'presas', 'proposta', '55', 'rank e', 'vida 55', 'defesa 3', 'armadura 1', 'xp 55', '160']) and 'em aberto' in parl and 'vida 55 e poder 2' not in parl and '110' not in parl)
         await pg.evaluate("document.querySelector('.maplibregl-popup')?.remove()")
 
         kchk = await pg.evaluate("""(()=>{const D=window.CIDADE; const m=(a,b)=>{const k=111320, c=Math.cos(a[1]*Math.PI/180); return Math.hypot((a[0]-b[0])*k*c,(a[1]-b[1])*k);}; const d=D.kerInters.map(i=>Math.min(...D.kerasi.map(t=>m(i,t)))); return {n:D.kerasi.length, inters:D.kerInters.length, max:Math.max(...d), semArvore:d.filter(x=>x>50).length};})()""")

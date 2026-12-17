@@ -251,6 +251,7 @@ for (cx_, cy_) in [(536, 260), (300, 470), (250, 500), (640, 300), (760, 300), (
     for _ in range(40):
         if n >= 3: break
         x, y = cx_+random.uniform(-14, 14), cy_+random.uniform(-14, 14)
+        if (cx_, cy_) == (536, 260) and math.hypot(x-536, y-260) < 10: continue   # 17/12/2026: centro livre para o Phótios
         if (ok_k(x, y) or (cx_, cy_) == (536, 260) and math.hypot(x-536, y-260) < 13) and not perto(x, y, 7): plant(x, y); n += 1
 KER_GATES = GATES
 print('Kerási: esquinas', len(INTERS), 'árvores', len(KERASI))

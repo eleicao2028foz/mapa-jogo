@@ -288,18 +288,18 @@ places['salao_pedra_montanha']['mapa'] = (
     'Lá está o Lithobras, bicho de pedra de quatro braços, o mais forte do jogo até agora, um pouco maior que o Superlithos. '
     'Vida 80, defesa 5, XP 60, velocidade 150; golpes de perto e arremesso de pedras a até 4 quadrados. O Lithobras aparece neste salão e também nos corredores de escavação que saem daqui. '
     'Loot já aprovado: 2..15 dracmas e a Bota Hóplon (armadura 1; só cai do Lithobras; não é forjada pelo Chalkeús). '
-    'Chance de drop da bota 2% é Proposta (não aprovada). Aprovado em 25/11/2026: intervalo 2 s. Pendente / em aberto no monstro: armadura, dano, XP, Poder, velocidade. '
+    'Chance de drop da bota 2% é Proposta (não aprovada). Aprovado em 25/11/2026: intervalo 2 s. Pendente / em aberto no monstro: armadura, dano, XP, Poder, velocidade (texto antigo; depois foram aprovados e, em 17/12/2026, o Poder virou Rank: o Lithobras é rank E). '
     'Proposta: o traçado e o tamanho do salão desenhados no mapa.'
 )
 places['lithobras'] = {
     'nome': 'Lithobras',
     'status': 'Parcial / com ressalva',
     'onde': 'Pequeno salão no meio da descida longa da montanha (depois da bifurcação, antes da Grande Entrada Esculpida no fundo) e também nos corredores de escavação de mina que saem desse salão. O traçado é Proposta.',
-    'oque': 'Aprovado: bicho de pedra de quatro braços, o mais forte do jogo até agora, um pouco maior que o Superlithos. Nome Lithobras. Vida 80, defesa 5, Poder 2, XP 60, velocidade 150. Dano aprovado: 5..20 de perto e 10..30 no arremesso de pedra, os dois físicos (escudo e armadura reduzem). Dá golpes de perto e arremessa pedras a até 4 quadrados (1 quadrado = 1 metro). Loot: 2..15 dracmas, a Bota Hóplon (armadura 1; só cai do Lithobras, por enquanto o único lugar; vem pronta, não é forjada pelo Chalkeús) e o Braço de Pedra.',
-    'notas': 'Aprovado em 22/11/2026 o nome, vida, defesa, o dano (5..20 / 10..30), o loot (2..15 dracmas, Bota Hóplon e Braço de pedra) e a presença nos corredores. Aprovado em 23/11/2026: Poder 2 (o Laço de Cipó trava o Lithobras por 0,8 s); XP 60; velocidade de movimento 150. Proposta (não aprovada): golpe de perto quando está colado, arremesso a 2..4 quadrados; chance de drop da bota 2%. Aprovado em 25/11/2026: intervalo 2 s. Em aberto no monstro: armadura. O Braço de pedra ainda não tem nome final, atributos, chance nem uso (é material do próximo set). A forma desenhada é só ilustrativa.',
+    'oque': 'Aprovado: bicho de pedra de quatro braços, o mais forte do jogo até agora, um pouco maior que o Superlithos. Nome Lithobras. Vida 80, defesa 5, rank E (atualizado em 17/12/2026; antes: Poder 2), XP 60, velocidade 150. Dano aprovado: 5..20 de perto e 10..30 no arremesso de pedra, os dois físicos (escudo e armadura reduzem). Dá golpes de perto e arremessa pedras a até 4 quadrados (1 quadrado = 1 metro). Loot: 2..15 dracmas, a Bota Hóplon (armadura 1; só cai do Lithobras, por enquanto o único lugar; vem pronta, não é forjada pelo Chalkeús) e o Braço de Pedra.',
+    'notas': 'Aprovado em 22/11/2026 o nome, vida, defesa, o dano (5..20 / 10..30), o loot (2..15 dracmas, Bota Hóplon e Braço de pedra) e a presença nos corredores. Atualizado em 17/12/2026: rank E (antes, aprovado em 23/11/2026: Poder 2; o Laço de Cipó trava o Lithobras por 0,8 s); XP 60; velocidade de movimento 150. Proposta (não aprovada): golpe de perto quando está colado, arremesso a 2..4 quadrados; chance de drop da bota 2%. Aprovado em 25/11/2026: intervalo 2 s. Em aberto no monstro: armadura. O Braço de pedra ainda não tem nome final, atributos, chance nem uso (é material do próximo set). A forma desenhada é só ilustrativa.',
     'mapa': (
         'Aprovado: Lithobras. Quatro braços, um pouco maior que o Superlithos, o mais forte do jogo até agora. '
-        'Vida 80, defesa 5, Poder 2, XP 60, velocidade 150; dano 5..20 de perto e 10..30 no arremesso (os dois físicos). O Laço de Cipó o trava por 0,8 s. Golpes de perto e arremesso de pedras a até 4 quadrados. Fica no pequeno salão, no meio da descida, e também nos corredores de escavação que saem do salão. '
+        'Vida 80, defesa 5, rank E (atualizado em 17/12/2026; antes: Poder 2), XP 60, velocidade 150; dano 5..20 de perto e 10..30 no arremesso (os dois físicos). O Laço de Cipó o trava por 0,8 s. Golpes de perto e arremesso de pedras a até 4 quadrados. Fica no pequeno salão, no meio da descida, e também nos corredores de escavação que saem do salão. '
         'Loot: 2..15 dracmas, a Bota Hóplon (armadura 1; só cai do Lithobras; não é forjada pelo Chalkeús; vem pronta, só como drop) e o Braço de Pedra. '
         'Chance de drop da bota 2% é Proposta (não aprovada). Também é Proposta: golpe de perto quando está colado, arremesso a 2..4 quadrados. Aprovado em 25/11/2026: intervalo 2 s. Pendente / em aberto no monstro: armadura. '
         'Proposta: o traçado do salão e dos corredores. A forma desenhada é só ilustrativa.'
@@ -392,7 +392,7 @@ places['mon_Arachnos'] = monplace(
     'se envenenar, combo 20 em t=2 s, 20 em t=4 s e 40 em t=8 s (total 100 com o golpe inicial); o veneno não acumula; '
     'loot 5 a 15 dracmas e presas. '
     'Aprovado em 23/11/2026: vida 55, defesa 3, armadura 1 e XP 55. '
-    'Aprovado: velocidade 160. Aprovado em 25/11/2026: Presa de Arachnos 1..2, 20%, 0,2 oz e a descrição; chance 80% dos 5..15 dracmas. Aprovado em 26/11/2026: Poder 2 (regra geral de classificação). '
+    'Aprovado: velocidade 160. Aprovado em 25/11/2026: Presa de Arachnos 1..2, 20%, 0,2 oz e a descrição; chance 80% dos 5..15 dracmas. Atualizado em 17/12/2026: rank E (antes, aprovado em 26/11/2026: Poder 2, pela regra geral de classificação). '
     'Aprovado em 25/11/2026: intervalo 2 s (regra geral). Em aberto: alcance. '
     'Quantidades e traçado no mapa: Proposta. '
     'Aprovado em 23/11/2026: também espalhado pelo labirinto subterrâneo do Labirinto de Dédalo (quantidades pela regra geral, depois; posições: Proposta).'
@@ -402,7 +402,7 @@ places['mon_Megaglaux'] = monplace(
     'Megaglaux',
     'Evolução do Glaux; coruja grande. Aprovado em 23/11/2026: 3 no salão no interior da caverna à beira-mar '
     '(fim do caminho da vertente). A quantidade 3 no salão é aprovada; o restante do interior da caverna continua em aberto. '
-    'Aprovado: vida 100, defesa 3, armadura 1, Poder 3 (o Laço de Cipó não trava), velocidade 150, XP 90. '
+    'Aprovado: vida 100, defesa 3, armadura 1, rank E (atualizado em 17/12/2026; antes: Poder 3, e o Laço de Cipó não travava; agora, rank E, o Laço o trava por 0,8 s), velocidade 150, XP 90. '
     'Ataque a cada 2 s (intervalo aprovado): dano físico de perto 25..50 (o mais forte do jogo até agora); '
     'com 30% de chance, no lugar desse golpe, lança Rajada de Vento (mágica) em cone frontal, na direção em que está olhando: '
     'alcance 4 quadrados, larguras 1, 3, 5, 5; quem está atrás ou dos lados não é atingido. '
