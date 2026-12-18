@@ -24,10 +24,11 @@ const style = {
     {id:'caminho-prop', type:'fill', source:'flats', filter:K('caminho_prop'), paint:{'fill-color':'#ead2a6'}},
     {id:'caminho-prop-borda', type:'line', source:'flats', filter:K('caminho_prop'), paint:{'line-color':'#c8662a','line-width':2.2,'line-dasharray':[3,2]}},
     {id:'patio', type:'fill', source:'flats', filter:K('patio'), paint:{'fill-color':'#ece2ca'}},
+    {id:'margem_agua', type:'fill', source:'flats', filter:K('margem_agua'), paint:{'fill-color':'#cdbf8e'}},
     {id:'agua', type:'fill', source:'flats', filter:K('agua'), paint:{'fill-color':'#4f97c2'}},
     {id:'buraco', type:'fill', source:'flats', filter:K('buraco'), paint:{'fill-color':'#2a2622'}},
     {id:'zona-sup', type:'line', source:'flats', filter:K('zona-sup'), paint:{'line-color':['get','c'],'line-width':3,'line-dasharray':[2,1.5],'line-opacity':0.9}},
-    ext('x-montanha', K('montanha')), ext('x-muros', K('muros')), ext('x-predios', K('predios')), ext('x-efeito', K('efeito'), {paint:{'fill-extrusion-opacity':0.78}}), ext('x-subsolo', K('subsolo')), ext('x-labirinto', K('labirinto')), ext('x-arvores', K('arvores')), ext('x-kerasi', K('kerasi')),
+    ext('x-montanha', K('montanha')), ext('x-muros', K('muros')), ext('x-ponte', K('ponte')), ext('x-predios', K('predios')), ext('x-efeito', K('efeito'), {paint:{'fill-extrusion-opacity':0.78}}), ext('x-subsolo', K('subsolo')), ext('x-labirinto', K('labirinto')), ext('x-arvores', K('arvores')), ext('x-kerasi', K('kerasi')),
     // ---- subsolo (escondido até entrar) ----
     {id:'s-fantasma', type:'line', source:'flats', filter:['all',K('sub-fantasma'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'line-color':'#e9dfc8','line-opacity':0.35,'line-width':2,'line-dasharray':[2,2]}},
     {id:'s-ruas', type:'line', source:'flats', filter:['in',['get','k'],['literal',['caminho','caminho_prop']]], layout:{visibility:'none'}, paint:{'line-color':'#e9dfc8','line-opacity':0.16,'line-width':1}},

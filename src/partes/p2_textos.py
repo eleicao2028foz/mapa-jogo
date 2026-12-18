@@ -439,3 +439,17 @@ places['caminho_rochedo_montanha']['mapa'] = (
 )
 
 places['patio_mineiros'] = {'nome': 'Pátio dos Mineiros', 'status': 'Aprovado', 'onde': 'Quarteirão vazio em frente ao muro da fenda/encosta, entre a guarita oeste e a ponte (lote a oeste da rua do píer, ao sul do muro).', 'oque': 'Aprovado em 23/11/2026: só cenário, sem NPC e sem função. Trilhos vêm da mina abandonada, descem pelo caminho entre os rochedos, passam ao lado da fenda do muro e terminam no pátio; alguns carrinhos de minério parados; galpão de descarga de madeira com montes de argila, pedra e minério; balança grande de pesar minério; pequeno forno de fundição com fumaça; caixotes, picaretas encostadas e lampiões. A disposição desenhada é ilustrativa (Proposta). Os trilhos não passam pela fenda estreita dos jogadores: entram por um vão baixo ao lado dela, para não bloquear a passagem.', 'mapa': 'Aprovado em 23/11/2026: só cenário, sem NPC e sem função. Trilhos da mina abandonada descem pelo caminho entre rochedos, passam ao lado da fenda (vão baixo no muro; a rachadura dos jogadores fica livre) e terminam aqui. Carrinhos parados, galpão de descarga com montes de argila, pedra e minério, balança grande, forno de fundição com fumaça, caixotes, picaretas e lampiões. Traçado e disposição: Proposta.'}
+
+# 18/12/2026: lago e rio (palavras do Vinicyus: “e esse azul, vai ser um rio que desagua no mar” e “com um laguinho ali do lado da montanha”)
+places['lago_sul'] = {'nome': 'Lago ao sul da montanha (sem nome definido)', 'status': 'Parcial / com ressalva',
+  'onde': 'Ao sul da montanha, encostado no pé sul dela, entre a montanha e o lado oeste da estrada norte–sul.',
+  'oque': 'Laguinho definido pelo Vinicyus em 18/12/2026: “com um laguinho ali do lado da montanha”. Dele sai o rio que desagua no mar.',
+  'mapa': 'Nome, tamanho e contorno exato: Proposta minha. No mapa: cerca de 1,3 km de largura, do pé sul da montanha até y ≈ −2217.'}
+places['rio_sul'] = {'nome': 'Rio (sem nome definido)', 'status': 'Parcial / com ressalva',
+  'onde': 'Sai da ponta sudeste do lago, cruza a estrada norte–sul, segue para leste ao sul da cidade, contorna por fora o sul e o leste da Floresta do leste e desagua no mar.',
+  'oque': 'Rio definido pelo Vinicyus em 18/12/2026: “e esse azul, vai ser um rio que desagua no mar”.',
+  'mapa': 'Nome, traçado exato e largura: Proposta minha. No mapa: cerca de 4,4 km, largura de ~90 a 110 m, ~160 m na foz.'}
+places['ponte_rio_sul'] = {'nome': 'Ponte sobre o rio (proposta)', 'status': 'Proposta',
+  'onde': 'Na estrada norte–sul, onde o rio cruza a estrada, por volta de y −2108.',
+  'oque': 'Ponte simples para a estrada passar por cima do rio. Só visual.',
+  'mapa': 'Proposta minha.'}

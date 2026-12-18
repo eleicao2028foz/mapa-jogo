@@ -88,6 +88,9 @@ places.setdefault('raiz_dedalo', {})
 places['raiz_dedalo']['missoes'] = _m6()
 # ---------------- rótulos e marcadores ----------------
 labels = [
+ ('Lago ao sul da montanha (sem nome definido)', -1350, -1650, 'lago_sul', 'prop', 'traçado proposto'),
+ ('Rio (sem nome definido)', 3250, -500, 'rio_sul', 'prop', 'traçado proposto'),
+ ('Ponte sobre o rio (proposta)', 1000, -2250, 'ponte_rio_sul', 'prop', 'visual proposto'),
  ('Templo de Poseidon', PC, 845, 'templo', 'ok', 'no mar · píer ao norte da praia'),
  ('Estátua de Poseidon', PC, 772, 'Poseidon', 'ok', ''),
  ('Píer do templo', PC, 620, 'pier', 'ok', 'forma ilustrativa'),
