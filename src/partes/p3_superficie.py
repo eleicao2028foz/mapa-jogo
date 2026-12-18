@@ -590,6 +590,6 @@ _AD = 'Adarve — caminho em cima das muralhas'
 places['adarve'] = dict(L(_AD)) if _AD in loc else {'nome': _AD, 'status': 'Parcial / com ressalva', 'onde': '', 'oque': '', 'notas': ''}
 places['adarve']['mapa'] = ('Piso claro com linha no meio em cima de todos os trechos da muralha (10 m de altura), parapeito com ameias do lado de fora, '
                             'mureta do lado de dentro e passagem pelas torres e guaritas. Desenho aprovado em 18/12/2026 (“pode voce montar ai”): ~5 m de largura útil, 11 escadas de acesso do lado de dentro, terminando nas torres antes dos vãos dos portões; o muro de pedra da encosta da montanha (fenda) fica de fora.')
-places['escada_muro'] = {'nome': 'Escada de acesso ao adarve (muralha)', 'status': 'Proposta', 'onde': 'Do lado de dentro da muralha: ' + '; '.join(n for _x, _y, n in ESCADAS_MURO) + '.',
+places['escada_muro'] = {'nome': 'Escada de acesso ao adarve (muralha)', 'status': 'Aprovado', 'onde': 'Do lado de dentro da muralha: ' + '; '.join(n for _x, _y, n in ESCADAS_MURO) + '.',
                          'oque': 'Escada de 10 degraus (20 m) colada na face de dentro do muro, do chão até o adarve. Pedido do Vinicyus em 16/12/2026: “Essas muralhas todas, deve permitir que os jogadores andem por cima deles.”',
                          'notas': 'Posição e quantidade das escadas (11): aprovadas em 18/12/2026.', 'mapa': 'Aprovado em 18/12/2026.'}
