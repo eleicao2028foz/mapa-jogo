@@ -129,11 +129,12 @@ places['centro_guerreiros']['mapa'] = (
     'Aprovado em 23/11/2026: o Centro de Guerreiros (centro dos jogadores) cresce e ocupa pelo menos '
     'os dois quarteirões vazios ao lado da Águia gigante: o quarteirão pequeno logo abaixo da Águia '
     'e a metade esquerda (primeira metade, até mais ou menos o meio) do quarteirão grande à direita dele, '
-    'entre a rua do labirinto / caminho principal (norte) e a muralha sul. A Águia gigante permanece no 4º andar. '
+    'entre a rua do labirinto / caminho principal (norte) e a muralha sul. '
     'O conjunto fica a leste do trevo, ao sul do caminho principal, a sudeste dos comerciantes e da biblioteca '
     '(a biblioteca fica a noroeste, do outro lado da rua). O Labirinto de Dédalo fica ao norte, do outro lado do caminho principal. '
-    'Aprovado desde 21/11/2026: o salão de gavetas no térreo, o museu no 2º andar, as estátuas de monstros no 3º andar e a águia gigante (NPC) no 4º andar, menor e afunilado (ver os outros rótulos). '
-    'A forma das alas e a aparência do prédio no mapa são ilustrativas; o interior do acréscimo não inventa salas nem conteúdo novo.'
+    'Aprovado desde 21/11/2026: o salão de gavetas no térreo, o museu no 2º andar e as estátuas de monstros no 3º andar (ver os outros rótulos). '
+    'Aprovado em 18/12/2026 (substitui a decisão de 21/11/2026 do 4º andar com a águia gigante como NPC de viagens): o Centro de Guerreiros passa a ter 3 andares (térreo: salão de gavetas; 2º andar: museu; 3º andar: estátuas de monstros). Não existe 4º andar; acima do 3º andar fica apenas o teto. A Águia gigante deixa de ser NPC e não faz viagens: é apenas uma estátua decorativa de enfeite no teto do prédio. '
+    'Aprovado em 18/12/2026 (“por enquanto sim”): a forma das alas e o visual do Centro de Guerreiros no mapa 3D; o interior do acréscimo não inventa salas nem conteúdo novo. O telhado de duas águas é só visual (Proposta minha).'
 )
 places['salao_gavetas'] = L('Salão de armazenamento')
 places['salao_gavetas']['nome'] = 'Salão de gavetas'
@@ -156,24 +157,26 @@ places['museu_armaduras']['nome'] = 'Museu de armaduras e armas (conteúdo futur
 places['museu_armaduras']['mapa'] = (
     'Aprovado: o 2º andar do Centro de Guerreiros é uma exposição, como um museu de armaduras e armas, montada no futuro. '
     'O jogador visita e vê expostas armas (e armaduras) bem mais fortes; abaixo de cada item há uma plaquinha com a descrição do item e uma dica enigmática de onde mais ou menos ele pode encontrar aquela arma. '
-    'Pendente: os itens e as dicas (conteúdo futuro). Os pedestais desenhados no mapa são só ilustrativos, sem item definido. '
-    'Proposta: o local do Centro de Guerreiros (este andar fica nesse prédio).'
+    'Aprovado em 18/12/2026: os itens e as dicas do museu do 2º andar serão definidos e preenchidos ao longo do jogo, conforme forem criados os itens fortes do futuro (igual à neve). Os pedestais desenhados no mapa são só ilustrativos, sem item definido. '
+    'Aprovado em 23/11/2026: o local do Centro de Guerreiros (este andar fica nesse prédio).'
 )
 places['estatuas_monstros'] = L('Estátuas de monstros do 3º andar')
 places['estatuas_monstros']['nome'] = 'Estátuas de monstros (conteúdo futuro)'
 places['estatuas_monstros']['mapa'] = (
     'Aprovado: o 3º andar do Centro de Guerreiros tem estátuas de monstros mais fortes que aparecerão no futuro e que o jogador poderá encontrar. '
-    'Pendente: quais monstros entram. As formas desenhadas no mapa são só ilustrativas, sem monstro definido. '
-    'Proposta: o local do Centro de Guerreiros (este andar fica nesse prédio).'
+    'Aprovado em 18/12/2026: os monstros das estátuas do 3º andar serão definidos e preenchidos ao longo do jogo, conforme forem criados os monstros fortes do futuro (igual à neve). As formas desenhadas no mapa são só ilustrativas, sem monstro definido. '
+    'Aprovado em 23/11/2026: o local do Centro de Guerreiros (este andar fica nesse prédio).'
 )
 places['aguia_gigante'] = N('Águia gigante')
 places['Águia gigante'] = places['aguia_gigante']
-places['aguia_gigante']['nome'] = 'Águia gigante (NPC)'
+places['aguia_gigante']['nome'] = 'Águia gigante (estátua decorativa no teto)'
+places['aguia_gigante']['status'] = 'Aprovado'
 places['aguia_gigante']['mapa'] = (
-    'Aprovado: o 4º andar do Centro de Guerreiros é menor e afunilado (o prédio se estreita no topo). '
-    'Lá fica uma águia gigante que é NPC (não é monstro). No futuro ela fará viagens para outros locais, ainda não definidos; por enquanto ela não faz nada, só fica ali. '
-    'Pendente: o nome (o rótulo “Águia gigante” é só descritivo), os destinos e o custo das viagens. '
-    'Proposta: o local do Centro de Guerreiros (este andar fica nesse prédio).'
+    'Aprovado em 18/12/2026 (substitui a decisão de 21/11/2026 do 4º andar com a águia gigante como NPC de viagens): '
+    'o Centro de Guerreiros passa a ter 3 andares (térreo: salão de gavetas; 2º andar: museu; 3º andar: estátuas de monstros). '
+    'Não existe 4º andar; acima do 3º andar fica apenas o teto. A Águia gigante deixa de ser NPC e não faz viagens: '
+    'é apenas uma estátua decorativa de enfeite no teto do prédio. '
+    'No mapa, o 4º andar afunilado foi removido e a águia ficou como estátua sobre o telhado. O telhado de duas águas é só visual (Proposta minha).'
 )
 places['bichos_pedra_montanha'] = {
     'nome': 'Lithos e Superlithos (entrada da montanha)',

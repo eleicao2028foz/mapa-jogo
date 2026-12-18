@@ -156,7 +156,7 @@ labels = [
  ('Salão de gavetas', CG_CX, CG_CY, 'salao_gavetas', 'ok', 'térreo · 50 itens'),
  ('Museu de armaduras e armas (conteúdo futuro)', CG_CX, CGY0+6, 'museu_armaduras', 'parcial', '2º andar'),
  ('Estátuas de monstros (conteúdo futuro)', CG_CX, CGY0-2, 'estatuas_monstros', 'parcial', '3º andar'),
- ('Águia gigante (NPC)', CG_CX, CGY0-10, 'aguia_gigante', 'parcial', '4º andar · destinos pendentes'),
+ ('Águia gigante (estátua no teto)', CG_CX, CGY0-10, 'aguia_gigante', 'ok', 'estátua decorativa · sem NPC nem viagens'),
  ('Lithos e Superlithos', 186, 468, 'bichos_pedra_montanha', 'ok', 'também na entrada da montanha'),
  ('Muro da encosta', 202, 500, 'muro_encosta_montanha', 'parcial', 'fecha a rampa; fenda estreita'),
  ('Fenda da entrada', 207, 457, 'fenda_muro_montanha', 'parcial', 'rachadura no muro de pedra'),
@@ -188,7 +188,7 @@ for key, (a, b, c, d) in LOTES.items():
     labels.append(('a definir', 265 if key == 's' else (a+c)/2, 40 if key == 's' else (b+d)/2, 'lote', 'def', ''))
 for i, (x, y) in enumerate(SUB):
     labels.append((f'Subsolo {i+1}', x, y, 'subsolo', 'prop', ''))
-npcs = [('Émporos', 259, 214), ('Chalkeús', 354, 214), ('Allaxos', 449, 214), ('Atos', 300, 190), ('Bíblos', 306, 208), ('Kápelos', 485.5, 185), ('Ákis', 485.5, 163), ('Águia gigante', CG_CX, CG_CY), ('Clóris', 849.0, 202.0), ('Dríos', 902.0, 128.0), ('Selênia', 849.0, 52.0), ('Píros', 796.0, 128.0), ('Phótios', 536.0, 260.0)]
+npcs = [('Émporos', 259, 214), ('Chalkeús', 354, 214), ('Allaxos', 449, 214), ('Atos', 300, 190), ('Bíblos', 306, 208), ('Kápelos', 485.5, 185), ('Ákis', 485.5, 163), ('Clóris', 849.0, 202.0), ('Dríos', 902.0, 128.0), ('Selênia', 849.0, 52.0), ('Píros', 796.0, 128.0), ('Phótios', 536.0, 260.0)]
 labelsF = [{'t': t, 'll': ll(x, y), 'p': p, 's': s, 'sub': sub} for t, x, y, p, s, sub in labels]
 npcF = [{'t': n, 'll': ll(x, y), 'p': n} for n, x, y in npcs]
 

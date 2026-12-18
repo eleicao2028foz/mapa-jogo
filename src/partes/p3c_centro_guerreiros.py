@@ -1,9 +1,9 @@
-# --- CENTRO DE GUERREIROS (ocupação dos quarteirões aprovada 23/11/2026; forma das alas ilustrativa) ---
+# --- CENTRO DE GUERREIROS (ocupação dos quarteirões aprovada 23/11/2026; forma das alas e visual aprovados em 18/12/2026) ---
 # Números do salão: definidos por mim a pedido do Vinicyus em 21/11/2026.
 # Interior 32 × 26 m; corpo 34 × 28 m; pórtico de 8 m ao norte.
 # Núcleo a sudeste do trevo, ao sul do caminho principal. Aprovado 23/11/2026: ocupa o quarteirão
 # sul (se) e a metade esquerda do quarteirão grande a leste (le1, até o meio), entre a rua do
-# labirinto/caminho principal e a muralha sul. Águia gigante mantida no 4º andar do núcleo.
+# labirinto/caminho principal e a muralha sul. Águia gigante como estátua decorativa no teto (18/12/2026; antes, no 4º andar do núcleo).
 
 CGX0, CGY0, CGX1, CGY1 = 590.0, 194.0, 624.0, 222.0          # corpo externo
 CGIX0, CGIY0, CGIX1, CGIY1 = 591.0, 195.0, 623.0, 221.0      # interior (32 × 26)
@@ -13,7 +13,7 @@ CG_ENT1 = (598.0, 601.0)   # vãos da fachada norte (3 m cada)
 CG_ENT2 = (613.0, 616.0)
 H1, H1S = 9.0, 9.8         # peitoril do 1º piso / laje
 H2, H2S = 18.0, 18.8      # topo das paredes do 2º / laje do 3º
-H3, H3S = 27.0, 27.8      # topo das paredes do 3º / laje-terraço do 4º
+H3, H3S = 27.0, 27.8      # topo das paredes do 3º / laje do teto
 WOOD, WOOD2, WOODF = '#3c2414', '#2a1810', '#4a2e18'
 STONEP, BALUS = '#e8e0cd', '#d9d0be'
 ATR = (599.0, 204.0, 615.0, 214.0)  # átrio (vão no 2º andar)
@@ -163,40 +163,42 @@ for y in (198.0, 206.0, 214.0):
     for x0, x1 in ((CGX0, CGX0+1), (CGX1-1, CGX1)):
         S(rect(x0, y, x1, y+2.4), H2S+1.6, H2S+3.6, '#1c1a16', 'predios', 'estatuas_monstros')
 
-# terraço no topo do 3º andar (o 4º sobe no centro, menor e afunilado)
+# laje do teto no topo do 3º andar (acima dela, o telhado)
 S(rect(CGX0-0.6, CGY0-0.6, CGX1+0.6, CGY1+0.6), H3, H3S, MARBLE, 'predios', 'centro_guerreiros')
-# guarda-corpo baixo no terraço
+# guarda-corpo baixo na borda do teto
 for (x0, y0, x1, y1) in ((CGX0, CGY0, CGX1, CGY0+0.35), (CGX0, CGY1-0.35, CGX1, CGY1), (CGX0, CGY0, CGX0+0.35, CGY1), (CGX1-0.35, CGY0, CGX1, CGY1)):
     S(rect(x0, y0, x1, y1), H3S, H3S+1.0, BALUS, 'predios', 'centro_guerreiros')
 
-# 4º andar: menor e afunilado (o prédio se estreita no topo)
-# degraus: 22×18, 17×14, 12×10, plataforma 8×6
-F4 = [(11.0, 9.0, 3.4), (8.5, 7.0, 3.2), (6.0, 5.0, 3.0), (4.0, 3.2, 2.2)]
-z4 = H3S
-for i, (hx, hy, zh) in enumerate(F4):
-    x0, y0, x1, y1 = CG_CX-hx, CG_CY-hy, CG_CX+hx, CG_CY+hy
-    cor = WALL if i % 2 == 0 else '#efe6d4'
-    S(rect(x0, y0, x1, y1), z4, z4+zh, cor, 'predios', 'aguia_gigante')
-    S(rect(x0-0.35, y0-0.35, x1+0.35, y1+0.35), z4+zh-0.35, z4+zh, MARBLE, 'predios', 'aguia_gigante')
-    if i < 3:
-        for yy in (CG_CY-hy*0.35, CG_CY+hy*0.35-1.6):
-            S(rect(x0, yy, x0+0.7, yy+1.6), z4+0.8, z4+2.4, '#1c1a16', 'predios', 'aguia_gigante')
-            S(rect(x1-0.7, yy, x1, yy+1.6), z4+0.8, z4+2.4, '#1c1a16', 'predios', 'aguia_gigante')
-    z4 += zh
-# plataforma / pouso da águia
-H4 = z4
+# Teto do Centro de Guerreiros (aprovado em 18/12/2026: não existe 4º andar; acima do 3º andar fica apenas o teto).
+# Antes (21/11/2026) havia aqui um 4º andar menor e afunilado, com a águia gigante como NPC; foi removido.
+# Telhado de duas águas, cumeeira no sentido leste–oeste (forma do teto: Proposta minha, só visual).
+_RX0, _RX1 = CGX0-0.6, CGX1+0.6
+_RY0, _RY1 = CGY0-0.6, CGY1+0.6
+_RCY = (_RY0 + _RY1) / 2
+_RZ0, _RZH = H3S, 4.0
+_half = (_RY1 - _RY0) / 2
+_NS = 12
+for i in range(_NS):
+    ya = _RY0 + (_RY1 - _RY0) * i / _NS
+    yb = _RY0 + (_RY1 - _RY0) * (i + 1) / _NS
+    ym = (ya + yb) / 2
+    zt = _RZ0 + _RZH * (1 - abs(ym - _RCY) / _half)
+    _cor = ROOF if i % 2 == 0 else ROOF2
+    S(rect(_RX0, ya, _RX1, yb), _RZ0, max(zt, _RZ0 + 0.05), _cor, 'predios', 'centro_guerreiros')
+# empenas (triângulos) nas pontas leste e oeste
+for _xe, _sgn in ((_RX0, 1), (_RX1 - 0.5, -1)):
+    for i in range(_NS):
+        ya = _RY0 + (_RY1 - _RY0) * i / _NS
+        yb = _RY0 + (_RY1 - _RY0) * (i + 1) / _NS
+        ym = (ya + yb) / 2
+        zt = _RZ0 + _RZH * (1 - abs(ym - _RCY) / _half)
+        S(rect(_xe, ya, _xe + 0.5, yb), _RZ0, max(zt, _RZ0 + 0.05), WALL, 'predios', 'centro_guerreiros')
+_roof_z = lambda y: _RZ0 + _RZH * (1 - abs(y - _RCY) / _half)
+# plataforma / base da estátua da águia, apoiada na cumeeira
+H4 = _roof_z(_RCY) - 0.3
 S(rect(CG_CX-4.4, CG_CY-3.4, CG_CX+4.4, CG_CY+3.4), H4, H4+0.55, '#e8e0cd', 'predios', 'aguia_gigante')
 S(rect(CG_CX-3.4, CG_CY-2.5, CG_CX+3.4, CG_CY+2.5), H4+0.55, H4+0.85, '#cfc6b4', 'predios', 'aguia_gigante')
-# ninho / base de madeira
-S(circ(CG_CX, CG_CY, 2.4, 10), H4+0.85, H4+1.25, '#6b4a2e', 'predios', 'aguia_gigante')
-
-# escada do 3º para o 4º (galeria leste)
-for i in range(12):
-    t_ = i / 12
-    S(rect(616.0, 196.5 + i * 1.6, 621.6, 196.5 + (i + 1) * 1.6 + 0.2),
-      H2S + t_ * (H3S - H2S), H2S + (t_ + 0.1) * (H3S - H2S) + 0.2, STONEP, 'predios', 'aguia_gigante')
-
-# Águia gigante (NPC, não é monstro). Por enquanto só fica ali; nome, destinos e custo pendentes.
+# Águia gigante: estátua decorativa de enfeite no teto do Centro de Guerreiros (aprovado em 18/12/2026; não é NPC e não faz viagens).
 ex, ey, ez = CG_CX, CG_CY, H4+1.25
 # patas
 for dx in (-0.55, 0.55):
@@ -269,8 +271,8 @@ for x, y in ((ax0-0.4, ay0-0.4), (ax1+0.4, ay0-0.4), (ax0-0.4, ay1+0.4), (ax1+0.
 # --- Ampliação 23/11/2026 (aprovada): quarteirão sul + metade esquerda do quarteirão leste ---
 # Área aprovada (mínimo): lote se (580, 8, 662, 186) e a esquerda de le1 até o meio (~793),
 # entre a rua do labirinto / caminho principal (norte) e a muralha sul.
-# Águia gigante permanece no 4º andar afunilado do núcleo. Forma das alas e o interior do
-# acréscimo são ilustrativos (não inventei salas, usos nem conteúdo novo).
+# Águia gigante: estátua decorativa no teto (18/12/2026; antes, no 4º andar afunilado do núcleo). Forma das alas e visual
+# aprovados em 18/12/2026 (“por enquanto sim”); o interior do acréscimo continua sem salas novas (não inventei salas, usos nem conteúdo novo).
 
 def _ala_centro(x0, y0, x1, y1, place='centro_guerreiros', portas_n=(), portas_s=(), portas_w=(), portas_e=()):
     S(rect(x0-1.6, y0-1.6, x1+1.6, y1+1.6), 0, 0.4, '#d8cfbd', 'predios', place)
