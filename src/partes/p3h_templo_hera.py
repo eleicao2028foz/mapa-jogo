@@ -277,7 +277,7 @@ for x in (940, 972):
     braseiro(x, 107)
     braseiro(x, 123)
 
-# --- jardim melhorado (visual Proposta): caminhos, canteiros, mesinhas, bancos, flores, lanternas ---
+# --- jardim melhorado (visual aprovado em 18/12/2026): caminhos, canteiros, mesinhas, bancos, flores, lanternas ---
 # caminhos laterais e ao norte (não atravessam o templo)
 F(rect(968, 40, 984, 210), 'caminho', P)
 F(rect(1093, 40, 1109, 210), 'caminho', P)
@@ -361,7 +361,7 @@ for x, y in (
 ):
     lanterna(x, y)
 
-# --- barreiras de nível nos vãos (entrada; valor 10 é Proposta) ---
+# --- barreiras de nível nos vãos (entrada; nível 10 aprovado em 18/12/2026) ---
 # sul
 S(rect(CX - GATE_S / 2 + 1.2, WY0 + 0.15, CX + GATE_S / 2 - 1.2, WY0 + WT - 0.15), 0, 7.5, '#5b4cff', 'predios', 'entrada_templo_hera')
 S(rect(CX - GATE_S / 2 + 1.2, WY0 + 0.15, CX + GATE_S / 2 - 1.2, WY0 + WT - 0.15), 7.5, 8.1, HERA_GOLD, 'predios', 'entrada_templo_hera')
