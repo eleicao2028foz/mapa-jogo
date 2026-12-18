@@ -391,6 +391,9 @@ if _frases:
         if e['nome'].startswith('Guia companheiro'):
             e['lista'] = ['Frases do guia companheiro'] + _frases
             break
+npcsL.insert(0, {'nome': 'Regra geral de morte', 'status': 'Aprovado', 'campos': [
+    ['Regra geral de morte (aprovada em 18/12/2026)', 'Aprovado em 18/12/2026 pelo Vinicyus (100% fechado). Renascimento: no Templo (templo comum à esquerda do mercado), com vida e mana 100% cheios. Perda de XP: perde 3% sobre o total acumulado de XP (pode cair de nível se ficar abaixo da XP do nível atual). Perda de skills e Magic Level: perde 1,5% em geral. Bolsas: as bolsas de poção, de pedras e de guardar itens perde sempre (caem no corpo ao morrer). Outros itens equipados no corpo: 4% de chance de cair qualquer item equipado no corpo. Guia companheiro: quando o jogador morre, o guia morre junto e volta inteiro com o jogador no Templo, sem precisar de Vocare nesse caso; o Vocare continua valendo quando o guia morre sozinho (em combate, Sacrificium ou Coleta mágica) com o jogador vivo.'],
+]})
 NAO_REP = 'Não repetível (uma vez por personagem)'
 missoes = []
 for d in tabela('Missões'):
