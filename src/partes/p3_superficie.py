@@ -23,11 +23,15 @@ YN_MURO_E = 516         # muralha norte (leste): logo ao norte do Labirinto (LY1
 X_JOG = 582             # dogleg: sobe do muro 452 ao 516, entre o eixo N–S (562) e o labirinto (592)
 YN = YN_MURO_E          # canto nordeste / fim da muralha leste
 # --- terreno ---
-LAND = rect(-2500, -2500, 3000, 548)
-F(rect(-2500, 520, 3000, 2600), 'mar', 'mar')
-F(rect(-2500, 548, 3000, 566), 'raso', 'mar')
+# Expansão do mapa em 18/12/2026 (pedido do Vinicyus: “aumenta mais o mapa / para eu poder ir imaginando mais coisas”):
+# terreno antes: x −2500..3000, y −2500..548 (5500 × 3048 m); mar antes até y 2600.
+# Agora: x −7000..8000, y −7000..548 (15000 × 7548 m); mar até y 6000. Locais existentes não mudam de lugar.
+MUNDO_X0, MUNDO_X1, MUNDO_Y0, MAR_Y1 = -7000, 8000, -7000, 6000
+LAND = rect(MUNDO_X0, MUNDO_Y0, MUNDO_X1, 548)
+F(rect(MUNDO_X0, 520, MUNDO_X1, MAR_Y1), 'mar', 'mar')
+F(rect(MUNDO_X0, 548, MUNDO_X1, 566), 'raso', 'mar')
 F(LAND, 'campo', 'fora')
-F(rect(-2500, 520, 3000, 552), 'areia', 'praia')
+F(rect(MUNDO_X0, 520, MUNDO_X1, 552), 'areia', 'praia')
 F(rect(3, 455, XE-3, 552), 'areia', 'praia')
 F(rect(3, YS_MURO_ZEUS+3, X_ZEUS_E, 455), 'grama', 'visao')
 F(rect(X_ZEUS_E, YS_MURO_LESTE+3, XE-3, 455), 'grama', 'visao')

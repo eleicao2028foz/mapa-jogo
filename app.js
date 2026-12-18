@@ -43,7 +43,7 @@ const style = {
 const SURF = style.layers.filter(l => !l.id.startsWith('s-') && l.id !== 'bg').map(l => l.id);
 const SUBL = style.layers.filter(l => l.id.startsWith('s-')).map(l => l.id);
 const SUBF = {'s-fantasma':'sub-fantasma','s-piso':null,'s-zona':'sub-zona','s-zona-borda':'sub-zona','s-agua':'sub-agua','s-poco':'sub-poco','s-ext':null};
-const map = new maplibregl.Map({container:'map', style, center:D.center, zoom:15.75, pitch:56, bearing:-18, maxPitch:75, minZoom:13.9, maxZoom:20, maxBounds:D.bounds, attributionControl:false, antialias:true, canvasContextAttributes:{preserveDrawingBuffer:true}, preserveDrawingBuffer:true});
+const map = new maplibregl.Map({container:'map', style, center:D.center, zoom:15.75, pitch:56, bearing:-18, maxPitch:75, minZoom:12.0, maxZoom:20, maxBounds:D.bounds, attributionControl:false, antialias:true, canvasContextAttributes:{preserveDrawingBuffer:true}, preserveDrawingBuffer:true});
 window._map = map;
 const wide = () => window.innerWidth > 760;
 function pad(){ map.setPadding({left: wide()?280:0, right: (!document.getElementById('side').hidden && wide())?400:0, top:0, bottom: wide()?130:100}); }

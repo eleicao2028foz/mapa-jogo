@@ -498,7 +498,7 @@ data = {
  'kerasi': [ll(x, y) for x, y in KERASI], 'arvores_submundo': [ll(x, y) for x, y in ARV_SUB], 'kerInters': [ll((a+c)/2, (b+d)/2) for a, b, c, d in INTERS] + [ll(x, y) for x, y in PONTAS + KER_GATES],
  'labels': labelsF, 'npcs': npcF, 'subLabels': SUBTX, 'places': places, 'alvos': T, 'codex': CODEX, 'misMarks': misF,
  'center': ll(585, 380), 'temploCentro': ll(PC, 735), 'subCentro': ll(335, 250), 'serraCentro': ll(-200, 260), 'torreCentro': ll(XE, YN_MURO_E), 'escCentro': ll(-200, 340),
- 'bounds': [ll(-2000, -1800), ll(3000, 1700)],
+ 'bounds': [ll(MUNDO_X0 - 500, MUNDO_Y0 - 500), ll(MUNDO_X1 + 500, MAR_Y1 + 300)],  # 18/12/2026: limites de navegação acompanham o mapa expandido (antes: −2000..3000, −1800..1700)
  'grass': 'data:image/jpeg;base64,' + base64.b64encode(open('/workspace/jogo/mapa3d/src/grama_192.jpg', 'rb').read()).decode(),
 }
 with open(OUT, 'w') as f:
