@@ -12,6 +12,25 @@ SERRA_EXT = Polygon([(-640, 575), (-780, 575), (-840, 628), (-1050, 640), (-1300
 SERRA = unary_union([SERRA_ANTIGA, SERRA_EXT]).buffer(0)
 SERRA = Polygon(SERRA.exterior) if SERRA.geom_type == 'Polygon' else max(SERRA.geoms, key=lambda g: g.area)
 SERRA_P = prep(SERRA)
+# 18/12/2026, pedido do Vinicyus: “a montanha deve entrar um pouco mais para o mar / cortando a praia assim”.
+# A face norte avança 45 m para o mar (só a faixa norte, y > 470; o corpo principal, a boca da caverna à beira-mar
+# e as entradas não mudam de lugar). O avanço cresce suave a partir de y 470 até 45 m em y 560.
+AVANCO_MAR_M = 45.0
+def _avanco_norte(y):
+    t = min(1.0, max(0.0, (y - 470.0) / 90.0)); t = t*t*(3 - 2*t)
+    return AVANCO_MAR_M * t
+_faixa_norte = SERRA.intersection(box(-1600, 470, 250, 800))
+_aneis = []
+for _g in polys(_faixa_norte):
+    _aneis.append(Polygon([(_x, _y + _avanco_norte(_y)) for _x, _y in _g.exterior.coords],
+                          [[(_x, _y + _avanco_norte(_y)) for _x, _y in _r.coords] for _r in _g.interiors]).buffer(0))
+SERRA_BASE = SERRA
+_aneis.append(SERRA.intersection(_aneis[0]).buffer(0))   # ligação com o corpo, para não abrir fresta na junção          # contorno antes do avanço de 18/12/2026 (usado pelo relevo, que continua igual ao sul)
+SERRA = unary_union([SERRA] + _aneis).buffer(0)
+SERRA = Polygon(SERRA.exterior) if SERRA.geom_type == 'Polygon' else max(SERRA.geoms, key=lambda g: g.area)
+SERRA_P = prep(SERRA)
+SERRA_BASE_P = prep(SERRA_BASE)   # árvores usam o contorno anterior, para não mudar as árvores existentes
+print('montanha: face norte avançada', AVANCO_MAR_M, 'm; topo norte em y', round(SERRA.bounds[3], 1))
 RIDGE = unary_union([
     LineString([(-80, 520), (-260, 380), (-330, 150), (-300, -80), (-380, -230)]),   # crista antiga
     LineString([(-380, -230), (-540, -480), (-720, -730), (-920, -900)]),             # segue para o sudoeste
@@ -19,7 +38,8 @@ RIDGE = unary_union([
     LineString([(-260, 380), (-560, 430), (-900, 420), (-1220, 340)]),                # braço noroeste (lado do mar)
     LineString([(-300, -80), (-230, -420), (-260, -780)]),                            # espinhaço ao lado da muralha oeste
 ])
-_SERRA_EXT_ = SERRA.exterior
+minx, miny, maxx, maxy = SERRA_BASE.bounds   # limites anteriores: os pinheiros existentes não mudam
+_SERRA_EXT_ = SERRA_BASE.exterior   # relevo calculado pelo contorno anterior: o corpo da montanha não muda
 def serra_h(x, y):
     p = Point(x, y)
     if not SERRA_P.contains(p): return 0.0
@@ -34,27 +54,35 @@ def serra_h(x, y):
     K = 1.0 + 1.1*t
     return max(0.0, 110.0 * K * base * (0.30 + 0.70*ridge) * (0.78 + 0.32*n))
 STEP, CELL = 6.0, 9.0
-minx, miny, maxx, maxy = SERRA.bounds
+minx, miny, maxx, maxy = SERRA_BASE.bounds   # limites anteriores
 H = {}
 xs = [minx + CELL*(i+0.5) for i in range(int((maxx-minx)/CELL)+1)]
 ys = [miny + CELL*(j+0.5) for j in range(int((maxy-miny)/CELL)+1)]
+_ys_avanco = [ys[-1] + CELL*(j+1) for j in range(int((SERRA.bounds[3] + CELL - ys[-1])/CELL) + 1)]   # 18/12/2026: só para a faixa avançada
 for x in xs:
     for y in ys:
         h = serra_h(x, y)
         if h > 0: H[(x, y)] = h
+H_AVANCO = {}
+for x in xs:
+    for y in _ys_avanco:
+        h = serra_h(x, y)
+        if h > 0: H_AVANCO[(x, y)] = h
 MAXL = int(max(H.values())/STEP) + 1
 # terraço de cima no ponto da parede de gelo (antes fixo em 90 m; agora acompanha a montanha mais alta)
 Z_GELO = STEP * math.floor(serra_h(*SUBIDA_PAREDE_GELO) / STEP)
 SCOLS = ['#8c9a5a', '#86935a', '#8a8a5a', '#8b7f5c', '#86775a', '#7f7058', '#7a6c58', '#776b5c', '#7d7468', '#8a8278', '#9b958c', '#aea99f',
          '#c2beb5', '#d6d3cc', '#e8e6e1', '#f4f3f0', '#fafaf8', '#ffffff', '#ffffff', '#ffffff']
 LEVELS = []
+_NIVEIS_CELULAS_ = []
 for L_ in range(MAXL):
     thr = 0.8 if L_ == 0 else L_*STEP
     cells = [box(x-CELL/2, y-CELL/2, x+CELL/2, y+CELL/2) for (x, y), h in H.items() if h >= thr]
+    _NIVEIS_CELULAS_.append(cells)
     if not cells: break
     g = unary_union(cells).buffer(6, quad_segs=2).buffer(-6, quad_segs=2)
-    if L_ == 0: g = g.union(SERRA.buffer(-3)).buffer(0)
-    g = g.intersection(SERRA).simplify(1.6)
+    if L_ == 0: g = g.union(SERRA_BASE.buffer(-3)).buffer(0)
+    g = g.intersection(SERRA_BASE).simplify(1.6)   # 18/12/2026: terraços do corpo como antes; a faixa avançada é desenhada à parte
     g = unary_union([p for p in polys(g) if p.area > 120])
     # Abre o corte da caverna (traçado proposta) em todos os terraços, para o interior ficar visível.
     if 'CAVE_CUT' in globals() and CAVE_CUT is not None:
@@ -87,6 +115,23 @@ for L_ in range(MAXL):
         g = unary_union(pecas) if pecas else g
     LEVELS.append(g)
     SG(g, L_*STEP, (L_+1)*STEP, SCOLS[min(len(SCOLS)-1, int(((L_ / MAXL) ** 1.5) * len(SCOLS)))], 'montanha', 'montanha')
+# 18/12/2026: relevo da faixa em que a face norte avançou no mar, desenhado à parte para não alterar os terraços do corpo.
+_FAIXA_AVANCO = SERRA.difference(SERRA_BASE).buffer(0)
+_n_faixa = 0
+for L_, cells in enumerate(_NIVEIS_CELULAS_):
+    thr = 0.8 if L_ == 0 else L_*STEP
+    _c = cells + [box(x-CELL/2, y-CELL/2, x+CELL/2, y+CELL/2) for (x, y), h in H_AVANCO.items() if h >= thr]
+    if not _c: break
+    g = unary_union(_c).buffer(6, quad_segs=2).buffer(-6, quad_segs=2)
+    if L_ == 0: g = g.union(SERRA.buffer(-3)).buffer(0)
+    g = g.intersection(_FAIXA_AVANCO.buffer(0.5)).simplify(1.6)
+    g = unary_union([p for p in polys(g) if p.area > 20])
+    if L_ * STEP >= 6 and 'SUBIDA_ENTRADA_MAR_CUT' in globals() and SUBIDA_ENTRADA_MAR_CUT is not None:
+        g = g.difference(SUBIDA_ENTRADA_MAR_CUT).buffer(0)
+    if g.is_empty: continue
+    SG(g, L_*STEP, (L_+1)*STEP, SCOLS[min(len(SCOLS)-1, int(((L_ / MAXL) ** 1.5) * len(SCOLS)))], 'montanha', 'montanha')
+    _n_faixa += 1
+print('faixa avançada no mar: níveis', _n_faixa, 'área m²', round(_FAIXA_AVANCO.area), 'limites', tuple(round(v) for v in _FAIXA_AVANCO.bounds))
 print('serra níveis', len(LEVELS), 'pico', round(max(H.values()), 1), 'peças nível 0', len(polys(LEVELS[0])))
 LEVELS_P = [prep(g) for g in LEVELS]
 def serra_level(x, y):
@@ -161,7 +206,7 @@ def tree(x, y, kind, z=0.0):
         for dx, dy in ((1.6, 0.8), (-1.4, 1.2), (0.3, -1.7), (-0.9, -1.0), (1.1, -0.6), (0.0, 1.8)): S(circ(x+dx, y+dy, 0.75, 6), 4.6, 5.8, '#e0142a', 'kerasi', 'kerasi')
 def tline(pts):
     for x, y in pts:
-        if ok(x, y, 1.5) and not SERRA_P.contains(Point(x, y)): tree(x, y, 'cipreste')
+        if ok(x, y, 1.5) and not SERRA_BASE_P.contains(Point(x, y)): tree(x, y, 'cipreste')
 tline([(x, 292) for x in range(270, 500, 14)])
 tline([(505, y) for y in range(300, 452, 14)] + [(567, y) for y in range(300, 452, 14)])
 tline([(505, y) for y in range(int(YS_MURO_LESTE+12), 226, 14)] + [(567, y) for y in range(int(YS_MURO_LESTE+12), 226, 14)])
@@ -170,7 +215,7 @@ placed = tries = 0
 while placed < 380 and tries < 60000:
     tries += 1
     x, y = random.uniform(10, XE-10), random.uniform(10, 450)
-    if ok(x, y, 4) and not SERRA_P.contains(Point(x, y)): tree(x, y, random.choice(['oliveira', 'oliveira', 'cipreste'])); placed += 1
+    if ok(x, y, 4) and not SERRA_BASE_P.contains(Point(x, y)): tree(x, y, random.choice(['oliveira', 'oliveira', 'cipreste'])); placed += 1
 # --- ÁRVORES DE KERÁSI (aprovado 16/11/2026): pelo menos uma em cada esquina / cruzamento, calculado das ruas ---
 RUAS = [('h', PX0, RY0, XE-8, RY1), ('v', NX0, YS_MURO_LESTE+8, NX1, 470), ('v', PX0, RY1, PX1, 476), ('h', 205, 112, 505, 118), ('h', NX0, -7, NX1, 8)]
 if 'CASAS_RUAS' in globals():
@@ -187,7 +232,7 @@ def na_rua(x, y, m=1.5):
     return any(a-m < x < c+m and b-m < y < d+m for _, a, b, c, d in RUAS)
 KER_BLOCK = [bx for bx in blocked if not (bx[0] <= LX0 and bx[2] >= LX1) and tuple(bx) not in ((490, 214, 582, 306), (PX0-4, RY0-4, 3000, RY1+4), (NX0-4, -3000, NX1+4, 476), (PX0-4, RY1, PX1+4, 480))]
 def ok_k(x, y):
-    if na_rua(x, y) or SERRA_P.contains(Point(x, y)): return False
+    if na_rua(x, y) or SERRA_BASE_P.contains(Point(x, y)): return False
     if not dentro_da_muralha(x, y, 6): return False
     if LX0-3 < x < LX1+3 and LY0-3 < y < LY1+3: return False
     return all(not (a-2 < x < c+2 and b-2 < y < d+2) for a, b, c, d in KER_BLOCK)
@@ -262,7 +307,7 @@ while placed < 4300 and tries < 300000:
     if -14 < x < XE+14 and YS_MURO-14 < y < 566: continue
     if X_ZEUS_E-14 < x < XE+14 and YS_MURO_LESTE-14 < y <= YS_MURO+14: continue
     if -14 < x < X_ZEUS_E+14 and YS_MURO_ZEUS-14 < y <= YS_MURO+14: continue
-    if not ok(x, y, 4) or SERRA_P.contains(Point(x, y)) or FLORESTA_P.contains(Point(x, y)): continue
+    if not ok(x, y, 4) or SERRA_BASE_P.contains(Point(x, y)) or FLORESTA_P.contains(Point(x, y)): continue
     if (math.sin(x/70)+math.cos(y/55)+math.sin((x+y)/90)) < -0.2 and random.random() < 0.75: continue
     tree(x, y, 'oliveira' if random.random() < 0.55 else 'cipreste'); placed += 1
 # pinheiros nas encostas da serra (em cima do terraço)
@@ -271,6 +316,7 @@ while placed < 700 and tries < 60000:
     tries += 1
     x, y = random.uniform(minx, maxx), random.uniform(miny, maxy)
     if x > -18 and y < 440: continue
+    if not SERRA_BASE_P.contains(Point(x, y)): continue   # 18/12/2026: sem pinheiros novos na faixa em que a montanha avançou no mar
     lv = serra_level(x, y)
     if lv < 0 or lv > 8: continue
     if serra_level(x+5, y) != lv or serra_level(x-5, y) != lv or serra_level(x, y+5) != lv or serra_level(x, y-5) != lv: continue

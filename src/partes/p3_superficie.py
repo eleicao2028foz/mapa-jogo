@@ -27,11 +27,42 @@ YN = YN_MURO_E          # canto nordeste / fim da muralha leste
 # terreno antes: x −2500..3000, y −2500..548 (5500 × 3048 m); mar antes até y 2600.
 # Agora: x −7000..8000, y −7000..548 (15000 × 7548 m); mar até y 6000. Locais existentes não mudam de lugar.
 MUNDO_X0, MUNDO_X1, MUNDO_Y0, MAR_Y1 = -7000, 8000, -7000, 6000
-LAND = rect(MUNDO_X0, MUNDO_Y0, MUNDO_X1, 548)
-F(rect(MUNDO_X0, 520, MUNDO_X1, MAR_Y1), 'mar', 'mar')
-F(rect(MUNDO_X0, 548, MUNDO_X1, 566), 'raso', 'mar')
-F(LAND, 'campo', 'fora')
-F(rect(MUNDO_X0, 520, MUNDO_X1, 552), 'areia', 'praia')
+# Costa noroeste (18/12/2026, pedido do Vinicyus: “nos teremos uma faixa de terra ai / o mar encerrará nela”).
+# A leste da montanha a costa segue reta em y 548. Logo a oeste da montanha a costa curva suavemente para noroeste,
+# subindo até a borda norte (y 6000); o lado oeste/sudoeste da curva é terra e o mar encerra na curva.
+# Traçado da curva seguindo o desenho dele: Proposta minha.
+import numpy as _np
+_COSTA_NO_PTS = [(-1426, 548), (-1560, 548), (-1760, 575), (-1960, 665), (-2150, 880), (-2450, 1250), (-2750, 1700),
+                 (-3150, 2150), (-3650, 2500), (-4150, 2900), (-4550, 3400), (-4950, 3950), (-5350, 4500), (-5750, 5050),
+                 (-6150, 5550), (-6500, 6050)]
+def _catmull(P, n=40):
+    P = [P[0]] + P + [P[-1]]; out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = [_np.array(p, float) for p in P[i-1:i+3]]
+        for t in _np.linspace(0, 1, n, endpoint=False):
+            t2, t3 = t*t, t*t*t
+            out.append(tuple(0.5*((2*p1) + (-p0+p2)*t + (2*p0-5*p1+4*p2-p3)*t2 + (-p0+3*p1-3*p2+p3)*t3)))
+    out.append(tuple(map(float, P[-2])))
+    return out
+COSTA_NO = LineString(_catmull(_COSTA_NO_PTS)).simplify(1.5)
+_cc = list(COSTA_NO.coords)
+_xa, _ya = _cc[-2]; _xb, _yb = _cc[-1]
+COSTA_NO_EXT = LineString(_cc + [(_xb + (_xb - _xa)/(_yb - _ya)*(MAR_Y1 + 50 - _yb), MAR_Y1 + 50)])
+_MUNDO = box(MUNDO_X0, MUNDO_Y0, MUNDO_X1, MAR_Y1)
+TERRA_OESTE = Polygon(list(COSTA_NO_EXT.coords) + [(MUNDO_X0, MAR_Y1 + 50), (MUNDO_X0, 548)]).buffer(0).intersection(_MUNDO)
+def _faixa_costa(linha, d_terra, d_mar):
+    # deslocamento positivo = lado da terra (esquerda no sentido oeste->noroeste fica ao sul no início)
+    a = list(linha.offset_curve(d_terra).coords); b = list(linha.offset_curve(-d_mar).coords)
+    return Polygon(a + b[::-1]).buffer(0).intersection(_MUNDO)
+AREIA_OESTE = _faixa_costa(COSTA_NO_EXT, 28, 4)
+RASO_OESTE = _faixa_costa(COSTA_NO_EXT, 0, 18)
+MONT_COSTA_O, MONT_COSTA_E = -1426, 183   # onde a base da montanha cruza a praia (a montanha corta a faixa de areia)
+LAND = unary_union([box(MUNDO_X0, MUNDO_Y0, MUNDO_X1, 548), TERRA_OESTE])
+FG(unary_union([box(MUNDO_X0, 520, MUNDO_X1, MAR_Y1), AREIA_OESTE, RASO_OESTE]).intersection(_MUNDO), 'mar', 'mar')
+FG(unary_union([box(MONT_COSTA_E, 548, MUNDO_X1, 566), RASO_OESTE]), 'raso', 'mar')
+FG(LAND, 'campo', 'fora')
+FG(unary_union([box(MONT_COSTA_E, 520, MUNDO_X1, 552), AREIA_OESTE]), 'areia', 'praia')
+print('costa noroeste: curva', round(COSTA_NO.length), 'm; terra a oeste', round(TERRA_OESTE.area/1e6, 2), 'km²')
 F(rect(3, 455, XE-3, 552), 'areia', 'praia')
 F(rect(3, YS_MURO_ZEUS+3, X_ZEUS_E, 455), 'grama', 'visao')
 F(rect(X_ZEUS_E, YS_MURO_LESTE+3, XE-3, 455), 'grama', 'visao')
