@@ -1,16 +1,53 @@
-# Floresta do leste (pedido do Vinicyus em 16/12/2026). Contorno, densidade, trilhas e nome: PROPOSTA.
+# Floresta do leste (pedido do Vinicyus em 16/12/2026). Contorno, densidade e nome: PROPOSTA.
+# Caminho na floresta: aprovado em 18/12/2026 — nada de caminho reto atravessando; trilha irregular entre as árvores.
 # O personagem anda ENTRE as árvores: troncos finos com copa alta e espaço mínimo de ~9 m entre troncos.
 FG(FLORESTA, 'floresta-chao', 'floresta')
-# trilhas de terra dentro da floresta (proposta): ligam a estrada leste ao interior
-FLORESTA_TRILHAS = [
-    [(1420, 284), (1440, 380), (1520, 450), (1680, 470), (1900, 430), (2150, 470), (2400, 420)],
-    [(1700, 236), (1680, 120), (1600, -40), (1640, -260), (1560, -480), (1700, -700), (1900, -880), (2100, -980)],
-    [(2200, 236), (2240, 60), (2350, -150), (2300, -400), (2420, -650)],
+# 18/12/2026 — aprovado, palavras do Vinicyus: “não existirá um caminho reto ai que atravessa... será todo irregular, será um caminho entre a floresta”.
+# A estrada larga e reta que atravessava a floresta saiu; no lugar, uma trilha irregular, estreita e sinuosa, que sai do Portão leste
+# e serpenteia entre as árvores até o lado leste da floresta. As trilhas secundárias se ligam a ela de forma orgânica.
+import math as _mf
+def _suave(pts, passos=14):
+    # Catmull-Rom: curva suave passando pelos pontos, sem trechos retos
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i-1], P[i], P[i+1], P[i+2]
+        for k in range(passos):
+            t = k / passos; t2 = t*t; t3 = t2*t
+            x = 0.5*((2*p1[0]) + (-p0[0]+p2[0])*t + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3)
+            y = 0.5*((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)
+            out.append((x, y))
+    out.append(tuple(pts[-1]))
+    return out
+_fx0 = XE + 30                      # fim da estrada reta, logo depois do Portão leste
+TRILHA_PRINCIPAL = _suave([
+    (_fx0, 260), (1262, 252), (1320, 292), (1385, 314), (1440, 276), (1490, 232), (1555, 214),
+    (1615, 250), (1660, 300), (1725, 322), (1790, 286), (1840, 240), (1905, 222), (1965, 262),
+    (2010, 312), (2075, 326), (2135, 290), (2190, 242), (2255, 226), (2315, 262), (2365, 306),
+    (2430, 318), (2495, 280), (2555, 240), (2620, 232), (2685, 262),
+])
+_L_PRINC = LineString(TRILHA_PRINCIPAL)
+def _perto_trilha(p):
+    q = _L_PRINC.interpolate(_L_PRINC.project(Point(p)))
+    return (q.x, q.y)
+# trilhas secundárias (traçado ilustrativo): cada uma começa e termina na trilha principal por curvas, sem retas
+_sec_raw = [
+    [(1440, 276), (1436, 350), (1470, 410), (1540, 445), (1620, 430), (1700, 452), (1790, 425), (1840, 355), (1840, 240)],
+    [(1660, 300), (1690, 200), (1640, 110), (1605, 10), (1635, -110), (1600, -230), (1645, -350), (1580, -470), (1660, -590), (1790, -720), (1930, -850), (2100, -980)],
+    [(2190, 242), (2230, 140), (2265, 40), (2240, -80), (2300, -200), (2335, -330), (2300, -460), (2370, -580), (2420, -650)],
 ]
-_trilhas_g = unary_union([LineString(t).buffer(3.2, cap_style=1, join_style=1) for t in FLORESTA_TRILHAS]).intersection(FLORESTA)
+FLORESTA_TRILHAS = []
+for _t in _sec_raw:
+    _pts = [_perto_trilha(_t[0])] + _t[1:]
+    if _t is _sec_raw[0]:
+        _pts = _pts[:-1] + [_perto_trilha(_t[-1])]
+    FLORESTA_TRILHAS.append(_suave(_pts))
+_trilha_princ_g = _L_PRINC.buffer(3.6, cap_style=1, join_style=1)
+_trilhas_g = unary_union([_trilha_princ_g] + [LineString(t).buffer(2.6, cap_style=1, join_style=1) for t in FLORESTA_TRILHAS]).intersection(FLORESTA.union(box(_fx0 - 2, RY0, 3000, RY1)))
 FG(_trilhas_g, 'trilha', 'floresta')
-_trilhas_p = prep(_trilhas_g.buffer(3.0))
-_estrada = box(PX0 - 4, RY0 - 6, 3000, RY1 + 6)
+_trilhas_p = prep(_trilhas_g.buffer(2.6))
+# árvores voltam ao antigo leito da estrada reta (a mata fecha onde era a estrada); só a trilha fica livre
+_estrada = box(PX0 - 4, RY0 - 6, _fx0, RY1 + 6)
 _bloq_f = unary_union([_estrada,
                        Point(XE, YN_MURO_E).buffer(40), Point(XE, YS_MURO_LESTE).buffer(40),
                        box(1060, 500, 1270, 760)]).buffer(0)
@@ -52,6 +89,6 @@ places['floresta'] = {
     'nome': 'Floresta do leste (nome: proposta)', 'status': 'Parcial / com ressalva',
     'onde': 'Fora da cidade, a leste da muralha leste: começa no canto nordeste (perto do farol) e se estende muito para a direita (leste) e para baixo (sul).',
     'oque': 'Pedido do Vinicyus em 16/12/2026: “Quero uma floresta bem grande nesse lugar de vermelho ai... Mas o personagem poderá andar por ela, entre as arvores. Essa floresta deve ser bem grande, se extender muito para a direita e para baixo.” As árvores têm tronco fino e copa alta, com espaço entre os troncos para o personagem andar.',
-    'notas': 'Proposta minha (não aprovada): nome “Floresta do leste”, contorno exato, densidade (cerca de 6 mil árvores, ~9 m entre troncos), mistura de árvores de copa larga e pinheiros, e 3 trilhas de terra saindo da estrada leste. Monstros, recursos e missões da floresta: não definidos (não inventei).',
-    'mapa': 'Contorno, árvores e trilhas ilustrativos (Proposta). A estrada leste atravessa a floresta sem árvores no leito.',
+    'notas': 'Proposta minha (não aprovada): nome “Floresta do leste”, contorno exato, densidade (cerca de 6 mil árvores, ~9 m entre troncos), mistura de árvores de copa larga e pinheiros, e as trilhas secundárias. Aprovado em 18/12/2026, palavras do Vinicyus: “não existirá um caminho reto ai que atravessa... será todo irregular, será um caminho entre a floresta”. Monstros, recursos e missões da floresta: não definidos (não inventei).',
+    'mapa': 'Contorno e árvores ilustrativos (Proposta). Aprovado em 18/12/2026: sem estrada reta atravessando a floresta; do Portão leste sai uma trilha irregular, estreita e sinuosa entre as árvores, e as trilhas secundárias se ligam a ela de forma orgânica. As árvores voltaram ao antigo leito da estrada reta.',
 }

@@ -64,7 +64,7 @@ for key, (a, b, c, d) in LOTES.items():
 RY0, RY1 = 236, 284            # caminho principal (largura dobrada)
 NX0, NX1 = 510, 562            # eixo norte–sul
 PX0, PX1 = 210, 260            # trecho píer -> comerciantes (PROPOSTA)
-F(rect(PX0, RY0, 3000, RY1), 'caminho', 'caminho')
+F(rect(PX0, RY0, XE + 30, RY1), 'caminho', 'caminho')   # 18/12/2026: a estrada reta termina logo depois do Portão leste; na floresta segue a trilha irregular (p4g_floresta.py)
 F(rect(NX0, -2500, NX1, 470), 'caminho', 'trevo')
 # Rua leste–oeste no traçado da antiga muralha sul + continuação dos vãos existentes (Proposta, 23/11/2026)
 F(rect(8, -7, NX0, 8), 'caminho', 'caminho')
