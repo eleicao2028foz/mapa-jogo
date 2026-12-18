@@ -232,7 +232,7 @@ HERA_PAREDES_SUB = [
 for x, y in HERA_PAREDES_SUB:
     hera_parede(x, y)
 
-# Laços de Cipó fixos espalhados pela caverna (prendem só o jogador); quantidade Pendente
+# Laços de Cipó fixos espalhados pela caverna (prendem só o jogador); quantidade aprovada em 18/12/2026: 15 a 20; posições e quantidade desenhada: Proposta
 LACOS_FIXOS_SUB = [
     (640.0, 370.0), (720.0, 400.0), (800.0, 340.0), (850.0, 450.0),
     (940.0, 360.0), (1000.0, 420.0), (1080.0, 350.0), (1120.0, 430.0),

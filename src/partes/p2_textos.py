@@ -21,7 +21,7 @@ places = {
  'biblioteca': L('Biblioteca'),
  'torre': L('Torre de Hermes'),
  'subsolo': L('Subsolo (antigo “esgoto”)'),
- 'praia': L('Praia'), 'porto': L('Porto'), 'barco': L('Barco abandonado'), 'farol': L('Farol'), 'barreiro': L('Barreiro'),
+ 'praia': L('Praia'), 'porto': L('Porto'), 'barco': L('Barco abandonado'), 'farol': dict(L('Farol'), nome='Pharos (farol)'), 'barreiro': L('Barreiro'),
  'templo_artemis': L('Templo de Ártemis'),
  'templo_comum': L('Templo'),
  'centro_treinamento': L('Centro de Treinamento'),
@@ -64,6 +64,7 @@ places['porto']['mapa'] = (
     'O farol foi para o canto leste da praia (faixa de terra com colina).'
 )
 places['farol']['mapa'] = (
+    'Nome oficial aprovado em 18/12/2026, palavras do Vinicyus: “pharos mesmo”: Pharos. '
     'Aprovado em 23/11/2026: o farol fica numa faixa de terra que avança para o mar, mais para o canto direito (leste) da praia, '
     'no alto de uma espécie de colina na ponta dessa faixa. Fica FORA dos muros e é acessível a pé pela praia, por uma trilha que sobe a colina. '
     'Os 4 andares e os monstros não mudam (térreo: 4 caranguejos + 3 Kórax a princípio; 2º e 3º: Superlithos; 4º: Glaux). '
