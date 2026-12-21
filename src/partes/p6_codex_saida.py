@@ -135,6 +135,8 @@ labels = [
  ('Floresta do leste', 1950, -650, 'floresta', 'prop', 'se estende para a direita e para baixo'),
  ('Aldeia de Goblins (Oeste)', 2060, -950, 'aldeia_goblins_oeste', 'ok', 'ocas · plataformas nas árvores · caça'),
  ('Aldeia de Goblins (Leste)', 2450, -670, 'aldeia_goblins_leste', 'ok', 'ocas · plataformas nas árvores · caça'),
+ ('Ponte grande de madeira', 2845, -120, 'ponte_grande_madeira', 'ok', 'madeira rústica · cruza o rio'),
+ ('Torres de vigia', 2785, 217, 'torres_vigia', 'ok', '8 torres · 1 Goblin Arqueiro por torre'),
  ('Centro de Guerreiros', CG_CX, CGY1+6, 'centro_guerreiros', 'ok', 'quarteirões aprovados · forma ilustrativa'),
  ('Templo', 104, 235, 'templo_comum', 'ok', 'nascimento e renascimento dos jogadores · visual proposta'),
  ('Templo de Apolo', 181, -20, 'templo_apolo', 'aprovado', 'missão do nível 8 · Ignipes'),
@@ -210,6 +212,8 @@ tgt('floresta', 1750, 0, 15.0, pitch=58, bearing=-10)
 tgt('aldeia_goblins_oeste', 2060, -950, 17.5, pitch=58, bearing=-20)
 tgt('aldeia_goblins_leste', 2450, -670, 17.5, pitch=58, bearing=-20)
 tgt('aldeias_goblins', 2255, -810, 16.0, pitch=55, bearing=-15)
+tgt('ponte_grande_madeira', 2845, -120, 17.2, pitch=58, bearing=-80)
+tgt('torres_vigia', 2760, -420, 15.2, pitch=50, bearing=0)
 tgt('torre_invertida', XE, YN_MURO_E, 18.7, a=-4, pitch=50, bearing=-10)
 tgt('bau_torre_invertida', XE, YN_MURO_E, 18.9, a=-6, pitch=50, bearing=-10)
 tgt('caminho_kyras', -108, 380, 17.3, a=-5, pitch=50, bearing=30)
@@ -513,6 +517,11 @@ for _sec in CODEX.values():
     for _e in _sec['itens']:
         if _e['nome'] == 'Goblin Guerreiro':
             _e['alvo'] = 'aldeia_goblins_oeste'
+# 21/12/2026 — Goblin Arqueiro nas 8 torres de vigia; Flecha Akída Resistente (troca do Allaxos).
+for _sec in CODEX.values():
+    for _e in _sec['itens']:
+        if _e['nome'] == 'Goblin Arqueiro':
+            _e['alvo'] = 'torres_vigia'
 # marcadores de missão
 MIS_MK = {}
 for m in missoes:
