@@ -534,6 +534,8 @@ for _sec in CODEX.values():
             _e['alvo'] = 'torres_vigia'
         if _e['nome'] == 'Talismã Oco':
             _e['alvo'] = 'aldeia_goblins_oeste'
+        if _e['nome'] in ('Talismã Vital', 'Talismã Arcano'):
+            _e['alvo'] = 'aldeia_goblins_oeste'  # 21/12/2026: vêm do Talismã Oco (Goblin Guerreiro)
 
 # marcadores de missão
 MIS_MK = {}
