@@ -1,6 +1,6 @@
 # Floresta do leste (pedido do Vinicyus em 16/12/2026). Contorno, densidade e nome: PROPOSTA.
 # Caminho na floresta: aprovado em 18/12/2026 — nada de caminho reto atravessando; trilha irregular entre as árvores.
-# 21/12/2026 — aprovado: estender a floresta até a margem do rio (leste e sul, sem faixa de grama) + duas aldeias de goblins iguais para caça (ocas + plataformas suspensas nas árvores).
+# 21/12/2026 — aprovado: estender a floresta até a margem do rio (leste e sul, sem faixa de grama) + três aldeias de goblins iguais para caça (ocas + plataformas suspensas nas árvores).
 import math as _mf
 import numpy as _npf
 
@@ -69,9 +69,11 @@ def _perto_trilha(p):
     q = _L_PRINC.interpolate(_L_PRINC.project(Point(p)))
     return (q.x, q.y)
 
-# Centros das duas aldeias de goblins iguais (21/12/2026), no fim das duas trilhas do sul
+# Centros das três aldeias de goblins iguais (21/12/2026): duas no fim das trilhas do sul e uma no fim leste da trilha principal norte
 ALDEIA_GOBLIN_OESTE = (2060, -950)
 ALDEIA_GOBLIN_LESTE = (2450, -670)
+# 3ª aldeia de goblins (21/12/2026, pedido do Vinicyus: “ali também faça uma aldeia”), no fim leste da trilha principal norte, canto nordeste
+ALDEIA_GOBLIN_NORDESTE = (2685, 262)
 
 _sec_raw = [
     [(1440, 276), (1436, 350), (1470, 410), (1540, 445), (1620, 430), (1700, 452), (1790, 425), (1840, 355), (1840, 240)],
@@ -91,7 +93,7 @@ FG(_trilhas_g, 'trilha', 'floresta')
 _trilhas_p = prep(_trilhas_g.buffer(2.6))
 
 # Bloqueia árvores aleatórias da floresta nas duas clareiras + anel das plataformas das aldeias
-_aldeias_blq = unary_union([Point(*ALDEIA_GOBLIN_OESTE).buffer(78), Point(*ALDEIA_GOBLIN_LESTE).buffer(78)])
+_aldeias_blq = unary_union([Point(*ALDEIA_GOBLIN_OESTE).buffer(78), Point(*ALDEIA_GOBLIN_LESTE).buffer(78), Point(*ALDEIA_GOBLIN_NORDESTE).buffer(78)])
 _estrada = box(PX0 - 4, RY0 - 6, _fx0, RY1 + 6)
 _bloq_f = unary_union([_estrada, _aldeias_blq,
                        Point(XE, YN_MURO_E).buffer(40), Point(XE, YS_MURO_LESTE).buffer(40),
@@ -237,6 +239,7 @@ def _desenhar_aldeia_goblins(cx, cy, place_key, seed):
 
 _desenhar_aldeia_goblins(*ALDEIA_GOBLIN_OESTE, 'aldeia_goblins_oeste', seed=2101)
 _desenhar_aldeia_goblins(*ALDEIA_GOBLIN_LESTE, 'aldeia_goblins_leste', seed=2102)
+_desenhar_aldeia_goblins(*ALDEIA_GOBLIN_NORDESTE, 'aldeia_goblins_nordeste', seed=2103)
 
 print('floresta do leste: árvores', FLORESTA_ARVORES, 'área km²', round(FLORESTA.area / 1e6, 2),
       'dist_rio', round(_MARGEM_RIO_FL.distance(FLORESTA), 2))
@@ -244,21 +247,28 @@ print('floresta do leste: árvores', FLORESTA_ARVORES, 'área km²', round(FLORE
 places['floresta'] = {
     'nome': 'Floresta do leste (nome: proposta)', 'status': 'Parcial / com ressalva',
     'onde': 'Fora da cidade, a leste da muralha leste: começa no canto nordeste (perto do farol) e se estende até a margem do rio (a leste e ao sul).',
-    'oque': 'Pedido do Vinicyus em 16/12/2026: floresta bem grande onde o personagem anda entre as árvores (troncos finos, copa alta, espaço entre os troncos). Aprovado em 18/12/2026: trilha irregular e sinuosa entre as árvores (sem estrada reta). Aprovado em 21/12/2026: estendida até a margem do rio (leste e sul); abriga Urso Dry (Rank E), matilhas de Lobo Skiakos (Rank F) e duas aldeias de goblins iguais para caça no sul da floresta.',
+    'oque': 'Pedido do Vinicyus em 16/12/2026: floresta bem grande onde o personagem anda entre as árvores (troncos finos, copa alta, espaço entre os troncos). Aprovado em 18/12/2026: trilha irregular e sinuosa entre as árvores (sem estrada reta). Aprovado em 21/12/2026: estendida até a margem do rio (leste e sul); abriga Urso Dry (Rank E), matilhas de Lobo Skiakos (Rank F) além de três aldeias de goblins iguais para caça: duas no sul da floresta e uma no canto nordeste, no fim leste da trilha principal norte (3ª aldeia aprovada em 21/12/2026).',
     'notas': 'Proposta minha (não aprovada): nome “Floresta do leste”, densidade exata e traçado fino das trilhas. Recursos e missões da floresta ainda não definidos.',
-    'mapa': 'Mata estendida até a beira da margem do rio (sem faixa de grama vazia e sem árvores na água), com as duas aldeias de goblins no fim das trilhas do sul.',
+    'mapa': 'Mata estendida até a beira da margem do rio (sem faixa de grama vazia e sem árvores na água), com duas aldeias de goblins no fim das trilhas do sul e a terceira no fim leste da trilha principal norte (canto nordeste).',
 }
 places['aldeia_goblins_oeste'] = {
-    'nome': 'Duas Aldeias de Goblins (Floresta do leste) — Aldeia Oeste', 'status': 'Parcial / com ressalva',
+    'nome': 'Três Aldeias de Goblins (Floresta do leste) — Aldeia Oeste', 'status': 'Parcial / com ressalva',
     'onde': 'Sul da Floresta do leste, no fim da trilha secundária oeste (2060, −950).',
-    'oque': 'Aprovado em 21/12/2026: uma das duas aldeias de goblins iguais para caça. Estilo ocas (cabanas rústicas circulares/cônicas de madeira e palha, clareira de terra batida e fogueira central) + plataformas suspensas nas árvores ao redor com passarelas. Monstros: Goblin Lanceiro e Goblin Fundeiro ao redor e nas plataformas suspensas; Goblin Guerreiro (Rank E) mais ao centro.',
+    'oque': 'Aprovado em 21/12/2026: uma das três aldeias de goblins iguais para caça. Estilo ocas (cabanas rústicas circulares/cônicas de madeira e palha, clareira de terra batida e fogueira central) + plataformas suspensas nas árvores ao redor com passarelas. Monstros: Goblin Lanceiro e Goblin Fundeiro ao redor e nas plataformas suspensas; Goblin Guerreiro (Rank E) mais ao centro.',
     'notas': 'Nomes próprios das aldeias (se houver), loot do Goblin Guerreiro e quantidades exatas de monstros: A definir / Proposta.',
     'mapa': 'Visual ilustrativo (Proposta baseada no estilo aprovado pelo Vinicyus em 21/12/2026): 8 ocas cônicas, fogueira e totens no centro, 10 árvores com plataformas suspensas e passarelas elevadas.',
 }
 places['aldeia_goblins_leste'] = {
-    'nome': 'Duas Aldeias de Goblins (Floresta do leste) — Aldeia Leste', 'status': 'Parcial / com ressalva',
+    'nome': 'Três Aldeias de Goblins (Floresta do leste) — Aldeia Leste', 'status': 'Parcial / com ressalva',
     'onde': 'Sul da Floresta do leste, no fim da trilha secundária leste (2450, −670).',
-    'oque': 'Aprovado em 21/12/2026: segunda das duas aldeias de goblins iguais para caça. Estilo ocas (cabanas rústicas circulares/cônicas de madeira e palha, clareira de terra batida e fogueira central) + plataformas suspensas nas árvores ao redor com passarelas. Monstros: Goblin Lanceiro e Goblin Fundeiro ao redor e nas plataformas suspensas; Goblin Guerreiro (Rank E) mais ao centro.',
+    'oque': 'Aprovado em 21/12/2026: segunda das três aldeias de goblins iguais para caça. Estilo ocas (cabanas rústicas circulares/cônicas de madeira e palha, clareira de terra batida e fogueira central) + plataformas suspensas nas árvores ao redor com passarelas. Monstros: Goblin Lanceiro e Goblin Fundeiro ao redor e nas plataformas suspensas; Goblin Guerreiro (Rank E) mais ao centro.',
     'notas': 'Nomes próprios das aldeias (se houver), loot do Goblin Guerreiro e quantidades exatas de monstros: A definir / Proposta.',
     'mapa': 'Visual ilustrativo (Proposta baseada no estilo aprovado pelo Vinicyus em 21/12/2026): 8 ocas cônicas, fogueira e totens no centro, 10 árvores com plataformas suspensas e passarelas elevadas.',
+}
+places['aldeia_goblins_nordeste'] = {
+    'nome': 'Três Aldeias de Goblins (Floresta do leste) — Aldeia Nordeste', 'status': 'Parcial / com ressalva',
+    'onde': 'Canto nordeste da Floresta do leste, no fim leste da trilha principal norte (2685, 262), perto da 2ª torre de vigia.',
+    'oque': 'Aprovado em 21/12/2026 (palavras do Vinicyus: “ali também faça uma aldeia”): terceira das três aldeias de goblins iguais para caça, igual às duas do sul. Estilo ocas (cabanas rústicas circulares/cônicas de madeira e palha, clareira de terra batida e fogueira central) + plataformas suspensas nas árvores ao redor com passarelas. Monstros: Goblin Lanceiro e Goblin Fundeiro ao redor e nas plataformas suspensas; Goblin Guerreiro (Rank E) mais ao centro.',
+    'notas': 'Nomes próprios das aldeias (se houver), loot do Goblin Guerreiro e quantidades exatas de monstros: A definir / Proposta. Posição exata no fim da trilha norte: Proposta a partir da marcação do Vinicyus.',
+    'mapa': 'Mesmo modelo das outras duas aldeias: 8 ocas cônicas, fogueira e totens no centro, 10 árvores com plataformas suspensas e passarelas elevadas; ligada à trilha principal norte.',
 }
