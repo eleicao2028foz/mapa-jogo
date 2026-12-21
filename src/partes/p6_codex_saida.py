@@ -489,6 +489,14 @@ CODEX = {
  # Nova seção “Armadilhas”. A única armadilha aprovada é o Laço de Cipó (armado pelo Selo de Dionísio); ele continua também em Itens.
  'armadilhas': {'titulo': 'Armadilhas', 'itens': [dict(e) for e in itens if e['nome'] == 'Laço de Cipó' or e['nome'].startswith('Fogo Grego')]},
 }
+# 20/12/2026 — Guarda da cidade e invasão semanal no Portão Sul (aprovado pelo Vinicyus). Só texto no códice/places; nada novo desenhado no mapa.
+places['guarda_cidade'] = L('Guarda da cidade e patrulhas')
+places['invasao_portao_sul'] = L('Invasão semanal no Portão Sul')
+tgt('portao_sul', 505, -210, 17.0, pitch=55, bearing=0)  # Portão sul (avenida, y=−210)
+for _sec in CODEX.values():
+    for _e in _sec['itens']:
+        if '(invasão)' in _e['nome'] or _e['nome'] == 'Lasca de Ferro' or _e['nome'].startswith('Guarda da cidade'):
+            _e['alvo'] = 'portao_sul'
 # marcadores de missão
 MIS_MK = {}
 for m in missoes:
