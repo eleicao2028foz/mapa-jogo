@@ -1,8 +1,8 @@
 # 21/12/2026 — aprovado pelo Vinicyus: grande forte circular de madeira no coração da Floresta do leste (círculo marrom
 # desenhado por ele entre as duas trilhas secundárias que descem para as aldeias do sul), com 2 portões (oeste e leste)
 # ligados às trilhas, Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro espalhados (sem Goblin Arqueiro) e um buraco grande
-# no centro que desce ao subsolo −1: rede de túneis em estilo teia de aranha, com os mesmos goblins e 1 descida para o −2
-# (a elaborar depois). Posição exata, medidas, traçado da teia e visual: Proposta minha.
+# no centro que desce ao subsolo −1: rede de túneis no subsolo −1 (desde 21/12/2026 em estilo PENTAGRAMA, porque os goblins mexiam com magia ali; antes teia de aranha),
+# com os mesmos goblins e 1 descida para o −2 (futuro Goblin Mago — ainda não elaborado). Posição exata, medidas, traçado e visual: Proposta minha.
 import math as _mft
 from shapely.geometry import Point as _PTF, LineString as _LSF
 from shapely.ops import unary_union as _uuf
@@ -117,36 +117,53 @@ for a_deg in (50, 130, 230, 310):
     S(circ(cx_, cy_, 3.2, 10), 0.1, 0.7, '#6e675e', 'predios', 'forte_madeira_goblins')
     S(circ(cx_, cy_, 1.6, 8), 0.5, 2.2, '#e36319', 'efeito', 'forte_madeira_goblins')
 
-# ================= SUBSOLO −1: túneis em teia de aranha =================
+# ================= SUBSOLO −1: túneis em estilo PENTAGRAMA =================
+# 21/12/2026 — aprovado pelo Vinicyus: os túneis do subsolo −1 sob o forte passam do estilo teia de aranha para o estilo
+# PENTAGRAMA (anel externo + estrela de 5 pontas inscrita), porque os goblins estavam mexendo com magia ali. No −2, mais
+# abaixo, haverá futuramente um Goblin Mago (ainda não criado; a elaborar depois). Medidas e visual: Proposta minha.
 AF = -1
-TEIA_RAIOS = 8
-TEIA_ANEIS = (48.0, 82.0, 116.0)
-TEIA_CENTRO_R = 26.0
-_angs = [2 * math.pi * i / TEIA_RAIOS + math.pi / TEIA_RAIOS for i in range(TEIA_RAIOS)]
-_partes = [_PTF(_fx, _fy).buffer(TEIA_CENTRO_R, 40)]
-for a in _angs:
-    _partes.append(_LSF([(_fx, _fy), (_fx + math.cos(a) * (TEIA_ANEIS[-1] + 4), _fy + math.sin(a) * (TEIA_ANEIS[-1] + 4))]).buffer(4.0, cap_style=1))
-for R in TEIA_ANEIS:
-    _partes.append(_PTF(_fx, _fy).buffer(R + 3.6, 96).difference(_PTF(_fx, _fy).buffer(R - 3.6, 96)))
-    for a in _angs:   # pequenas câmaras nos cruzamentos
-        _partes.append(_PTF(_fx + math.cos(a) * R, _fy + math.sin(a) * R).buffer(6.5, 16))
-# descida para o −2: câmara numa ponta da teia (raio sudeste), a elaborar depois
-_a_desc = _angs[7]
-DESC2 = (_fx + math.cos(_a_desc) * (TEIA_ANEIS[-1] + 4), _fy + math.sin(_a_desc) * (TEIA_ANEIS[-1] + 4))
+PENTA_R = 116.0          # raio do anel externo (onde ficam as 5 pontas da estrela)
+PENTA_LARG = 4.0         # meia largura dos corredores
+SALA_R = 26.0            # sala central
+_vk = [math.radians(90 + 72 * k) for k in range(5)]          # pontas: norte, noroeste, sudoeste, sudeste, nordeste
+_V = [(_fx + math.cos(a) * PENTA_R, _fy + math.sin(a) * PENTA_R) for a in _vk]
+_partes = [_PTF(_fx, _fy).buffer(SALA_R, 40)]
+# anel externo
+_partes.append(_PTF(_fx, _fy).buffer(PENTA_R + 3.6, 128).difference(_PTF(_fx, _fy).buffer(PENTA_R - 3.6, 128)))
+# estrela de 5 pontas: cada ponta ligada à ponta seguinte + 2 (as 5 cordas se cruzam e formam o pentágono interno)
+_cordas = []
+for k in range(5):
+    _cordas.append((_V[k], _V[(k + 2) % 5]))
+    _partes.append(_LSF([_V[k], _V[(k + 2) % 5]]).buffer(PENTA_LARG, cap_style=1))
+for x, y in _V:   # câmaras nas 5 pontas
+    _partes.append(_PTF(x, y).buffer(9.0, 20))
+# vértices do pentágono interno = cruzamentos das cordas
+_PI = []
+for k in range(5):
+    g = _LSF(_cordas[k]).intersection(_LSF(_cordas[(k + 1) % 5]))
+    if g.geom_type == 'Point':
+        _PI.append((g.x, g.y))
+# sala central conectada ao pentágono interno: corredores curtos do centro até os 5 vértices internos
+for x, y in _PI:
+    _partes.append(_LSF([(_fx, _fy), (x, y)]).buffer(3.6, cap_style=1))
+# descida para o −2: câmara na ponta sudeste do pentagrama (futuro Goblin Mago — ainda não elaborado)
+DESC2 = _V[3]
 _partes.append(_PTF(*DESC2).buffer(11.0, 24))
-TEIA = _uuf(_partes).buffer(0)
-_paredes_teia = TEIA.buffer(3.4, join_style=1).difference(TEIA)
-FG(TEIA, 'sub-piso', 'tuneis_teia_goblins', a=AF)
+PENTA = _uuf(_partes).buffer(0)
+TEIA = PENTA   # nome antigo mantido por compatibilidade
+_paredes_teia = PENTA.buffer(3.4, join_style=1).difference(PENTA)
+FG(PENTA, 'sub-piso', 'tuneis_teia_goblins', a=AF)
 SG(_paredes_teia, 0, 6.5, '#5a4a38', 'sub-paredes', 'tuneis_teia_goblins', a=AF)
 SG(_paredes_teia.buffer(-1.0).intersection(_paredes_teia), 6.5, 7.0, '#463a2c', 'sub-paredes', 'tuneis_teia_goblins', a=AF)
-# escoras de madeira nos cruzamentos
-for R in TEIA_ANEIS:
-    for a in _angs:
-        for side in (-1, 1):
-            px = _fx + math.cos(a) * R - math.sin(a) * side * 5.6; py = _fy + math.sin(a) * R + math.cos(a) * side * 5.6
-            if TEIA.contains(_PTF(px, py)):
-                continue
-            S(circ(px, py, 0.5, 6), 0, 6.3, '#5e3d20', 'sub-paredes', 'tuneis_teia_goblins', a=AF)
+# escoras de madeira nas 5 pontas e marcas mágicas (discos arroxeados) nos vértices do pentágono interno
+for x, y in _V:
+    for side in (-1, 1):
+        px = x + side * 8.0 * (1 if abs(x - _fx) < 1 else 0.7); py = y + side * 8.0 * (0 if abs(x - _fx) < 1 else 0.7)
+        if PENTA.contains(_PTF(px, py)):
+            continue
+        S(circ(px, py, 0.5, 6), 0, 6.3, '#5e3d20', 'sub-paredes', 'tuneis_teia_goblins', a=AF)
+for x, y in _PI:
+    S(circ(x, y, 0.9, 8), 0, 0.25, '#6d4fa3', 'sub-paredes', 'tuneis_teia_goblins', a=AF)
 # subida central de volta à superfície (escada sob o buraco)
 for i in range(6):
     yy = _fy - 14 + i * 2.2
@@ -156,9 +173,9 @@ SL('Escada ↑ para o forte de madeira (superfície)', _fx, _fy + 4, 'teia_subid
 FG(_PTF(*DESC2).buffer(5.0, 16), 'sub-poco', 'teia_descida_m2', a=AF)
 for i in range(5):
     SG(_LSF([(DESC2[0] - 3.5, DESC2[1] - 4 + i * 1.8), (DESC2[0] + 3.5, DESC2[1] - 4 + i * 1.8)]).buffer(0.7, cap_style=2), 0, max(0.2, 2.2 - i * 0.42), '#7f7669', 'sub-escadas', 'teia_descida_m2', a=AF)
-SL('Descida ↓ para o −2 (a elaborar depois)', DESC2[0], DESC2[1] + 8, 'teia_descida_m2', AF, 'ponta sudeste da teia')
-SL('Túneis em Teia de Aranha (subsolo −1)', _fx, _fy + TEIA_CENTRO_R + 8, 'tuneis_teia_goblins', AF, 'sob o forte de madeira · Goblin Lanceiro, Fundeiro e Guerreiro')
-# goblins ilustrativos no subsolo
+SL('Descida ↓ para o −2 (futuro Goblin Mago — ainda não elaborado)', DESC2[0], DESC2[1] - 12, 'teia_descida_m2', AF, 'ponta sudeste do pentagrama')
+SL('Túneis em Pentagrama (subsolo −1)', _fx, _fy - SALA_R - 6, 'tuneis_teia_goblins', AF, 'sob o forte de madeira · goblins mexendo com magia · Goblin Lanceiro, Fundeiro e Guerreiro')
+# goblins ilustrativos no subsolo (Lanceiro, Fundeiro, Guerreiro; sem Arqueiro)
 def _gob_sub(x, y, tipo):
     pl = 'mon_goblins_teia'
     if tipo == 'L':
@@ -170,41 +187,50 @@ def _gob_sub(x, y, tipo):
     else:
         S(circ(x, y, 0.8, 6), 0, 1.55, '#35602f', 'sub-paredes', pl, a=AF); S(circ(x, y, 0.48, 6), 1.55, 2.1, '#44743a', 'sub-paredes', pl, a=AF)
 _cnt = 0
-for i, a in enumerate(_angs):
-    for j, R in enumerate(TEIA_ANEIS):
-        am = a + math.pi / TEIA_RAIOS
-        x, y = _fx + math.cos(am) * R, _fy + math.sin(am) * R
-        _gob_sub(x, y, ['L', 'F', 'G'][(i + j) % 3]); _cnt += 1
-    rm = (TEIA_ANEIS[i % 2] + TEIA_ANEIS[i % 2 + 1]) / 2
-    _gob_sub(_fx + math.cos(a) * rm + 1.5, _fy + math.sin(a) * rm, ['F', 'L', 'G', 'L'][i % 4]); _cnt += 1
+_tipos = ['L', 'F', 'G']
+for k in range(5):
+    # pontas (menos a da descida)
+    if k != 3:
+        x, y = _V[k]; _gob_sub(x + 3.0, y, _tipos[k % 3]); _cnt += 1
+    # anel externo: meio de cada arco entre pontas
+    am = math.radians(90 + 72 * k + 36)
+    _gob_sub(_fx + math.cos(am) * PENTA_R, _fy + math.sin(am) * PENTA_R, _tipos[(k + 1) % 3]); _cnt += 1
+    # cordas da estrela: pontos a 1/4 e 3/4 de cada corda
+    (x0, y0), (x1, y1) = _cordas[k]
+    for t in (0.22, 0.78):
+        _gob_sub(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, _tipos[(k + 2) % 3]); _cnt += 1
+    # pentágono interno: meio de cada lado
+    (xa, ya), (xb, yb) = _PI[k], _PI[(k + 1) % 5]
+    _gob_sub((xa + xb) / 2, (ya + yb) / 2, _tipos[k % 3]); _cnt += 1
 for a in (0.6, 2.6, 4.2):
     _gob_sub(_fx + math.cos(a) * 19, _fy + math.sin(a) * 19, 'G'); _cnt += 1
 
 print('forte de madeira: centro', FORTE_C, 'raio', FORTE_R, 'portoes', (round(_gw[0]), round(_gw[1])), (round(_ge[0]), round(_ge[1])),
       'ligacoes', (round(_pw[0]), round(_pw[1])), (round(_pe[0]), round(_pe[1])), 'arvores removidas', _rem,
-      'descida -2', (round(DESC2[0]), round(DESC2[1])), 'goblins teia', _cnt, 'trilha oeste?', _oeste_tr.centroid.x < _fx)
+      'pentagrama: pontas', [(round(x), round(y)) for x, y in _V], 'vertices internos', len(_PI),
+      'descida -2', (round(DESC2[0]), round(DESC2[1])), 'goblins pentagrama', _cnt, 'trilha oeste?', _oeste_tr.centroid.x < _fx)
 
 places['forte_madeira_goblins'] = {
     'nome': 'Forte de Madeira dos Goblins (superfície)', 'status': 'Parcial / com ressalva',
     'onde': f'Coração da Floresta do leste, entre as duas trilhas secundárias que descem para as aldeias do sul (centro em {round(_fx)}, {round(_fy)}).',
-    'oque': 'Aprovado em 21/12/2026: grande forte circular de muro de madeira (paliçada alta de troncos reforçados), com 2 portões de madeira (oeste e leste) ligados às trilhas dos dois lados. Dentro ficam espalhados Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro (sem Goblin Arqueiro). No meio há um buraco grande que dá para o subsolo −1 (túneis em teia de aranha).',
+    'oque': 'Aprovado em 21/12/2026: grande forte circular de muro de madeira (paliçada alta de troncos reforçados), com 2 portões de madeira (oeste e leste) ligados às trilhas dos dois lados. Dentro ficam espalhados Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro (sem Goblin Arqueiro). No meio há um buraco grande que dá para o subsolo −1 (túneis em estilo pentagrama).',
     'notas': 'Local marcado pelo Vinicyus com um círculo marrom no mapa 3D. “o globin arqueiro” não fica aqui (“espalhado esses goblins ai... menos o arqueiro”). Posição exata, medidas, ligações e visual: Proposta minha. Quantidades de goblins: A definir.',
     'mapa': 'Visual Proposta: paliçada circular de troncos com pontas, cintas de reforço, 2 portões com torres-poste e tochas, pátio de terra batida com fogueiras e buraco central escuro com borda de madeira e escada.',
 }
 places['tuneis_teia_goblins'] = {
-    'nome': 'Túneis em Teia de Aranha (subsolo −1, sob o forte de madeira)', 'status': 'Parcial / com ressalva',
+    'nome': 'Túneis em Pentagrama (subsolo −1, sob o forte de madeira)', 'status': 'Parcial / com ressalva',
     'onde': f'Andar −1 do subsolo, sob o Forte de Madeira dos Goblins (centro em {round(_fx)}, {round(_fy)}), descendo pelo buraco central do forte.',
-    'oque': 'Aprovado em 21/12/2026: no subsolo, rede de túneis no estilo teia de aranha. Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro espalhados (sem Goblin Arqueiro). Há 1 descida para o −2, que será elaborada depois.',
-    'notas': 'Traçado (sala central + 8 corredores radiais + 3 anéis), posição da descida para o −2 e visual: Proposta minha. O −2 ainda não foi elaborado.',
-    'mapa': 'Vista no andar −1: sala central sob o buraco com escada de volta à superfície, 8 raios e 3 anéis formando a teia; descida para o −2 na ponta sudeste.',
+    'oque': 'Aprovado em 21/12/2026: no subsolo −1, túneis em estilo pentagrama (anel externo + estrela de 5 pontas inscrita, cujas cordas formam o pentágono interno), porque os goblins estavam mexendo com magia ali (antes: teia de aranha). Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro espalhados (sem Goblin Arqueiro). Há 1 descida para o −2, numa das 5 pontas, onde futuramente haverá um Goblin Mago (ainda não criado; a elaborar depois).',
+    'notas': 'Traçado (sala central sob o buraco ligada ao pentágono interno, anel externo e estrela de 5 pontas), medidas, posição da descida para o −2 (ponta sudeste) e visual: Proposta minha. O −2 e o Goblin Mago ainda não foram elaborados.',
+    'mapa': 'Vista no andar −1: sala central sob o buraco com escada de volta à superfície, ligada ao pentágono interno; anel externo e estrela de 5 pontas formando o pentagrama; descida para o −2 (futuro Goblin Mago — ainda não elaborado) na ponta sudeste.',
 }
 places['teia_subida_forte'] = {
-    'nome': 'Escada ↑ dos túneis em teia para o forte (superfície)', 'status': 'Parcial / com ressalva',
-    'onde': 'Sala central dos túneis em teia de aranha (andar −1), sob o buraco central do forte.',
+    'nome': 'Escada ↑ dos túneis em pentagrama para o forte (superfície)', 'status': 'Parcial / com ressalva',
+    'onde': 'Sala central dos túneis em pentagrama (andar −1), sob o buraco central do forte.',
     'oque': 'Sobe pelo buraco central do Forte de Madeira dos Goblins até a superfície.', 'notas': 'Visual: Proposta.', 'mapa': 'Escada rústica na sala central.',
 }
 places['teia_descida_m2'] = {
-    'nome': 'Descida ↓ para o −2 (túneis em teia de aranha)', 'status': 'Parcial / com ressalva',
-    'onde': f'Ponta sudeste da rede de túneis em teia de aranha (andar −1), em ({round(DESC2[0])}, {round(DESC2[1])}).',
-    'oque': 'Aprovado em 21/12/2026: há mais uma descida (para o −2); “terá mais uma decisão e depois elaboramos ela como será”.', 'notas': 'O −2 ainda não foi elaborado. Posição: Proposta.', 'mapa': 'Poço escuro com degraus numa câmara na ponta sudeste da teia.',
+    'nome': 'Descida ↓ para o −2 (túneis em estilo pentagrama)', 'status': 'Parcial / com ressalva',
+    'onde': f'Ponta sudeste dos túneis em pentagrama (andar −1), em ({round(DESC2[0])}, {round(DESC2[1])}).',
+    'oque': 'Aprovado em 21/12/2026: há mais uma descida (para o −2); “terá mais uma decisão e depois elaboramos ela como será”. Aprovado em 21/12/2026: no −2 haverá futuramente um Goblin Mago (ainda não criado).', 'notas': 'Descida para o −2 (futuro Goblin Mago — ainda não elaborado). Posição: Proposta.', 'mapa': 'Poço escuro com degraus numa câmara na ponta sudeste do pentagrama.',
 }
