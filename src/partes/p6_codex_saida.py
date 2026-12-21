@@ -497,6 +497,11 @@ for _sec in CODEX.values():
     for _e in _sec['itens']:
         if '(invasão)' in _e['nome'] or _e['nome'] == 'Lasca de Ferro' or _e['nome'].startswith('Guarda da cidade'):
             _e['alvo'] = 'portao_sul'
+# 21/12/2026 — carnes dos monstros da Floresta do leste: apontam para a floresta, como os outros loots dela.
+for _sec in CODEX.values():
+    for _e in _sec['itens']:
+        if _e['nome'] in ('Naco Robusto', 'Filé Escuro'):
+            _e['alvo'] = 'floresta'
 # marcadores de missão
 MIS_MK = {}
 for m in missoes:
