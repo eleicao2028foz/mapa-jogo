@@ -145,8 +145,9 @@ def serra_level(x, y):
 # Mas o personagem poderá andar por ela, entre as arvores. Essa floresta deve ser bem grande, se extender muito para a
 # direita e para baixo.”). Área: a leste da muralha leste, da costa (perto do farol) para a direita e para baixo.
 # Contorno exato, densidade e nome: PROPOSTA. As árvores ficam desenhadas em p4g_floresta.py.
-FLORESTA = Polygon([(1200, 512), (1900, 514), (2650, 512), (2720, 260), (2700, -300), (2640, -800), (2470, -1090),
-                    (2020, -1170), (1620, -1100), (1390, -920), (1270, -660), (1212, -420), (1200, -240)])
+# 21/12/2026 — estendida até a margem do rio (a leste e ao sul); o recorte exato pela margem do rio é feito em p4g_floresta.py.
+FLORESTA = Polygon([(1200, 512), (1900, 514), (2880, 512), (2940, 260), (2940, -300), (2900, -800), (2740, -1160),
+                    (2500, -1320), (2050, -1380), (1860, -1420), (1660, -1360), (1390, -980), (1270, -660), (1212, -420), (1200, -240)])
 FLORESTA_P = prep(FLORESTA)
 # --- árvores ---
 blocked = [(mx0-4, my0-4, mx1+4, my1+10), (bx0-12, by0-20, bx1+12, by1+12), (216, 10, 498, 108),  # Torre de Hermes (quarteirão atrás do mercado)

@@ -133,6 +133,8 @@ labels = [
  ('Fora da cidade', 620, -760, 'fora', 'def', 'a definir'),
  ('Floresta do leste (nome proposta)', 1700, 120, 'floresta', 'prop', 'bem grande · anda-se entre as árvores'),
  ('Floresta do leste', 1950, -650, 'floresta', 'prop', 'se estende para a direita e para baixo'),
+ ('Aldeia de Goblins (Oeste)', 2060, -950, 'aldeia_goblins_oeste', 'ok', 'ocas · plataformas nas árvores · caça'),
+ ('Aldeia de Goblins (Leste)', 2450, -670, 'aldeia_goblins_leste', 'ok', 'ocas · plataformas nas árvores · caça'),
  ('Centro de Guerreiros', CG_CX, CGY1+6, 'centro_guerreiros', 'ok', 'quarteirões aprovados · forma ilustrativa'),
  ('Templo', 104, 235, 'templo_comum', 'ok', 'nascimento e renascimento dos jogadores · visual proposta'),
  ('Templo de Apolo', 181, -20, 'templo_apolo', 'aprovado', 'missão do nível 8 · Ignipes'),
@@ -205,6 +207,9 @@ tgt('biblioteca', 386, 372, 17.4); tgt('torre', 357, 58, 16.7, pitch=62); tgt('b
 tgt('templo_comum', 104, 235, 17.0, pitch=55, bearing=60); tgt('templo_apolo', 181, -70, 16.9, pitch=58, bearing=15); tgt('centro_treinamento', 104, 66, 17.6, pitch=55, bearing=20); tgt('expansao_sul', 536, -70, 15.6, pitch=52, bearing=20); tgt('templo_hera', 1038.5, 70, 16.9, pitch=56, bearing=28); tgt('entrada_templo_hera', 1038.5, 14, 17.8, pitch=55, bearing=10); tgt('casas_jogadores', 1038.5, -70, 16.9, pitch=54, bearing=28); tgt('expansao_casas_sul', 1038.5, -172, 16.85, pitch=52, bearing=20); tgt('casas_avenida_sul', 432.5, -70, 17.15, pitch=54, bearing=20); tgt('casas_extensao_oeste', 742, -70, 16.7, pitch=52, bearing=22); tgt('estabulos', 742, -170, 16.7, pitch=52, bearing=22); tgt('templo_zeus', 250, -250, 16.4, pitch=54, bearing=70); tgt('entrada_templo_zeus', 470, -250, 17.4, pitch=55, bearing=90); tgt('templo_artemis', 849, 128, 17.75, pitch=58, bearing=140); tgt('ala_fada', 849, 190, 17.9, pitch=58, bearing=180); tgt('ala_duende', 890, 128, 17.9, pitch=58, bearing=90); tgt('ala_coruja', 849, 64, 17.9, pitch=58, bearing=0); tgt('ala_salamandra', 808, 128, 17.9, pitch=58, bearing=-90); tgt('barreiro', brx, bry, 18.0, pitch=58); tgt('muro_norte_praia', 520, 478, 16.15, pitch=50, bearing=15); tgt('portao_pier_norte', (PX0+PX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('portao_porto_norte', (NX0+NX1)/2, YN_MURO, 18.0, pitch=52, bearing=0); tgt('blocos_pedra', 186, 478, 18.0, pitch=58); tgt('muro_encosta_montanha', 202, 490, 18.0, pitch=52, bearing=250); tgt('fenda_muro_montanha', 208, 457, 19.0, pitch=50, bearing=260); tgt('caminho_rochedo_montanha', 170, 455, 18.4, pitch=58, bearing=30); tgt('patio_mineiros', 120, 398, 17.4, pitch=50, bearing=40); tgt('Kápelos', 485.5, 185, 18.4, pitch=48, bearing=30); tgt('Ákis', 485.5, 163, 18.4, pitch=48, bearing=30); tgt('porto', 452, 520, 17.8); tgt('guarita', XE, YS_MURO, 17.8, pitch=62, bearing=-40); tgt('muros', 0, 200, 17.4); tgt('montanha', -250, 220, 15.4, pitch=60); tgt('praia', 330, 500, 17.2)
 tgt('guarita_desabada', -6, 440, 19.05, pitch=58, bearing=55)
 tgt('floresta', 1750, 0, 15.0, pitch=58, bearing=-10)
+tgt('aldeia_goblins_oeste', 2060, -950, 17.5, pitch=58, bearing=-20)
+tgt('aldeia_goblins_leste', 2450, -670, 17.5, pitch=58, bearing=-20)
+tgt('aldeias_goblins', 2255, -810, 16.0, pitch=55, bearing=-15)
 tgt('torre_invertida', XE, YN_MURO_E, 18.7, a=-4, pitch=50, bearing=-10)
 tgt('bau_torre_invertida', XE, YN_MURO_E, 18.9, a=-6, pitch=50, bearing=-10)
 tgt('caminho_kyras', -108, 380, 17.3, a=-5, pitch=50, bearing=30)
@@ -502,6 +507,12 @@ for _sec in CODEX.values():
     for _e in _sec['itens']:
         if _e['nome'] in ('Naco Robusto', 'Filé Escuro'):
             _e['alvo'] = 'floresta'
+# 21/12/2026 — duas aldeias de goblins na Floresta do leste + Goblin Guerreiro.
+places['aldeias_goblins'] = L('Duas Aldeias de Goblins (Floresta do leste)')
+for _sec in CODEX.values():
+    for _e in _sec['itens']:
+        if _e['nome'] == 'Goblin Guerreiro':
+            _e['alvo'] = 'aldeia_goblins_oeste'
 # marcadores de missão
 MIS_MK = {}
 for m in missoes:
