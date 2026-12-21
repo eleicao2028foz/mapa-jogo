@@ -2,7 +2,7 @@
 # desenhado por ele entre as duas trilhas secundárias que descem para as aldeias do sul), com 2 portões (oeste e leste)
 # ligados às trilhas, Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro espalhados (sem Goblin Arqueiro) e um buraco grande
 # no centro que desce ao subsolo −1: rede de túneis no subsolo −1 (desde 21/12/2026 em estilo PENTAGRAMA, porque os goblins mexiam com magia ali; antes teia de aranha),
-# com os mesmos goblins e 1 descida para o −2 (futuro Goblin Mago — ainda não elaborado). Posição exata, medidas, traçado e visual: Proposta minha.
+# com os mesmos goblins e 1 descida para a Caverna do Portão do Submundo (−2), com Goblin Mago e Goblin Zumbi. Posição exata, medidas, traçado e visual: Proposta minha.
 import math as _mft
 from shapely.geometry import Point as _PTF, LineString as _LSF
 from shapely.ops import unary_union as _uuf
@@ -146,7 +146,7 @@ for k in range(5):
 # sala central conectada ao pentágono interno: corredores curtos do centro até os 5 vértices internos
 for x, y in _PI:
     _partes.append(_LSF([(_fx, _fy), (x, y)]).buffer(3.6, cap_style=1))
-# descida para o −2: câmara na ponta sudeste do pentagrama (futuro Goblin Mago — ainda não elaborado)
+# descida para o −2: câmara na ponta sudeste do pentagrama (desce para a Caverna do Portão do Submundo, −2)
 DESC2 = _V[3]
 _partes.append(_PTF(*DESC2).buffer(11.0, 24))
 PENTA = _uuf(_partes).buffer(0)
@@ -173,7 +173,7 @@ SL('Escada ↑ para o forte de madeira (superfície)', _fx, _fy + 4, 'teia_subid
 FG(_PTF(*DESC2).buffer(5.0, 16), 'sub-poco', 'teia_descida_m2', a=AF)
 for i in range(5):
     SG(_LSF([(DESC2[0] - 3.5, DESC2[1] - 4 + i * 1.8), (DESC2[0] + 3.5, DESC2[1] - 4 + i * 1.8)]).buffer(0.7, cap_style=2), 0, max(0.2, 2.2 - i * 0.42), '#7f7669', 'sub-escadas', 'teia_descida_m2', a=AF)
-SL('Descida ↓ para o −2 (futuro Goblin Mago — ainda não elaborado)', DESC2[0], DESC2[1] - 12, 'teia_descida_m2', AF, 'ponta sudeste do pentagrama')
+SL('Descida ↓ para a Caverna do Portão do Submundo (−2)', DESC2[0], DESC2[1] - 12, 'teia_descida_m2', AF, 'ponta sudeste do pentagrama')
 SL('Túneis em Pentagrama (subsolo −1)', _fx, _fy - SALA_R - 6, 'tuneis_teia_goblins', AF, 'sob o forte de madeira · goblins mexendo com magia · Goblin Lanceiro, Fundeiro e Guerreiro')
 # goblins ilustrativos no subsolo (Lanceiro, Fundeiro, Guerreiro; sem Arqueiro)
 def _gob_sub(x, y, tipo):
@@ -220,9 +220,9 @@ places['forte_madeira_goblins'] = {
 places['tuneis_teia_goblins'] = {
     'nome': 'Túneis em Pentagrama (subsolo −1, sob o forte de madeira)', 'status': 'Parcial / com ressalva',
     'onde': f'Andar −1 do subsolo, sob o Forte de Madeira dos Goblins (centro em {round(_fx)}, {round(_fy)}), descendo pelo buraco central do forte.',
-    'oque': 'Aprovado em 21/12/2026: no subsolo −1, túneis em estilo pentagrama (anel externo + estrela de 5 pontas inscrita, cujas cordas formam o pentágono interno), porque os goblins estavam mexendo com magia ali (antes: teia de aranha). Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro espalhados (sem Goblin Arqueiro). Há 1 descida para o −2, numa das 5 pontas, onde futuramente haverá um Goblin Mago (ainda não criado; a elaborar depois).',
-    'notas': 'Traçado (sala central sob o buraco ligada ao pentágono interno, anel externo e estrela de 5 pontas), medidas, posição da descida para o −2 (ponta sudeste) e visual: Proposta minha. O −2 e o Goblin Mago ainda não foram elaborados.',
-    'mapa': 'Vista no andar −1: sala central sob o buraco com escada de volta à superfície, ligada ao pentágono interno; anel externo e estrela de 5 pontas formando o pentagrama; descida para o −2 (futuro Goblin Mago — ainda não elaborado) na ponta sudeste.',
+    'oque': 'Aprovado em 21/12/2026: no subsolo −1, túneis em estilo pentagrama (anel externo + estrela de 5 pontas inscrita, cujas cordas formam o pentágono interno), porque os goblins estavam mexendo com magia ali (antes: teia de aranha). Goblin Lanceiro, Goblin Fundeiro e Goblin Guerreiro espalhados (sem Goblin Arqueiro). Há 1 descida para o −2, na ponta sudeste, que leva à Caverna do Portão do Submundo (subsolo −2), aprovada em 21/12/2026, com Goblins Magos e vários Goblins Zumbis.',
+    'notas': 'Traçado (sala central sob o buraco ligada ao pentágono interno, anel externo e estrela de 5 pontas), medidas, posição da descida para o −2 (ponta sudeste) e visual: Proposta minha. Desde 21/12/2026 o −2 já foi elaborado (Caverna do Portão do Submundo).',
+    'mapa': 'Vista no andar −1: sala central sob o buraco com escada de volta à superfície, ligada ao pentágono interno; anel externo e estrela de 5 pontas formando o pentagrama; descida para a Caverna do Portão do Submundo (−2) na ponta sudeste.',
 }
 places['teia_subida_forte'] = {
     'nome': 'Escada ↑ dos túneis em pentagrama para o forte (superfície)', 'status': 'Parcial / com ressalva',
@@ -230,7 +230,209 @@ places['teia_subida_forte'] = {
     'oque': 'Sobe pelo buraco central do Forte de Madeira dos Goblins até a superfície.', 'notas': 'Visual: Proposta.', 'mapa': 'Escada rústica na sala central.',
 }
 places['teia_descida_m2'] = {
-    'nome': 'Descida ↓ para o −2 (túneis em estilo pentagrama)', 'status': 'Parcial / com ressalva',
+    'nome': 'Descida ↓ para a Caverna do Portão do Submundo (−2) (túneis em estilo pentagrama)', 'status': 'Parcial / com ressalva',
     'onde': f'Ponta sudeste dos túneis em pentagrama (andar −1), em ({round(DESC2[0])}, {round(DESC2[1])}).',
-    'oque': 'Aprovado em 21/12/2026: há mais uma descida (para o −2); “terá mais uma decisão e depois elaboramos ela como será”. Aprovado em 21/12/2026: no −2 haverá futuramente um Goblin Mago (ainda não criado).', 'notas': 'Descida para o −2 (futuro Goblin Mago — ainda não elaborado). Posição: Proposta.', 'mapa': 'Poço escuro com degraus numa câmara na ponta sudeste do pentagrama.',
+    'oque': 'Aprovado em 21/12/2026: há mais uma descida (para o −2). Desde 21/12/2026 o −2 é a Caverna do Portão do Submundo, com Goblins Magos e vários Goblins Zumbis.', 'notas': 'Desce para a Caverna do Portão do Submundo (−2). Posição: Proposta.', 'mapa': 'Poço escuro com degraus numa câmara na ponta sudeste do pentagrama.',
+}
+
+# ================= SUBSOLO −2: Caverna do Portão do Submundo =================
+# 21/12/2026 — aprovado pelo Vinicyus: no −2, abaixo do pentagrama, “um local, bem sinistro, como se eles tivessem aberto
+# um portão para o submundo”, “no estilo caverna com um rio estranho”, “como se tivessem almas ali”; “esse rio vai ser
+# razo, então o jogador vai andar em cima dele”. Monstros: Goblins Magos e vários Goblins Zumbis (ressuscitados).
+# Forma, dimensões, posição, traçado do rio e visual: Proposta minha.
+from shapely.geometry import Polygon as _PG2
+AF2 = -2
+_ex, _ey = DESC2                      # escada ↑ alinhada com a descida do −1 (ponta sudeste do pentagrama)
+_ux, _uy = _ex - _fx, _ey - _fy
+_ul = math.hypot(_ux, _uy); _ux, _uy = _ux / _ul, _uy / _ul      # eixo da entrada para o fundo (para fora do pentagrama)
+_vx, _vy = -_uy, _ux                                            # eixo transversal
+def _P2(s, t=0.0):
+    return (_ex + _ux * s + _vx * t, _ey + _uy * s + _vy * t)
+_rnd2 = random.Random(2122)
+_perfil = [(-16, 0), (-12, 20), (0, 30), (18, 40), (40, 50), (70, 58), (100, 60), (130, 56), (155, 48), (172, 34), (184, 14), (187, 0)]
+_cont = []
+for s_, w_ in _perfil:
+    _cont.append((s_, w_))
+for s_, w_ in reversed(_perfil[1:-1]):
+    _cont.append((s_, -w_))
+_pts_cav = []
+for i, (s_, t_) in enumerate(_cont):
+    j_s = 0 if i in (0, len(_perfil) - 1) else _rnd2.uniform(-3.0, 3.0)
+    j_t = 0 if t_ == 0 else (1 if t_ > 0 else -1) * _rnd2.uniform(-4.0, 4.5)
+    _pts_cav.append(_P2(s_ + j_s, t_ + j_t))
+CAVERNA2 = _PG2(_pts_cav).buffer(3.0, join_style=1).buffer(-3.0, join_style=1)
+_paredes2 = CAVERNA2.buffer(6.0, join_style=1).difference(CAVERNA2)
+FG(CAVERNA2, 'sub-piso3', 'caverna_portao_submundo', a=AF2)
+# chão de pedra escura levemente mais claro no miolo (variação)
+FG(CAVERNA2.buffer(-7.0), 'sub-zona', 'caverna_portao_submundo', color='#3a3040', a=AF2)
+SG(_paredes2, 0, 9.0, '#2b2430', 'sub-paredes', 'caverna_portao_submundo', a=AF2)
+SG(_paredes2.buffer(-1.6).intersection(_paredes2), 9.0, 10.2, '#1e1a24', 'sub-paredes', 'caverna_portao_submundo', a=AF2)
+
+# --- rio raso de almas, atravessando a caverna de ponta a ponta (sem ponte; caminhável) ---
+_rs = 78.0           # posição do rio ao longo do eixo
+_rio_linha = _LSF([_P2(_rs - 10 + 20 * i / 24, -80 + 160 * i / 24 + 5.0 * math.sin(i / 24 * math.pi * 2)) for i in range(25)])
+RIO2 = _rio_linha.buffer(15.0, cap_style=2).intersection(CAVERNA2.buffer(5.5))
+FG(RIO2, 'sub-zona', 'rio_almas', color='#2fd6c4', a=AF2)
+RIO2_IN = _rio_linha.buffer(10.5, cap_style=2).intersection(CAVERNA2)
+FG(RIO2_IN, 'sub-zona', 'rio_almas', color='#1f8f9c', a=AF2)
+# almas: vultos luminosos vagando na água rasa
+_almas = []
+for i in range(26):
+    t_ = -62 + 124 * (i + 0.5) / 26 + _rnd2.uniform(-2, 2)
+    s_ = _rs - 10 + 20 * ((t_ + 80) / 160) + 5.0 * math.sin(((t_ + 80) / 160) * math.pi * 2) + _rnd2.uniform(-7, 7)
+    x_, y_ = _P2(s_, t_)
+    if not RIO2_IN.contains(_PTF(x_, y_)):
+        continue
+    _almas.append((x_, y_))
+    S(circ(x_, y_, 1.5, 8), 0.05, 0.35, '#b8fff2', 'sub-paredes', 'rio_almas', a=AF2)
+    S(circ(x_, y_, 0.8, 7), 0.35, 2.2 + _rnd2.uniform(0, 1.2), '#d8fff8' if i % 2 else '#a6f5ea', 'sub-paredes', 'rio_almas', a=AF2)
+    S(circ(x_, y_, 0.45, 6), 2.2, 3.0, '#f2fffd', 'sub-paredes', 'rio_almas', a=AF2)
+
+# --- escada ↑ de volta aos Túneis em Pentagrama (−1), na entrada ---
+for i in range(6):
+    s0 = -9 + i * 2.0
+    a_, b_ = _P2(s0, -3.4), _P2(s0 + 1.4, 3.4)
+    SG(_PG2([_P2(s0, -3.4), _P2(s0 + 1.4, -3.4), _P2(s0 + 1.4, 3.4), _P2(s0, 3.4)]), 0, 0.35 * (i + 1), '#8f8677' if i % 2 == 0 else '#7f7669', 'sub-escadas', 'caverna_subida_m1', a=AF2)
+
+# --- estalagmites / pilares quebrados espalhados ---
+_deco = 0
+for i in range(40):
+    s_ = _rnd2.uniform(-8, 176); t_ = _rnd2.uniform(-56, 56)
+    x_, y_ = _P2(s_, t_)
+    if not CAVERNA2.buffer(-3.0).contains(_PTF(x_, y_)) or RIO2.buffer(2.5).contains(_PTF(x_, y_)):
+        continue
+    if s_ > 140 and abs(t_) < 26:
+        continue
+    if math.hypot(x_ - _ex, y_ - _ey) < 12:
+        continue
+    rr = _rnd2.uniform(1.3, 2.6)
+    if i % 3 == 0:   # pilar quebrado
+        h_ = _rnd2.uniform(3.0, 6.0)
+        S(circ(x_, y_, rr, 6, _rnd2.uniform(0, 1)), 0, h_, '#3a3140', 'sub-paredes', 'caverna_portao_submundo', a=AF2)
+        S(circ(x_ + 0.3, y_, rr * 0.8, 5, _rnd2.uniform(0, 1)), h_, h_ + 0.6, '#2a2330', 'sub-paredes', 'caverna_portao_submundo', a=AF2)
+    else:            # estalagmite
+        h_ = _rnd2.uniform(2.5, 5.5)
+        S(circ(x_, y_, rr, 7), 0, h_ * 0.55, '#342c3a', 'sub-paredes', 'caverna_portao_submundo', a=AF2)
+        S(circ(x_, y_, rr * 0.55, 6), h_ * 0.55, h_, '#2a2330', 'sub-paredes', 'caverna_portao_submundo', a=AF2)
+    _deco += 1
+
+# --- Portão do Submundo no fundo da caverna ---
+_gs = 172.0
+_gcx, _gcy = _P2(_gs)
+_gw2 = 17.0     # meia largura do vão (ao longo de t)
+_gd = 5.0       # profundidade
+def _Q(s0, s1, t0, t1):
+    return _PG2([_P2(s0, t0), _P2(s1, t0), _P2(s1, t1), _P2(s0, t1)])
+# núcleo/fenda abissal
+SG(_Q(_gs - 1.0, _gs + 2.5, -_gw2, _gw2), 0, 24.0, '#5a0f2e', 'sub-paredes', 'portao_submundo', a=AF2)
+SG(_Q(_gs - 1.2, _gs + 0.2, -_gw2 + 4, _gw2 - 4), 0.5, 22.0, '#8e1a4a', 'sub-paredes', 'portao_submundo', a=AF2)
+SG(_Q(_gs - 1.3, _gs - 0.4, -3.0, 3.0), 1.0, 20.0, '#c23a6e', 'sub-paredes', 'portao_submundo', a=AF2)
+# pilares do arco monumental de pedra negra
+for side in (-1, 1):
+    SG(_Q(_gs - _gd, _gs + _gd, side * _gw2 - 4.0, side * _gw2 + 4.0), 0, 26.0, '#15121a', 'sub-paredes', 'portao_submundo', a=AF2)
+    SG(_Q(_gs - _gd - 1.2, _gs + _gd + 1.2, side * _gw2 - 5.0, side * _gw2 + 5.0), 0, 2.0, '#221c28', 'sub-paredes', 'portao_submundo', a=AF2)
+    SG(_Q(_gs - _gd - 0.8, _gs + _gd + 0.8, side * _gw2 - 4.8, side * _gw2 + 4.8), 26.0, 28.0, '#221c28', 'sub-paredes', 'portao_submundo', a=AF2)
+# arquitrave / topo do arco
+SG(_Q(_gs - _gd, _gs + _gd, -_gw2 - 5.0, _gw2 + 5.0), 24.0, 30.0, '#15121a', 'sub-paredes', 'portao_submundo', a=AF2)
+SG(_Q(_gs - _gd + 1.0, _gs + _gd - 1.0, -_gw2 + 2, _gw2 - 2), 30.0, 32.0, '#2a1a30', 'sub-paredes', 'portao_submundo', a=AF2)
+# runas brilhantes nos pilares
+for side in (-1, 1):
+    for zz in (7.0, 13.0, 19.0):
+        SG(_Q(_gs - _gd - 0.25, _gs - _gd, side * _gw2 - 1.6, side * _gw2 + 1.6), zz, zz + 1.2, '#b03a78', 'sub-paredes', 'portao_submundo', a=AF2)
+# degraus rituais diante do portão
+for i in range(3):
+    s0 = _gs - _gd - 3.0 * (3 - i)
+    SG(_Q(s0, _gs - _gd, -_gw2 - 6 + i * 0.0, _gw2 + 6), 0, 0.45 * (3 - i), '#2a2430', 'sub-escadas', 'portao_submundo', a=AF2)
+# círculo / altar mágico diante do portão
+_circ_s = _gs - 30.0
+_ccx, _ccy = _P2(_circ_s)
+FG(_PTF(_ccx, _ccy).buffer(15.0, 48).difference(_PTF(_ccx, _ccy).buffer(13.2, 48)), 'sub-zona', 'portao_submundo', color='#a8326e', a=AF2)
+FG(_PTF(_ccx, _ccy).buffer(9.0, 40).difference(_PTF(_ccx, _ccy).buffer(8.0, 40)), 'sub-zona', 'portao_submundo', color='#7a2a8a', a=AF2)
+_pent = [_PTF(_ccx + math.cos(math.radians(90 + 72 * k)) * 12.8, _ccy + math.sin(math.radians(90 + 72 * k)) * 12.8) for k in range(5)]
+for k in range(5):
+    FG(_LSF([_pent[k], _pent[(k + 2) % 5]]).buffer(0.45, cap_style=2), 'sub-zona', 'portao_submundo', color='#a8326e', a=AF2)
+SG(_PTF(_ccx, _ccy).buffer(3.2, 8), 0, 1.6, '#1c1822', 'sub-paredes', 'portao_submundo', a=AF2)   # altar
+S(circ(_ccx, _ccy, 1.2, 8), 1.6, 2.4, '#b03a78', 'sub-paredes', 'portao_submundo', a=AF2)
+for k in range(6):   # velas/braseiros rituais em volta do círculo
+    a_ = math.radians(30 + 60 * k)
+    bx, by = _ccx + math.cos(a_) * 18.0, _ccy + math.sin(a_) * 18.0
+    if CAVERNA2.contains(_PTF(bx, by)):
+        S(circ(bx, by, 0.9, 6), 0, 1.4, '#1c1822', 'sub-paredes', 'portao_submundo', a=AF2)
+        S(circ(bx, by, 0.55, 6), 1.4, 2.6, '#9a3ad0', 'sub-paredes', 'portao_submundo', a=AF2)
+
+# --- monstros ilustrativos ---
+def _zumbi(x, y):
+    pl = 'mon_Goblin Zumbi'
+    S(circ(x, y, 0.55, 6), 0, 1.0, '#5c6b52', 'sub-paredes', pl, a=AF2)
+    S(circ(x + 0.25, y, 0.34, 6), 1.0, 1.45, '#7d8a6a', 'sub-paredes', pl, a=AF2)
+    for sd in (-1, 1):   # braços estendidos (agarrão)
+        S(circ(x + 0.55, y + sd * 0.45, 0.16, 5), 0.75, 0.95, '#6b7a5c', 'sub-paredes', pl, a=AF2)
+def _mago(x, y):
+    pl = 'mon_Goblin Mago'
+    S(circ(x, y, 0.7, 6), 0, 0.5, '#3a2258', 'sub-paredes', pl, a=AF2)
+    S(circ(x, y, 0.5, 6), 0.5, 1.25, '#4b2d70', 'sub-paredes', pl, a=AF2)
+    S(circ(x, y, 0.32, 6), 1.25, 1.7, '#4f7d45', 'sub-paredes', pl, a=AF2)
+    S(circ(x, y, 0.42, 3, 0.5), 1.7, 2.3, '#3a2258', 'sub-paredes', pl, a=AF2)
+    S(circ(x + 0.6, y - 0.2, 0.1, 5), 0.2, 1.9, '#5a4630', 'sub-paredes', pl, a=AF2)   # varinha/cajado
+    S(circ(x + 0.6, y - 0.2, 0.22, 6), 1.9, 2.25, '#b36bff', 'sub-paredes', pl, a=AF2)
+_zpos = []
+# perto da entrada
+for s_, t_ in ((6, -14), (10, 15), (22, -24), (26, 22), (34, -4), (40, 8)):
+    _zpos.append((s_, t_))
+# atravessando o rio raso
+for t_ in (-40, -22, -6, 12, 30, 44):
+    _zpos.append((_rs - 10 + 20 * ((t_ + 80) / 160) + _rnd2.uniform(-4, 4), t_))
+for t_ in (-32, 4, 36):
+    _zpos.append((_rs + 8, t_))
+# margem oposta, antes do círculo
+for s_, t_ in ((112, -30), (116, 28), (124, -8), (128, 12), (108, 44), (106, -46)):
+    _zpos.append((s_, t_))
+_nz = 0
+for s_, t_ in _zpos:
+    x_, y_ = _P2(s_, t_)
+    if CAVERNA2.contains(_PTF(x_, y_)):
+        _zumbi(x_, y_); _nz += 1
+_mpos = [(_circ_s - 12, -20), (_circ_s - 12, 20), (_circ_s + 8, -24), (_circ_s + 6, 24)]
+_nm = 0
+for s_, t_ in _mpos:
+    x_, y_ = _P2(s_, t_)
+    if CAVERNA2.contains(_PTF(x_, y_)):
+        _mago(x_, y_); _nm += 1
+
+# --- rótulos (fora do centro, sem cobrir o portão nem o rio) ---
+_lx, _ly = _P2(-4, -30)
+SL('Escada ↑ para os Túneis em Pentagrama (−1)', _ex - 6, _ey - 20, 'caverna_subida_m1', AF2, 'entrada da caverna · ponta sudeste do pentagrama')
+_lx, _ly = _P2(30, 62)
+SL('Caverna do Portão do Submundo (subsolo −2)', _lx, _ly + 6, 'caverna_portao_submundo', AF2, 'sob o pentagrama · Goblin Mago e Goblin Zumbi')
+_lx, _ly = _P2(_rs + 4, -74)
+_lx, _ly = _P2(_rs - 38, -66)
+SL('Rio raso de almas', _lx, _ly, 'rio_almas', AF2, 'raso e caminhável · sem ponte')
+_lx, _ly = _P2(_gs - 6, 52)
+SL('Portão do Submundo', _lx, _ly + 4, 'portao_submundo', AF2, 'aberto pelos goblins · círculo ritual')
+
+print('caverna -2: escada', (round(_ex), round(_ey)), 'eixo', (round(_ux, 3), round(_uy, 3)), 'area', round(CAVERNA2.area),
+      'rio area', round(RIO2.area), 'almas', len(_almas), 'decoracoes', _deco, 'zumbis', _nz, 'magos', _nm,
+      'portao', (round(_gcx), round(_gcy)), 'limites', [round(v) for v in CAVERNA2.bounds])
+
+places['caverna_portao_submundo'] = {
+    'nome': 'Caverna do Portão do Submundo (subsolo −2)', 'status': 'Parcial / com ressalva',
+    'onde': f'Andar −2 do subsolo, sob os Túneis em Pentagrama (−1) do Forte de Madeira dos Goblins, acessada pela descida da ponta sudeste do pentagrama ({round(_ex)}, {round(_ey)}).',
+    'oque': 'Aprovado em 21/12/2026: local bem sinistro, como se os goblins tivessem aberto um portão para o submundo; no estilo caverna, com um rio estranho, como se tivessem almas ali; o rio é raso, então o jogador anda em cima dele. Caverna de pedra escura cortada pelo rio raso de almas, que leva ao Portão do Submundo, com círculo ritual diante dele. Monstros: Goblins Magos e vários Goblins Zumbis. Na entrada, escada ↑ de volta aos Túneis em Pentagrama (−1).',
+    'notas': 'Forma orgânica da caverna, dimensões, posição, traçado do rio, visual do portão e quantidades de monstros: Proposta minha. Loot do Goblin Mago e do Goblin Zumbi: A definir.',
+    'mapa': 'Vista no andar −2: caverna irregular de pedra escura, escada ↑ na entrada, rio raso de almas (água espectral com vultos luminosos) atravessando a caverna sem ponte, e no fundo o Portão do Submundo de pedra negra com fenda abissal e círculo ritual; Goblins Zumbis espalhados e no rio, Goblins Magos junto ao círculo e ao portão.',
+}
+places['rio_almas'] = {
+    'nome': 'Rio raso de almas (Caverna do Portão do Submundo, −2)', 'status': 'Parcial / com ressalva',
+    'onde': 'Atravessa a Caverna do Portão do Submundo (subsolo −2) de ponta a ponta.',
+    'oque': 'Aprovado em 21/12/2026: rio estranho, como se tivessem almas ali; raso, então o jogador anda em cima dele (sem ponte).', 'notas': 'Traçado, largura e visual: Proposta.', 'mapa': 'Faixa de água espectral com vultos luminosos (almas).',
+}
+places['portao_submundo'] = {
+    'nome': 'Portão do Submundo (Caverna do Portão do Submundo, −2)', 'status': 'Parcial / com ressalva',
+    'onde': 'No fundo da Caverna do Portão do Submundo (subsolo −2), na margem oposta do rio raso de almas.',
+    'oque': 'Aprovado em 21/12/2026: como se os goblins tivessem aberto um portão para o submundo. Diante dele, círculo ritual.', 'notas': 'Visual e o que há além do portão: Proposta / A definir.', 'mapa': 'Arco monumental de pedra negra com fenda abissal, degraus e círculo ritual.',
+}
+places['caverna_subida_m1'] = {
+    'nome': 'Escada ↑ da Caverna do Portão do Submundo para os Túneis em Pentagrama (−1)', 'status': 'Parcial / com ressalva',
+    'onde': f'Entrada da Caverna do Portão do Submundo (andar −2), alinhada com a descida do −1 em ({round(_ex)}, {round(_ey)}).',
+    'oque': 'Sobe de volta à ponta sudeste dos Túneis em Pentagrama (andar −1).', 'notas': 'Visual: Proposta.', 'mapa': 'Escada de pedra na entrada da caverna.',
 }

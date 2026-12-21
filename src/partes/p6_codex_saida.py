@@ -219,6 +219,10 @@ tgt('ponte_grande_madeira', 2845, -120, 17.2, pitch=58, bearing=-80)
 tgt('torres_vigia', 2760, -420, 15.2, pitch=50, bearing=0)
 tgt('forte_madeira_goblins', 2010, -330, 16.4, pitch=55, bearing=-15)
 tgt('tuneis_teia_goblins', 2010, -330, 16.6, pitch=50, bearing=0, a=-1)
+tgt('caverna_portao_submundo', 2128, -492, 16.5, pitch=45, bearing=0, a=-2)  # 21/12/2026: Caverna do Portão do Submundo (−2)
+tgt('rio_almas', 2128, -492, 16.5, pitch=45, bearing=0, a=-2)
+tgt('portao_submundo', 2160, -540, 17.2, pitch=50, bearing=0, a=-2)
+tgt('caverna_subida_m1', 2078, -424, 17.6, pitch=50, bearing=0, a=-2)
 tgt('torre_invertida', XE, YN_MURO_E, 18.7, a=-4, pitch=50, bearing=-10)
 tgt('bau_torre_invertida', XE, YN_MURO_E, 18.9, a=-6, pitch=50, bearing=-10)
 tgt('caminho_kyras', -108, 380, 17.3, a=-5, pitch=50, bearing=30)
@@ -536,6 +540,12 @@ for _sec in CODEX.values():
             _e['alvo'] = 'aldeia_goblins_oeste'
         if _e['nome'] in ('Talismã Vital', 'Talismã Arcano'):
             _e['alvo'] = 'aldeia_goblins_oeste'  # 21/12/2026: vêm do Talismã Oco (Goblin Guerreiro)
+
+# 21/12/2026 — Caverna do Portão do Submundo (subsolo −2), Goblin Mago e Goblin Zumbi (aprovados pelo Vinicyus).
+for _sec in CODEX.values():
+    for _e in _sec['itens']:
+        if _e['nome'] in ('Goblin Mago', 'Goblin Zumbi'):
+            _e['alvo'] = 'caverna_portao_submundo'
 
 # marcadores de missão
 MIS_MK = {}
