@@ -99,3 +99,11 @@ body.sub .passo, body.sub .passagem[data-vista="sup"]{display:none}
 #torrebar button{border:1px solid #b7aa90;background:#fff;border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer}
 #torrebar button.on{background:#6e4a28;color:#fff;border-color:#6e4a28}
 body.sub.a7 .slbl[data-a="-7"],body.sub.a8 .slbl[data-a="-8"],body.sub.a9 .slbl[data-a="-9"],body.sub.a10 .slbl[data-a="-10"]{display:block}
+
+#torrebar2,#torrebar3{position:absolute;right:14px;z-index:6;background:rgba(252,249,241,.94);border-radius:10px;padding:6px 8px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;gap:4px;align-items:center;flex-wrap:wrap;max-width:460px}
+#torrebar2{top:112px}
+#torrebar3{top:156px}
+#torrebar2 b,#torrebar3 b{font-size:12px;margin-right:4px}
+#torrebar2 button,#torrebar3 button{border:1px solid #b7aa90;background:#fff;border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer}
+#torrebar2 button.on,#torrebar3 button.on{background:#6e4a28;color:#fff;border-color:#6e4a28}
+body.sub.a11 .slbl[data-a="-11"],body.sub.a12 .slbl[data-a="-12"],body.sub.a13 .slbl[data-a="-13"],body.sub.a14 .slbl[data-a="-14"],body.sub.a15 .slbl[data-a="-15"],body.sub.a16 .slbl[data-a="-16"],body.sub.a17 .slbl[data-a="-17"],body.sub.a18 .slbl[data-a="-18"]{display:block}

@@ -118,7 +118,7 @@ function setAndar(a){
     const f = JSON.parse(JSON.stringify(base)); f[f.length-1] = ['==',['get','a'],a];
     map.setFilter(id, f);
   });
-  document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5); document.body.classList.toggle('a6', a === -6); document.body.classList.toggle('a7', a === -7); document.body.classList.toggle('a8', a === -8); document.body.classList.toggle('a9', a === -9); document.body.classList.toggle('a10', a === -10);
+  document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5); document.body.classList.toggle('a6', a === -6); document.body.classList.toggle('a7', a === -7); document.body.classList.toggle('a8', a === -8); document.body.classList.toggle('a9', a === -9); document.body.classList.toggle('a10', a === -10); document.body.classList.toggle('a11', a === -11); document.body.classList.toggle('a12', a === -12); document.body.classList.toggle('a13', a === -13); document.body.classList.toggle('a14', a === -14); document.body.classList.toggle('a15', a === -15); document.body.classList.toggle('a16', a === -16); document.body.classList.toggle('a17', a === -17); document.body.classList.toggle('a18', a === -18);
   document.querySelectorAll('#subbar [data-andar]').forEach(b => b.classList.toggle('on', +b.dataset.andar === a));
   const txt = (D.andaresVista || {})[String(a)] || '';
   const aa = document.getElementById('andarAtivo'); if (aa) aa.textContent = 'Andar em vista: ' + txt;
@@ -144,16 +144,17 @@ window._setModo = setModo;
 function verSubsolo(a){ setModo('sub', a || -1); map.flyTo({center: D.subCentro, zoom:16.35, pitch:48, bearing:-12, duration:1200}); }
 window._verSubsolo = verSubsolo;
 
-document.querySelectorAll('#torrebar [data-torre]').forEach(b => b.onclick = () => {
+document.querySelectorAll('#torrebar [data-torre], #torrebar2 [data-torre], #torrebar3 [data-torre]').forEach(b => b.onclick = () => {
   const a = +b.dataset.torre;
-  document.querySelectorAll('#torrebar [data-torre]').forEach(x => x.classList.toggle('on', x === b));
-  if (!a) { setModo('sup'); if (D.torrePicoCentro) map.flyTo({center:D.torrePicoCentro, zoom:17.4, pitch:58, bearing:180, duration:1100}); return; }
+  const centro = D[b.dataset.torreCentro] || D.torrePicoCentro;
+  document.querySelectorAll('#torrebar [data-torre], #torrebar2 [data-torre], #torrebar3 [data-torre]').forEach(x => x.classList.toggle('on', x === b));
+  if (!a) { setModo('sup'); if (centro) map.flyTo({center:centro, zoom:17.4, pitch:58, bearing:180, duration:1100}); return; }
   setModo('sub', a);
-  if (D.torrePicoCentro) map.flyTo({center:D.torrePicoCentro, zoom:18.6, pitch:40, bearing:0, duration:1100});
+  if (centro) map.flyTo({center:centro, zoom:18.6, pitch:40, bearing:0, duration:1100});
 });
 
 document.getElementById('bvoltar').onclick = () => { setModo('sup'); map.flyTo({center:D.center, zoom:15.75, pitch:56, bearing:-18, duration:1200}); };
-const FOCO_ANDAR = {'-4': D.torreCentro, '-6': D.torreCentro, '-5': D.escCentro, '-7': D.torrePicoCentro, '-8': D.torrePicoCentro, '-9': D.torrePicoCentro, '-10': D.torrePicoCentro};
+const FOCO_ANDAR = {'-4': D.torreCentro, '-6': D.torreCentro, '-5': D.escCentro, '-7': D.torrePicoCentro, '-8': D.torrePicoCentro, '-9': D.torrePicoCentro, '-10': D.torrePicoCentro, '-11': D.torrePico2Centro, '-12': D.torrePico2Centro, '-13': D.torrePico2Centro, '-14': D.torrePico2Centro, '-15': D.torrePico3Centro, '-16': D.torrePico3Centro, '-17': D.torrePico3Centro, '-18': D.torrePico3Centro};
 document.querySelectorAll('#subbar [data-andar]').forEach(b => b.onclick = () => { const a = +b.dataset.andar; setAndar(a); const c = FOCO_ANDAR[String(a)]; if (c) map.flyTo({center:c, zoom:(a === -5 ? 17.6 : 19.6), pitch:50, bearing:-10, duration:1100}); });
 // ---------- ir até um alvo ----------
 function irPara(key){
