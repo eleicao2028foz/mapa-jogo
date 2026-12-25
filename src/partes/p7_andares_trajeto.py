@@ -167,6 +167,8 @@ _anel = Polygon(blob(CID_CX, CID_CY, CID_RX, CID_RY, n=30, j=0.04, seed=78))
 _pal = _anel.buffer(1.1).difference(_anel.buffer(-1.1))
 _vao = box(-CID_RX - 8 + CID_CX - 36 + 36, CID_CY - 5.0, CID_CX - CID_RX + 4.0, CID_CY + 5.0)
 _pal = _pal.difference(box(CID_CX - CID_RX - 4, CID_CY - 4.5, CID_CX - CID_RX + 4, CID_CY + 4.5))
+# Portão de saída no lado sul da paliçada (25/12/2026): abertura para o caminho dos acampamentos.
+_pal = _pal.difference(box(CID_CX - 3.6, CID_CY - CID_RY - 4.0, CID_CX + 3.6, CID_CY - CID_RY + 4.0))
 SG(_pal, _zp + 0.45, _zp + 4.2, '#6b4a2b', 'montanha', 'cidade_goblins')
 
 def _casa(x, y, w, d, h, cor, telhado, place='cidade_goblins'):
