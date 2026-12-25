@@ -222,6 +222,7 @@ tgt('tuneis_teia_goblins', 2010, -330, 16.6, pitch=50, bearing=0, a=-1)
 tgt('caverna_portao_submundo', 2128, -492, 16.5, pitch=45, bearing=0, a=-2)  # 21/12/2026: Caverna do Portão do Submundo (−2)
 tgt('rio_almas', 2128, -492, 16.5, pitch=45, bearing=0, a=-2)
 tgt('portao_submundo', 2160, -540, 17.2, pitch=50, bearing=0, a=-2)
+tgt('caixas_portao_submundo', 2152, -526, 17.2, pitch=50, bearing=0, a=-2)  # 25/12/2026: 3 caixas clicáveis em frente ao Portão do Submundo
 tgt('caverna_subida_m1', 2078, -424, 17.6, pitch=50, bearing=0, a=-2)
 tgt('torre_invertida', XE, YN_MURO_E, 18.7, a=-4, pitch=50, bearing=-10)
 tgt('bau_torre_invertida', XE, YN_MURO_E, 18.9, a=-6, pitch=50, bearing=-10)
@@ -429,6 +430,8 @@ for d in tabela('Missões'):
         a = 'torre_invertida'
     elif '7ª missão de Atos' in str(nome) or 'esconderijo dos goblins' in str(nome).lower():
         a = 'esconderijo_goblins'
+    elif 'Três Caixas do Portão do Submundo' in str(nome):
+        a = 'caixas_portao_submundo'
     elif 'Quest da montanha' in str(nome):
         a = 'monolito_montanha'
     elif 'altar de pedra da subida' in str(nome).lower():

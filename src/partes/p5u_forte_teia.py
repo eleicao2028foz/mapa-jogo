@@ -360,6 +360,20 @@ for k in range(6):   # velas/braseiros rituais em volta do círculo
         S(circ(bx, by, 0.9, 6), 0, 1.4, '#1c1822', 'sub-paredes', 'portao_submundo', a=AF2)
         S(circ(bx, by, 0.55, 6), 1.4, 2.6, '#9a3ad0', 'sub-paredes', 'portao_submundo', a=AF2)
 
+# --- 25/12/2026: Quest das Três Caixas do Portão do Submundo (aprovada pelo Vinicyus) ---
+# 3 caixas clicáveis em frente ao Portão do Submundo; cada uma entrega um item ao clicar, uma vez por personagem.
+# 1ª caixa: 1 Essência do Submundo. 2ª caixa: Escudo Subrúneo (defesa 12). 3ª caixa: Grimório / livro mágico (nome, atributos e mecânica a definir). Posição exata e visual: Proposta minha.
+_cx_s = _circ_s - 16.0
+CAIXAS3 = []
+for _k, _t in enumerate((-9.0, 0.0, 9.0)):
+    _bx, _by = _P2(_cx_s, _t)
+    CAIXAS3.append((round(_bx, 1), round(_by, 1)))
+    SG(box(_bx - 1.5, _by - 1.0, _bx + 1.5, _by + 1.0), 0, 1.2, '#3b2a3a', 'sub-escadas', 'caixas_portao_submundo', a=AF2)
+    SG(box(_bx - 1.6, _by - 1.1, _bx + 1.6, _by + 1.1), 1.2, 1.7, '#7a3a6a', 'sub-escadas', 'caixas_portao_submundo', a=AF2)
+    _sub_cx = ['1ª caixa · 1 Essência do Submundo · 1 vez por personagem', '2ª caixa · Escudo Subrúneo (defesa 12) · 1 vez por personagem', '3ª caixa · Grimório / livro mágico · nome e mecânica A definir · 1 vez por personagem'][_k]
+    SL(f'{_k + 1}ª caixa clicável', _bx, _by - 3.2, 'caixas_portao_submundo', AF2, _sub_cx)
+print('caixas 3 portao submundo:', CAIXAS3, 'dentro da caverna:', [CAVERNA2.contains(_PTF(x_, y_)) for x_, y_ in CAIXAS3])
+
 # --- monstros ilustrativos ---
 def _zumbi(x, y):
     pl = 'mon_Goblin Zumbi'
@@ -429,7 +443,14 @@ places['rio_almas'] = {
 places['portao_submundo'] = {
     'nome': 'Portão do Submundo (Caverna do Portão do Submundo, −2)', 'status': 'Parcial / com ressalva',
     'onde': 'No fundo da Caverna do Portão do Submundo (subsolo −2), na margem oposta do rio raso de almas.',
-    'oque': 'Aprovado em 21/12/2026: como se os goblins tivessem aberto um portão para o submundo. Diante dele, círculo ritual.', 'notas': 'Visual e o que há além do portão: Proposta / A definir.', 'mapa': 'Arco monumental de pedra negra com fenda abissal, degraus e círculo ritual.',
+    'oque': 'Aprovado em 21/12/2026: como se os goblins tivessem aberto um portão para o submundo. Diante dele, círculo ritual.', 'notas': 'Visual e o que há além do portão: Proposta / A definir. Aprovado em 25/12/2026: 3 caixas clicáveis em frente ao portão (ver Três caixas clicáveis em frente ao Portão do Submundo).', 'mapa': 'Arco monumental de pedra negra com fenda abissal, degraus e círculo ritual; diante dele, 3 caixas clicáveis (25/12/2026).',
+}
+places['caixas_portao_submundo'] = {
+    'nome': 'Três caixas clicáveis em frente ao Portão do Submundo (subsolo −2)', 'status': 'Parcial / com ressalva',
+    'onde': f'Caverna do Portão do Submundo (subsolo −2), em frente ao Portão do Submundo, diante do círculo ritual (caixas em {", ".join(f"({x_}, {y_})" for x_, y_ in CAIXAS3)}; portão em ({round(_gcx)}, {round(_gcy)})).',
+    'oque': 'Aprovado em 25/12/2026: 3 caixas clicáveis posicionadas em frente ao Portão do Submundo no subsolo −2. Cada caixa entrega um item ao clicar, uma vez por personagem (não repetível). 1ª caixa: 1 Essência do Submundo. 2ª caixa: Escudo Subrúneo (defesa 12). 3ª caixa: Grimório / livro mágico (nome, atributos e mecânica a definir). A Essência do Submundo tem duas rotas de uso separadas. Rota 1 — Talismã Oco: pode ser usada para preencher o Talismã Oco, no mesmo padrão do Líquido Vital e do Líquido Arcano; o talismã resultante e seu efeito estão A definir. Rota 2 — fusão direta com arma inicial (sem passar pelo Talismã Oco): Varinha Rabdi + Essência do Submundo → Varinha Rabdi do Submundo; Adaga Xira + Essência do Submundo → Adaga Xira do Submundo; Fenda + Essência do Submundo → Fenda do Submundo (as pedras arremessadas ganham o poder do submundo, ataque 7).',
+    'notas': 'Posição exata das caixas e visual: Proposta minha. A 2ª caixa entrega o Escudo Subrúneo (defesa 12, aprovado em 25/12/2026). A 3ª caixa entrega um Grimório / livro mágico (nome, atributos e mecânica a definir), aprovado em 25/12/2026.',
+    'mapa': 'Três caixas escuras com tampa arroxeada, lado a lado, diante do círculo ritual e do Portão do Submundo.',
 }
 places['caverna_subida_m1'] = {
     'nome': 'Escada ↑ da Caverna do Portão do Submundo para os Túneis em Pentagrama (−1)', 'status': 'Parcial / com ressalva',
