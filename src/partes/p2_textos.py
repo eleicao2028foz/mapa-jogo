@@ -260,7 +260,7 @@ places['topo_verde_montanha']['mapa'] = (
     'Pendente: o conteúdo desse local, além da paisagem (não inventar). '
     'Proposta: o traçado desenhado no mapa.'
 )
-places['parede_gelo_montanha'] = L('Parede de gelo no fim da subida da montanha')
+places['parede_gelo_montanha'] = L('Parede de ferro no fim da subida da montanha' if 'Parede de ferro no fim da subida da montanha' in loc else 'Parede de gelo no fim da subida da montanha')  # 25/12/2026: parede passou a ser de ferro
 places['parede_gelo_montanha']['mapa'] = (
     'Aprovado em 23/11/2026: no fim da trilha da subida há uma parede de gelo congelada, cercada de rochas. '
     'Por enquanto ela não quebra e não dá passagem. No futuro o jogador poderá quebrá-la, mas a mecânica ainda será criada: '

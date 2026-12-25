@@ -286,7 +286,7 @@ _rock(_cx - 9, _cy - 6, 'topo_verde_montanha', r=1.4, h=1.2)
 _wx, _wy = SUBIDA_PAREDE_GELO
 # O terraço de cima aqui era 90–96 m; desde 16/12/2026 acompanha a montanha mais alta (Z_GELO).
 _zw = Z_GELO + 6.15
-ICE, ICE2, ICE3 = '#9ad3e4', '#d4f0f8', '#6fb7cb'
+ICE, ICE2, ICE3 = '#3f434a', '#5a5f68', '#2b2e33'  # 25/12/2026: a parede passou a ser de ferro (tom de ferro escuro metálico; antes azul-gelo)
 # Piso no recorte, para não abrir um poço na montanha.
 _floor_poly(SUBIDA_GELO_CUT, Z_GELO, Z_GELO + 6.05, '#e8e6e1', 'parede_gelo_montanha')
 _floor_poly(SUBIDA_GELO_CUT, Z_GELO + 5.85, Z_GELO + 6.12, '#eef3f6', 'parede_gelo_montanha')

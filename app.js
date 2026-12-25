@@ -5,7 +5,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&l
 const ext = (id, k, extra) => Object.assign({id, type:'fill-extrusion', source:'solids', filter:k, paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','t'],'fill-extrusion-base':['get','b'],'fill-extrusion-vertical-gradient':true}}, extra||{});
 const K = v => ['==',['get','k'],v];
 const style = {
-  version: 8, sources: { flats:{type:'geojson', data:D.flats}, solids:{type:'geojson', data:D.solids} },
+  version: 8,   sources: { flats:{type:'geojson', data:D.flats}, solids:{type:'geojson', data:D.solids}, rotas:{type:'geojson', data:D.rotas || {type:'FeatureCollection', features:[]}} },
   light: {anchor:'map', position:[1.4, 200, 35], color:'#fff6e6', intensity:0.45},
   layers: [
     {id:'bg', type:'background', paint:{'background-color':'#3e86b6'}},
@@ -38,6 +38,8 @@ const style = {
     {id:'s-agua', type:'fill', source:'flats', filter:['all',K('sub-agua'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'fill-color':'#2f7fb0','fill-opacity':0.9}},
     {id:'s-poco', type:'fill', source:'flats', filter:['all',K('sub-poco'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'fill-color':'#14110f'}},
     ext('s-ext', ['all',['in',['get','k'],['literal',['sub-paredes','sub-escadas']]],['==',['get','a'],-1]], {layout:{visibility:'none'}}),
+    {id:'rota-borda', type:'line', source:'rotas', layout:{'line-cap':'round','line-join':'round'}, paint:{'line-color':'#fffdf7','line-width':7,'line-opacity':0.85}},
+    {id:'rota', type:'line', source:'rotas', layout:{'line-cap':'round','line-join':'round'}, paint:{'line-color':['match',['get','ramo'],'subida','#e0a020','descida','#8a4bd0','ferro','#c0392b','esconderijo','#2f8f6b','#1f6fb2'],'line-width':3.6,'line-dasharray':[2.2,1.4]}},
     {id:'s-liga', type:'line', source:'flats', filter:['all',K('liga-andares'),['==',['get','a'],-1]], layout:{visibility:'none'}, paint:{'line-color':['get','c'],'line-width':3.5,'line-dasharray':[2,1.2],'line-opacity':0.95}},
   ]
 };
@@ -61,13 +63,16 @@ map.on('load', () => {
   D.labels.forEach(l => { const el = document.createElement('div'); el.className = 'lbl ' + l.s; el.innerHTML = esc(l.t) + (l.sub ? '<small>'+esc(l.sub)+'</small>' : ''); el.onclick = e => { e.stopPropagation(); popup(l.p, l.ll); }; mk(el, l.ll); });
   D.npcs.forEach(n => { const el = document.createElement('div'); el.className = 'npc'; el.innerHTML = '<i></i>' + esc(n.t); el.onclick = e => { e.stopPropagation(); popup(n.p, n.ll); }; mk(el, n.ll, 'center'); });
   D.misMarks.forEach(m => { const el = document.createElement('div'); el.className = 'mis'; el.title = 'Missões aqui'; el.innerHTML = '!' + (m.n > 1 ? '<b>'+m.n+'</b>' : ''); el.onclick = e => { e.stopPropagation(); abrirCodex('missoes', m.alvo); }; mk(el, m.ll, 'center'); });
-  D.subLabels.forEach(l => { const el = document.createElement('div'); el.className = 'slbl' + (l.p.startsWith('mon_') ? (l.a === -2 ? ' mon2' : ' mon') : ''); el.dataset.a = l.a; el.innerHTML = esc(l.t) + (l.sub ? '<small>'+esc(l.sub)+'</small>' : ''); el.onclick = e => { e.stopPropagation(); popup(l.p, l.ll); }; mk(el, l.ll, 'center'); });
+  D.subLabels.forEach(l => { const el = document.createElement('div'); el.className = 'slbl' + (l.p.startsWith('mon_') ? (l.a === -2 ? ' mon2' : ' mon') : ''); el.dataset.a = l.a; el.innerHTML = esc(l.t) + (l.andar ? '<em class="andarb">'+esc(l.andar)+'</em>' : '') + (l.sub ? '<small>'+esc(l.sub)+'</small>' : ''); el.onclick = e => { e.stopPropagation(); popup(l.p, l.ll); }; mk(el, l.ll, 'center'); });
+  (D.trajeto || []).forEach(t => { const el = document.createElement('div'); el.className = 'passo ' + t.ramo; el.dataset.ramo = t.ramo; el.innerHTML = '<b>'+esc(t.n)+'</b><span>'+esc(t.t)+'<small>'+esc(t.andar)+'</small></span>'; el.onclick = e => { e.stopPropagation(); popup(t.p, t.ll); }; mk(el, t.ll, 'center'); });
+  (D.passagens || []).forEach(t => { const el = document.createElement('div'); el.className = 'passagem'; el.dataset.vista = t.vista; el.innerHTML = esc(t.t); el.onclick = e => { e.stopPropagation(); popup(t.p, t.ll); }; mk(el, t.ll, 'top'); });
 });
 // ---------- popups ----------
 let pop;
 function htmlPlace(P){
   const [cls, txt] = STATUS(P.status);
   let h = '<div class="pp"><h3>'+esc(P.nome)+'</h3><span class="st '+cls+'">'+esc(txt)+'</span>';
+  if (P.andar) h += '<div class="andarpp">Andar: <b>'+esc(P.andar)+'</b></div>';
   if (P.mapa) h += '<p class="mapa">'+esc(P.mapa)+'</p>';
   if (P.onde) h += '<p><span class="k">Onde fica</span><br>'+esc(P.onde)+'</p>';
   if (P.oque) h += '<p><span class="k">O que tem</span><br>'+esc(P.oque)+'</p>';
@@ -115,16 +120,22 @@ function setAndar(a){
   });
   document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5); document.body.classList.toggle('a6', a === -6);
   document.querySelectorAll('#subbar [data-andar]').forEach(b => b.classList.toggle('on', +b.dataset.andar === a));
+  const txt = (D.andaresVista || {})[String(a)] || '';
+  const aa = document.getElementById('andarAtivo'); if (aa) aa.textContent = 'Andar em vista: ' + txt;
+  const top = document.getElementById('andarAtual'); if (top) { top.innerHTML = 'Andar em vista: <b>'+esc(txt)+'</b>'; top.className = 'andar-sub'; }
+  document.body.classList.toggle('vista-esc', a === -5);
 }
 function setModo(m, a){
   modo = m;
   const sub = m === 'sub';
   SURF.forEach(id => { const ck = layerCk[id]; map.setLayoutProperty(id, 'visibility', (!sub && (ck === undefined || ck)) ? 'visible' : 'none'); });
   SUBL.forEach(id => map.setLayoutProperty(id, 'visibility', sub ? 'visible' : 'none'));
+  ['rota','rota-borda'].forEach(id => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', (!sub && !document.body.classList.contains('hide-traj')) ? 'visible' : 'none'); });
   map.setPaintProperty('bg', 'background-color', sub ? '#1f1b18' : '#3e86b6');
   map.setLight({anchor:'map', position:[1.4, 200, 35], color: sub ? '#ffe2b0' : '#fff6e6', intensity: sub ? 0.35 : 0.45});
   document.body.classList.toggle('sub', sub);
   document.getElementById('subbar').hidden = !sub;
+  if (!sub) { const top = document.getElementById('andarAtual'); if (top) { top.innerHTML = 'Andar em vista: <b>Superfície (0)</b>'; top.className = 'andar-sup'; } document.body.classList.remove('vista-esc'); }
   document.querySelector('.hitem[data-c="subsolo"]')?.classList.toggle('on', sub);
   if (pop) pop.remove();
   if (sub) setAndar(a || andar);
@@ -171,6 +182,7 @@ const layerCk = {};
 document.querySelectorAll('input[data-l]').forEach(ck => ck.addEventListener('change', () => {
   const l = ck.dataset.l, v = ck.checked;
   if (l === 'rotulos') return document.body.classList.toggle('hide-lbl', !v);
+  if (l === 'trajeto') { document.body.classList.toggle('hide-traj', !v); ['rota','rota-borda'].forEach(id => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', (v && modo === 'sup') ? 'visible' : 'none'); }); return; }
   if (l === 'npcs') return document.body.classList.toggle('hide-npc', !v);
   const ids = l === 'lote' ? ['lote','lote-borda'] : l === 'predios' ? ['x-predios','x-efeito'] : ['x-'+l].concat(l === 'subsolo' ? ['buraco'] : []);
   ids.forEach(id => { layerCk[id] = v; if (modo === 'sup') map.setLayoutProperty(id, 'visibility', v ? 'visible' : 'none'); });

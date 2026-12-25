@@ -70,3 +70,25 @@ table.rec{border-collapse:collapse;width:100%;margin-top:6px;font-size:11.5px}ta
 @media (max-width:960px){#hud .hud-in{height:104px;padding:14px 8px 6px}#hud .tab{width:80px;height:50px}#hud .tab .sub{display:none}.hring{width:48px;height:48px}.hbtn{width:42px;height:42px}.hbtn svg{width:21px;height:21px}.hlabel{font-size:10px}#side{bottom:124px;top:60px}#painel{max-height:calc(100% - 140px)}#map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{bottom:122px!important}}
 
 #sbody .grp{margin:12px 2px 6px;padding:4px 8px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a5a20;background:#f3e6c4;border-radius:6px}
+
+/* 25/12/2026 — andares e trajeto da montanha */
+#andarAtual{position:absolute;top:12px;right:64px;z-index:6;background:rgba(252,249,241,.95);border:1px solid #b9ad94;border-radius:10px;padding:6px 10px;font-size:12.5px;color:#2d2a24;box-shadow:0 2px 10px rgba(0,0,0,.2);max-width:420px}
+#andarAtual.andar-sub{background:rgba(36,32,28,.95);color:#f3ead8;border-color:#8c7c62;top:auto;bottom:auto}
+body.sub #andarAtual{display:none}
+#subbar{flex-wrap:wrap;max-width:calc(100% - 40px);justify-content:center}
+.andar-ativo{flex-basis:100%;text-align:center;font-size:12.5px;font-weight:700;color:#ffe2a8;margin-top:2px}
+.andarb{display:block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#f0c36a;margin-top:1px}
+.andarpp{display:inline-block;margin:4px 0 2px;background:#efe6cf;border:1px solid #c9b98f;border-radius:8px;padding:2px 8px;font-size:12px;color:#3b342c}
+.passo{display:flex;align-items:center;gap:5px;pointer-events:auto;cursor:pointer;background:rgba(255,253,247,.96);border:2px solid #1f6fb2;border-radius:14px;padding:1px 7px 1px 2px;font-size:11px;font-weight:700;color:#1d2b3a;box-shadow:0 1px 5px rgba(0,0,0,.35);white-space:nowrap;transform:translateY(18px)}
+.passo b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#1f6fb2;color:#fff;font-size:11px}
+.passo small{display:block;font-weight:600;font-size:9.5px;color:#5c5648}
+.passo.subida{border-color:#c48a10}.passo.subida b{background:#c48a10}
+.passo.descida{border-color:#7a3fb0}.passo.descida b{background:#7a3fb0}
+.passo.ferro{border-color:#b03028}.passo.ferro b{background:#b03028}
+.passagem{pointer-events:auto;cursor:pointer;background:#1f4f3c;color:#f4fff8;border:2px solid #bfe8d2;border-radius:9px;padding:3px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);transform:translateY(28px)}
+.passagem[data-vista="esc"]{display:none}
+body.sub.vista-esc .passagem[data-vista="esc"]{display:block}
+body.sub .passo, body.sub .passagem[data-vista="sup"]{display:none}
+.hide-traj .passo, .hide-lbl .passo, .hide-traj .passagem{display:none}
+.trj{font-size:11.5px;line-height:1.35;margin:5px 0;color:#3b342c}
+.leg .passo{transform:none;display:inline-flex;padding:0 5px 0 1px}
