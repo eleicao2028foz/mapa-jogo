@@ -68,12 +68,12 @@
   <li><span class="st def">A definir</span>Lotes cinzas (inclusive o antigo lugar do templo) e o lado de fora</li>
  </ul></details>
  <details open id="trajbox"><summary>Trajeto da montanha e andares</summary>
- <div class="trj"><b>Andares do jogo:</b> Superfície (0) · Subsolo −1 · Subsolo −2 · Subsolo −3. A Adega Invertida tem 5 andares abaixo do solo (o 1º, o 2º e o 3º aparecem junto com −1, −2 e −3). O esconderijo dos goblins fica dentro da montanha, sem número de andar aprovado.</div>
+ <div class="trj"><b>Andares do jogo:</b> Superfície (0) · Subsolo −1 · Subsolo −2 · Subsolo −3. A Adega Invertida tem 5 andares abaixo do solo (o 1º, o 2º e o 3º aparecem junto com −1, −2 e −3). O esconderijo dos goblins fica dentro da montanha, sem número de andar aprovado. A Torre do Pico Nevado tem 4 pisos: térreo + 3 andares acima.</div>
  <div class="trj"><b>Entrada (Superfície 0):</b> 1 Pátio dos Mineiros → 2 Fenda no muro de pedra → 3 Caminho entre rochedos (~92 m, sem monstros) → 4 Boca da montanha (Blocos de pedra, Mineração 15) → 5 Bifurcação.</div>
  <div class="trj"><b>Subida (Superfície 0, alto da montanha):</b> 6 trilha da serra (Karkinos e Arachnídions) → 7 vertente ao mar (Glaux) → 8 caverna à beira-mar (3 Megaglaux, Estátua do Escudo Glaux); vertentes sem saída com Arachnos; 9 fim da trilha: platô verde, Parede de ferro e altar.</div>
  <div class="trj"><b>Descida (interior da montanha):</b> 6 mina abandonada (trilhos, Lithos e Superlithos) → 7 Salão do Lithobras → 8 corredores de mina (Monólito da Clava Rópalon e Porta inquebrável) → 9 Grande Entrada Esculpida no fundo.</div>
  <div class="trj"><b>Atrás da Parede de ferro:</b> 10 ramificação (vários caminhos novos, a definir) → 11 1º caminho → 12 mini fortaleza → 13 Cidade dos Goblins na planície do topo.</div>
- <div class="trj"><b>Saída sul da Cidade dos Goblins:</b> 14 portão de saída → caminho pela encosta → 15 acampamento de barracas 1 → 16 acampamento de barracas 2 → 17 pico nevado (conteúdo A definir).</div>
+ <div class="trj"><b>Saída sul da Cidade dos Goblins:</b> 14 portão de saída → caminho pela encosta → 15 acampamento de barracas 1 → 16 acampamento de barracas 2 → 17 Torre do Pico Nevado (térreo + 3 andares; quest do Grimorium Flammels no topo).</div>
  <div class="trj"><b>Esconderijo dos goblins:</b> entrada separada pela guarita desabada (0, 440), fora do Y da montanha. Superfície (0) → Entrada / Descida ↓ → caminho dos Kyras → esconderijo (dentro da montanha).</div>
  <div class="trj"><b>Subsolo:</b> as 6 entradas na superfície descem ↓ para o Subsolo −1; do −1 a escada desce ↓ para o −2 (catacumbas); do início das catacumbas (−2) a escada desce ↓ para o −3 (Templo de Hades); da sala nova do −2 outra escada desce ↓ para a mineração de lava (−3). No forte da floresta, o buraco central desce ↓ para os Túneis em Pentagrama (−1), e a ponta sudeste desce ↓ para a Caverna do Portão do Submundo (−2).</div>
  </details>
@@ -81,11 +81,20 @@
  </div>
 </div>
 
+<div id="torrebar">
+ <b>Torre do Pico Nevado</b>
+ <button data-torre="0">Exterior</button>
+ <button data-torre="-7">Térreo</button>
+ <button data-torre="-8">1º andar</button>
+ <button data-torre="-9">2º andar</button>
+ <button data-torre="-10">3º andar (topo)</button>
+</div>
 <div id="andarAtual" class="andar-sup">Andar em vista: <b>Superfície (0)</b></div>
 
 <div id="subbar" hidden>
  <b>Subsolo</b><span class="st prop">Layout proposta</span>
  <button data-andar="-1" class="on">Subsolo −1 · Esgoto · labirinto</button><button data-andar="-2">Subsolo −2 · Catacumbas</button><button data-andar="-3">Subsolo −3 · Templo de Hades · mineração</button><button data-andar="-4">Adega Invertida · 4º andar</button><button data-andar="-6">Adega Invertida · 5º andar (baú)</button><button data-andar="-5">Esconderijo dos goblins · dentro da montanha</button>
+ <button data-andar="-7">Torre do Pico Nevado · Térreo</button><button data-andar="-8">Torre do Pico Nevado · 1º andar</button><button data-andar="-9">Torre do Pico Nevado · 2º andar</button><button data-andar="-10">Torre do Pico Nevado · 3º andar (topo)</button>
  <button id="bvoltar" class="volta">Voltar à superfície</button>
  <div id="andarAtivo" class="andar-ativo"></div>
 </div>
