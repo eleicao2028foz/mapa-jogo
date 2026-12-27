@@ -73,7 +73,7 @@
  <div class="trj"><b>Subida (Superfície 0, alto da montanha):</b> 6 trilha da serra (Karkinos e Arachnídions) → 7 vertente ao mar (Glaux) → 8 caverna à beira-mar (3 Megaglaux, Estátua do Escudo Glaux); vertentes sem saída com Arachnos; 9 fim da trilha: platô verde, Parede de ferro e altar.</div>
  <div class="trj"><b>Descida (interior da montanha):</b> 6 mina abandonada (trilhos, Lithos e Superlithos) → 7 Salão do Lithobras → 8 corredores de mina (Monólito da Clava Rópalon e Porta inquebrável) → 9 Grande Entrada Esculpida no fundo.</div>
  <div class="trj"><b>Atrás da Parede de ferro:</b> 10 ramificação (vários caminhos novos, a definir) → 11 1º caminho → 12 mini fortaleza → 13 Cidade dos Goblins na planície do topo.</div>
- <div class="trj"><b>Saída sul da Cidade dos Goblins:</b> 14 portão de saída → caminho pela encosta → 15 acampamento de barracas 1 → 16 acampamento de barracas 2 → 17 acampamento de barracas 3 → 18 acampamento de barracas 4 → 19 acampamento de barracas 5 → 20 Torre do Pico Nevado (térreo + 3 andares; quest do Grimorium Flammels no topo) → 21 caminho da crista nevada ao sul → 22 acampamento de barracas 6 → 23 acampamento de barracas 7 → 24 acampamento de barracas 8 → 25 acampamento de barracas 9 → 26 Torre do Pico Nevado 2 → 27 Torre do Pico Nevado 3 (nomes provisórios; ligadas entre si; sem Grimorium Flammels). No maciço oeste: 28 caminho da bifurcação da Parede de ferro para o oeste → 29 Torre Goblin 1 → ponte aérea → 30 Torre Goblin 2 → ponte aérea → 31 Torre Goblin 3 → ponte aérea → 32 Fortaleza Principal Goblin (interior A definir) → ponte aérea → 33 Torre Goblin 4 → ponte aérea → 34 Torre Goblin 5 → ponte aérea → 35 Torre Goblin 6 → ponte aérea → 36 Torre Goblin 7 (platô elevado ao norte da Torre Goblin 4, voltado para o mar; ponte aérea saindo da Torre Goblin 4; caixinha no térreo: 3 Pox Médias + 3 Mana Médias + 2 Tachis).</div>
+ <div class="trj"><b>Saída sul da Cidade dos Goblins:</b> 14 portão de saída → caminho pela encosta → 15 acampamento de barracas 1 → 16 acampamento de barracas 2 → 17 acampamento de barracas 3 → 18 acampamento de barracas 4 → 19 acampamento de barracas 5 → 20 Torre do Pico Nevado (térreo + 3 andares; quest do Grimorium Flammels no topo) → 21 caminho da crista nevada ao sul → 22 acampamento de barracas 6 → 23 acampamento de barracas 7 → 24 acampamento de barracas 8 → 25 acampamento de barracas 9 → 26 Torre do Pico Nevado 2 → 27 Torre do Pico Nevado 3 (nomes provisórios; ligadas entre si; sem Grimorium Flammels). No maciço oeste: 28 caminho da bifurcação da Parede de ferro para o oeste → 29 Torre Goblin 1 → ponte aérea → 30 Torre Goblin 2 → ponte aérea → 31 Torre Goblin 3 → ponte aérea → 32 Fortaleza Principal Goblin (castelinho central de 4 andares; 5 escadas para o Subsolo −1) → ponte aérea → 33 Torre Goblin 4 → ponte aérea → 34 Torre Goblin 5 → ponte aérea → 35 Torre Goblin 6 → ponte aérea → 36 Torre Goblin 7 (platô elevado ao norte da Torre Goblin 4, voltado para o mar; ponte aérea saindo da Torre Goblin 4; caixinha no térreo: 3 Pox Médias + 3 Mana Médias + 2 Tachis).</div>
  <div class="trj"><b>Esconderijo dos goblins:</b> entrada separada pela guarita desabada (0, 440), fora do Y da montanha. Superfície (0) → Entrada / Descida ↓ → caminho dos Kyras → esconderijo (dentro da montanha).</div>
  <div class="trj"><b>Subsolo:</b> as 6 entradas na superfície descem ↓ para o Subsolo −1; do −1 a escada desce ↓ para o −2 (catacumbas); do início das catacumbas (−2) a escada desce ↓ para o −3 (Templo de Hades); da sala nova do −2 outra escada desce ↓ para a mineração de lava (−3). No forte da floresta, o buraco central desce ↓ para os Túneis em Pentagrama (−1), e a ponta sudeste desce ↓ para a Caverna do Portão do Submundo (−2).</div>
  </details>
@@ -94,6 +94,7 @@
   <option value="orc5">Torre Goblin 5</option>
   <option value="orc6">Torre Goblin 6</option>
   <option value="orc7">Torre Goblin 7</option>
+  <option value="castelo">Castelinho da Fortaleza Goblin</option>
  </select>
  <div class="torrePisos">
   <button type="button" data-piso="0">Exterior</button>
@@ -101,6 +102,8 @@
   <button type="button" data-piso="2">1º</button>
   <button type="button" data-piso="3">2º</button>
   <button type="button" data-piso="4">3º (topo)</button>
+  <button type="button" data-piso="5" id="pisoSubsoloFort" hidden>Subsolo (−1)</button>
+  <button type="button" data-piso="6" id="pisoSubsolo2Fort" hidden>Subsolo (−2)</button>
  </div>
 </div>
 <div id="andarAtual" class="andar-sup">Andar em vista: <b>Superfície (0)</b></div>
