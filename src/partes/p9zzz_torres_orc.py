@@ -1,4 +1,4 @@
-# 25/12/2026 — Vinicyus: maciço oeste, 7 Torres Orc + Fortaleza Principal Orc e pontes aéreas.
+# 25/12/2026 — Vinicyus: maciço oeste, 7 Torres Goblin + Fortaleza Principal Goblin e pontes aéreas.
 import json, math
 
 ALTO = 'Superfície (0) · alto da montanha'
@@ -11,19 +11,19 @@ def _hz(x, y):
     return _zt(x, y)
 
 TORRES = [
-    dict(n=1, nome='Torre Orc 1', xy=(-512.0, 356.0), place='torre_orc_1',
+    dict(n=1, nome='Torre Goblin 1', xy=(-512.0, 356.0), place='torre_orc_1',
          pisos=[(-19, 'torre_orc_1_terreo'), (-20, 'torre_orc_1_andar1'), (-21, 'torre_orc_1_andar2'), (-22, 'torre_orc_1_andar3')], quest=False),
-    dict(n=2, nome='Torre Orc 2', xy=(-575.0, 270.0), place='torre_orc_2',
+    dict(n=2, nome='Torre Goblin 2', xy=(-575.0, 270.0), place='torre_orc_2',
          pisos=[(-23, 'torre_orc_2_terreo'), (-24, 'torre_orc_2_andar1'), (-25, 'torre_orc_2_andar2'), (-26, 'torre_orc_2_andar3')], quest=True),
-    dict(n=3, nome='Torre Orc 3', xy=(-600.0, 232.0), place='torre_orc_3',
+    dict(n=3, nome='Torre Goblin 3', xy=(-600.0, 232.0), place='torre_orc_3',
          pisos=[(-27, 'torre_orc_3_terreo'), (-28, 'torre_orc_3_andar1'), (-29, 'torre_orc_3_andar2'), (-30, 'torre_orc_3_andar3')], quest=True),
-    dict(n=4, nome='Torre Orc 4', xy=(-911.0, 337.0), place='torre_orc_4',
+    dict(n=4, nome='Torre Goblin 4', xy=(-911.0, 337.0), place='torre_orc_4',
          pisos=[(-31, 'torre_orc_4_terreo'), (-32, 'torre_orc_4_andar1'), (-33, 'torre_orc_4_andar2'), (-34, 'torre_orc_4_andar3')], quest=True),
-    dict(n=5, nome='Torre Orc 5', xy=(-932.0, 241.0), place='torre_orc_5',
+    dict(n=5, nome='Torre Goblin 5', xy=(-932.0, 241.0), place='torre_orc_5',
          pisos=[(-35, 'torre_orc_5_terreo'), (-36, 'torre_orc_5_andar1'), (-37, 'torre_orc_5_andar2'), (-38, 'torre_orc_5_andar3')], quest=True),
-    dict(n=6, nome='Torre Orc 6', xy=(-1000.0, 280.0), place='torre_orc_6',
+    dict(n=6, nome='Torre Goblin 6', xy=(-1000.0, 280.0), place='torre_orc_6',
          pisos=[(-39, 'torre_orc_6_terreo'), (-40, 'torre_orc_6_andar1'), (-41, 'torre_orc_6_andar2'), (-42, 'torre_orc_6_andar3')], quest=True),
-    dict(n=7, nome='Torre Orc 7', xy=(-868.0, 426.0), place='torre_orc_7',
+    dict(n=7, nome='Torre Goblin 7', xy=(-868.0, 426.0), place='torre_orc_7',
          pisos=[(-43, 'torre_orc_7_terreo'), (-44, 'torre_orc_7_andar1'), (-45, 'torre_orc_7_andar2'), (-46, 'torre_orc_7_andar3')], quest=True),
 ]
 CONTEUDO = {
@@ -72,7 +72,7 @@ def _caixa(x, y, a, place):
 def _sl(t, x, y, p, a, sub, andar):
     data['subLabels'].append({'t': t, 'll': ll(x, y), 'p': p, 'a': a, 'sub': sub, 'andar': andar})
 
-_ORC = 'Facção: Orcs. Os monstros e os stats dos Orcs ainda serão definidos (A definir).'
+_ORC = 'Facção: Goblin. Os monstros e os stats dos Goblins ainda serão definidos (A definir).'
 _ESC = 'São 4 pisos: térreo + 3 andares acima, com escadas internas de 1 em 1 andar.'
 _PEN = 'Ao redor é penhasco/rochedo intransponível: não há caminho a pé no chão entre as torres nem até a fortaleza. A travessia é só pelas pontes aéreas do 3º andar (topo).'
 
@@ -94,15 +94,15 @@ for T in TORRES:
     _escada(tx - 4.2, ty + 1.6, a3, p3)
     nome = T['nome']
     if T['n'] == 1:
-        fluxo_t = 'Entrada pelo térreo, sem caixinha de quest. Sobe até o 3º andar e sai pela ponte aérea para a Torre Orc 2.'
+        fluxo_t = 'Entrada pelo térreo, sem caixinha de quest. Sobe até o 3º andar e sai pela ponte aérea para a Torre Goblin 2.'
     elif T['n'] == 7:
         fluxo_t = 'O jogador chega sempre por cima, pela ponte aérea no 3º andar, e pode descer até o térreo, onde há 1 caixinha de quest (1× por personagem). Conteúdo da caixinha: A definir.'
     else:
         fluxo_t = 'O jogador chega sempre por cima, pela ponte aérea no 3º andar, e pode descer até o térreo, onde há 1 caixinha de quest (1× por personagem). Conteúdo aprovado pelo Vinicyus em 27/12/2026: ' + CONTEUDO[T['n']] + '.'
     places[T['place']] = {
         'nome': nome, 'status': 'Aprovado', 'andar': ALTO + ' · exterior da torre',
-        'onde': ('No platô elevado ao norte da Torre Orc 4, voltado para o mar, no maciço oeste.' if T['n'] == 7 else 'Num pico natural do maciço oeste da montanha, no lado oposto à Torre do Pico Nevado, a oeste da bifurcação em Y da Parede de ferro.'),
-        'oque': 'Definido pelo Vinicyus em 25/12/2026: torre de 4 pisos (térreo + 3 andares acima) do domínio dos Orcs. ' + _ESC + ' ' + fluxo_t + ' ' + _PEN + ' ' + _ORC,
+        'onde': ('No platô elevado ao norte da Torre Goblin 4, voltado para o mar, no maciço oeste.' if T['n'] == 7 else 'Num pico natural do maciço oeste da montanha, no lado oposto à Torre do Pico Nevado, a oeste da bifurcação em Y da Parede de ferro.'),
+        'oque': 'Definido pelo Vinicyus em 25/12/2026: torre de 4 pisos (térreo + 3 andares acima) do domínio dos Goblins. ' + _ESC + ' ' + fluxo_t + ' ' + _PEN + ' ' + _ORC,
         'mapa': 'Arquitetura, altura e posição no pico: Proposta (ilustrativo). As 4 faixas externas marcam os 4 pisos.',
     }
     for pl, pn in ((p0, 'Térreo'), (p1, '1º andar'), (p2, '2º andar'), (p3, '3º andar (topo)')):
@@ -119,7 +119,7 @@ for T in TORRES:
             'oque': ('1 caixinha de quest no térreo, 1× por personagem. Conteúdo: A definir.' if T['n'] == 7 else 'Definido pelo Vinicyus em 25/12/2026: 1 caixinha de quest no térreo, 1× por personagem. Conteúdo aprovado pelo Vinicyus em 27/12/2026: ' + CONTEUDO[T['n']] + '.'),
             'mapa': 'Caixinha desenhada no térreo: Proposta (ilustrativo).',
         }
-    data['labels'].append({'t': nome, 'll': ll(tx + 12, ty + 12), 'p': T['place'], 's': 'ok', 'sub': ALTO + ' · Orcs · 4 pisos · ponte aérea no topo'})
+    data['labels'].append({'t': nome, 'll': ll(tx + 12, ty + 12), 'p': T['place'], 's': 'ok', 'sub': ALTO + ' · Goblins · 4 pisos · ponte aérea no topo'})
     tgt(T['place'], tx, ty, 17.2, pitch=58, bearing=180)
     for a, pl in T['pisos']:
         tgt(pl, tx, ty, 18.6, a=a, pitch=40, bearing=0)
@@ -165,12 +165,12 @@ for cx, cy in ((fx - 26, fy - 20), (fx + 26, fy - 20), (fx - 26, fy + 20), (fx +
 S(rect(fx - 20, fy - 14, fx + 20, fy + 14), zf + 1.2, zf + 1.5, '#9a9084', 'montanha', FORT_PLACE)
 S(rect(fx - 8, fy - 6, fx + 8, fy + 6), zf + 18.5, zf + 20.2, '#6a5a48', 'montanha', FORT_PLACE)
 places[FORT_PLACE] = {
-    'nome': 'Fortaleza Principal Orc', 'status': 'Aprovado', 'andar': ALTO,
-    'onde': 'No grande platô central do topo do maciço oeste. Liga-se à Torre Orc 3 e à Torre Orc 4 pelas pontes aéreas.',
+    'nome': 'Fortaleza Principal Goblin', 'status': 'Aprovado', 'andar': ALTO,
+    'onde': 'No grande platô central do topo do maciço oeste. Liga-se à Torre Goblin 3 e à Torre Goblin 4 pelas pontes aéreas.',
     'oque': 'Definido pelo Vinicyus em 25/12/2026: Fortaleza Principal no platô central. A silhueta e a muralha externa estão no mapa. O interior fica vazio: A definir (em desenvolvimento). ' + _PEN + ' ' + _ORC,
     'mapa': 'Silhueta, muralha e posição: Proposta (ilustrativo). Interior vazio, A definir (em desenvolvimento).',
 }
-data['labels'].append({'t': 'Fortaleza Principal Orc', 'll': ll(fx, fy + 30), 'p': FORT_PLACE, 's': 'ok', 'sub': ALTO + ' · interior vazio · A definir (em desenvolvimento)'})
+data['labels'].append({'t': 'Fortaleza Principal Goblin', 'll': ll(fx, fy + 30), 'p': FORT_PLACE, 's': 'ok', 'sub': ALTO + ' · interior vazio · A definir (em desenvolvimento)'})
 data['labels'].append({'t': 'Interior: A definir (em desenvolvimento)', 'll': ll(fx, fy - 28), 'p': FORT_PLACE, 's': 'prop', 'sub': 'pátio vazio por enquanto'})
 tgt(FORT_PLACE, fx, fy, 16.6, pitch=55, bearing=180)
 data['fortalezaOrcCentro'] = ll(fx, fy)
@@ -218,44 +218,44 @@ def _ponte(p, q, nome, place):
     }
 
 for p, q, nome, place in [
-    (TORRES[0]['xy'], TORRES[1]['xy'], 'Ponte aérea · Torre Orc 1 → Torre Orc 2', 'ponte_aerea_orc_1_2'),
-    (TORRES[1]['xy'], TORRES[2]['xy'], 'Ponte aérea · Torre Orc 2 → Torre Orc 3', 'ponte_aerea_orc_2_3'),
-    (TORRES[2]['xy'], FORT, 'Ponte aérea · Torre Orc 3 → Fortaleza Principal Orc', 'ponte_aerea_orc_3_fortaleza'),
-    (FORT, TORRES[3]['xy'], 'Ponte aérea · Fortaleza Principal Orc → Torre Orc 4', 'ponte_aerea_orc_fortaleza_4'),
-    (TORRES[3]['xy'], TORRES[4]['xy'], 'Ponte aérea · Torre Orc 4 → Torre Orc 5', 'ponte_aerea_orc_4_5'),
-    (TORRES[4]['xy'], TORRES[5]['xy'], 'Ponte aérea · Torre Orc 5 → Torre Orc 6', 'ponte_aerea_orc_5_6'),
-    (TORRES[3]['xy'], TORRES[6]['xy'], 'Ponte aérea · Torre Orc 4 → Torre Orc 7', 'ponte_aerea_orc_4_7'),
+    (TORRES[0]['xy'], TORRES[1]['xy'], 'Ponte aérea · Torre Goblin 1 → Torre Goblin 2', 'ponte_aerea_orc_1_2'),
+    (TORRES[1]['xy'], TORRES[2]['xy'], 'Ponte aérea · Torre Goblin 2 → Torre Goblin 3', 'ponte_aerea_orc_2_3'),
+    (TORRES[2]['xy'], FORT, 'Ponte aérea · Torre Goblin 3 → Fortaleza Principal Goblin', 'ponte_aerea_orc_3_fortaleza'),
+    (FORT, TORRES[3]['xy'], 'Ponte aérea · Fortaleza Principal Goblin → Torre Goblin 4', 'ponte_aerea_orc_fortaleza_4'),
+    (TORRES[3]['xy'], TORRES[4]['xy'], 'Ponte aérea · Torre Goblin 4 → Torre Goblin 5', 'ponte_aerea_orc_4_5'),
+    (TORRES[4]['xy'], TORRES[5]['xy'], 'Ponte aérea · Torre Goblin 5 → Torre Goblin 6', 'ponte_aerea_orc_5_6'),
+    (TORRES[3]['xy'], TORRES[6]['xy'], 'Ponte aérea · Torre Goblin 4 → Torre Goblin 7', 'ponte_aerea_orc_4_7'),
 ]:
     _ponte(p, q, nome, place)
 
 places['caminho_torre_orc_1'] = {
-    'nome': 'Caminho da bifurcação até a Torre Orc 1', 'status': 'Aprovado', 'andar': ALTO,
-    'onde': 'Sai da bifurcação em Y da Parede de ferro e segue para o oeste, até a Torre Orc 1, primeiro pico da cadeia oeste.',
-    'oque': 'Definido pelo Vinicyus em 25/12/2026: da bifurcação em Y (Parede de ferro), um caminho para o oeste leva até a Torre Orc 1. Dali em diante a passagem entre torres e fortaleza é só pelas pontes aéreas do topo.',
+    'nome': 'Caminho da bifurcação até a Torre Goblin 1', 'status': 'Aprovado', 'andar': ALTO,
+    'onde': 'Sai da bifurcação em Y da Parede de ferro e segue para o oeste, até a Torre Goblin 1, primeiro pico da cadeia oeste.',
+    'oque': 'Definido pelo Vinicyus em 25/12/2026: da bifurcação em Y (Parede de ferro), um caminho para o oeste leva até a Torre Goblin 1. Dali em diante a passagem entre torres e fortaleza é só pelas pontes aéreas do topo.',
     'mapa': 'Traçado: Proposta (ilustrativo).',
 }
 places['penhasco_macico_oeste'] = {
     'nome': 'Penhascos do maciço oeste', 'status': 'Aprovado', 'andar': ALTO,
-    'onde': 'Ao redor das 7 Torres Orc e da Fortaleza Principal Orc.',
+    'onde': 'Ao redor das 7 Torres Goblin e da Fortaleza Principal Goblin.',
     'oque': _PEN,
     'mapa': 'Os penhascos são o próprio relevo da serra. Não foi desenhado caminho a pé entre as torres.',
 }
-data['labels'].append({'t': 'Caminho até a Torre Orc 1', 'll': ll(-390, 360), 'p': 'caminho_torre_orc_1', 's': 'ok', 'sub': ALTO + ' · da bifurcação da Parede de ferro, para o oeste'})
+data['labels'].append({'t': 'Caminho até a Torre Goblin 1', 'll': ll(-390, 360), 'p': 'caminho_torre_orc_1', 's': 'ok', 'sub': ALTO + ' · da bifurcação da Parede de ferro, para o oeste'})
 data['labels'].append({'t': 'Penhasco intransponível', 'll': ll(-740, 250), 'p': 'penhasco_macico_oeste', 's': 'ok', 'sub': 'sem caminho a pé entre as torres · só pontes aéreas'})
 tgt('caminho_torre_orc_1', -390, 345, 16.4, pitch=55, bearing=180)
 data['rotas']['features'].append({'type': 'Feature', 'properties': {'ramo': 'ferro'}, 'geometry': {'type': 'LineString', 'coordinates': [ll(*p) for p in CAMINHO_ORC]}})
 
 data['trajeto'] = [t for t in data['trajeto'] if str(t.get('n')) not in [str(i) for i in range(28, 37)]]
 for n, x, y, t, p in [
-    ('28', -360, 335, 'Caminho oeste até a Torre Orc 1', 'caminho_torre_orc_1'),
-    ('29', -512, 356, 'Torre Orc 1 · entrada pelo térreo', 'torre_orc_1'),
-    ('30', -575, 270, 'Torre Orc 2 · chegada pelo topo · caixinha no térreo', 'torre_orc_2'),
-    ('31', -600, 232, 'Torre Orc 3 · chegada pelo topo · caixinha no térreo', 'torre_orc_3'),
-    ('32', -602, 188, 'Fortaleza Principal Orc · interior A definir', 'fortaleza_principal_orc'),
-    ('33', -911, 337, 'Torre Orc 4 · chegada pelo topo · caixinha no térreo', 'torre_orc_4'),
-    ('34', -932, 241, 'Torre Orc 5 · chegada pelo topo · caixinha no térreo', 'torre_orc_5'),
-    ('35', -1000, 280, 'Torre Orc 6 · chegada pelo topo · caixinha no térreo', 'torre_orc_6'),
-    ('36', -868, 426, 'Torre Orc 7 · chegada pelo topo · caixinha no térreo (conteúdo A definir)', 'torre_orc_7'),
+    ('28', -360, 335, 'Caminho oeste até a Torre Goblin 1', 'caminho_torre_orc_1'),
+    ('29', -512, 356, 'Torre Goblin 1 · entrada pelo térreo', 'torre_orc_1'),
+    ('30', -575, 270, 'Torre Goblin 2 · chegada pelo topo · caixinha no térreo', 'torre_orc_2'),
+    ('31', -600, 232, 'Torre Goblin 3 · chegada pelo topo · caixinha no térreo', 'torre_orc_3'),
+    ('32', -602, 188, 'Fortaleza Principal Goblin · interior A definir', 'fortaleza_principal_orc'),
+    ('33', -911, 337, 'Torre Goblin 4 · chegada pelo topo · caixinha no térreo', 'torre_orc_4'),
+    ('34', -932, 241, 'Torre Goblin 5 · chegada pelo topo · caixinha no térreo', 'torre_orc_5'),
+    ('35', -1000, 280, 'Torre Goblin 6 · chegada pelo topo · caixinha no térreo', 'torre_orc_6'),
+    ('36', -868, 426, 'Torre Goblin 7 · chegada pelo topo · caixinha no térreo (conteúdo A definir)', 'torre_orc_7'),
 ]:
     data['trajeto'].append({'n': n, 'll': ll(x, y), 't': t, 'andar': ALTO, 'ramo': 'ferro', 'p': p})
 
@@ -263,17 +263,17 @@ for n, x, y, t, p in [
 # Códex de Missões: conteúdo aprovado das 5 caixinhas
 _mis = data['codex']['missoes']['itens']
 for _n in (2, 3, 4, 5, 6, 7):
-    _nome_m = 'Caixinha de quest — Torre Orc %d' % _n
+    _nome_m = 'Caixinha de quest — Torre Goblin %d' % _n
     _mis[:] = [e for e in _mis if e.get('nome') != _nome_m]
     _mis.append({
         'nome': _nome_m,
         'status': 'Aprovado',
         'alvo': 'caixa_quest_torre_orc_%d' % _n,
         'campos': [
-            ['Onde', 'Térreo da Torre Orc %d, no maciço oeste' % _n],
+            ['Onde', 'Térreo da Torre Goblin %d, no maciço oeste' % _n],
             ['Recompensa', CONTEUDO[_n]],
             ['Repetível?', 'Não repetível (1× por personagem)'],
-            ['Detalhes e regras', ('Pedido do Vinicyus em 27/12/2026: 1 caixinha de quest no térreo da Torre Orc 7, 1× por personagem. Conteúdo: A definir.' if _n == 7 else 'Aprovado pelo Vinicyus em 27/12/2026: a caixinha de quest no térreo da Torre Orc %d dá ' % _n + CONTEUDO[_n] + '. É 1× por personagem.')],
+            ['Detalhes e regras', ('Pedido do Vinicyus em 27/12/2026: 1 caixinha de quest no térreo da Torre Goblin 7, 1× por personagem. Conteúdo: A definir.' if _n == 7 else 'Aprovado pelo Vinicyus em 27/12/2026: a caixinha de quest no térreo da Torre Goblin %d dá ' % _n + CONTEUDO[_n] + '. É 1× por personagem.')],
         ],
     })
 
