@@ -289,10 +289,12 @@ const ICON = {
  monstros:'<path d="M10 22c0-6 6-10 14-10s14 4 14 10-6 12-14 12-14-6-14-12z"/><path d="M14 14l-6-6M34 14l6-6M10 30l-4 6M38 30l4 6"/><circle cx="19" cy="21" r="1.5"/><circle cx="29" cy="21" r="1.5"/>',
  npcs:'<circle cx="24" cy="15" r="7"/><path d="M10 40c0-8 6-14 14-14s14 6 14 14"/>',
  subsolo:'<path d="M8 12h10v8h8v8h8v8h6"/><path d="M8 40h32"/>',
+ grimorios:'<path d="M12 10h18a4 4 0 0 1 4 4v22H16a4 4 0 0 0-4 4V10z"/><path d="M16 36h18"/>',
+ alquimia:'<path d="M18 8h12M20 8v8l-8 16a5 5 0 0 0 4 8h16a5 5 0 0 0 4-8l-8-16V8"/><path d="M16 30h16"/>',
  armadilhas:'<circle cx="24" cy="26" r="13"/><path d="M24 13v-5"/><path d="M14 16l-4-4M34 16l4-4"/><path d="M17 24c4 3 10 3 14 0M17 30c4-3 10-3 14 0"/>'
 };
-const RINGS = {missoes:'#e0b23c',armas:'#c8553a',armaduras:'#8a6f4e',capacetes:'#a8743a',calcas:'#7d8a4e',botas:'#6e5a3c',luvas:'#9a6a8a',escudos:'#4f8fd0',sets:'#b89ae0',pocoes:'#3fae8f',itens:'#b0874a',municoes:'#6a7b8a',utensilios:'#7a5a32',talismas:'#3d8b6e',magias:'#7a5ad0',monstros:'#c4472f',npcs:'#e59ac0',armadilhas:'#6b8e23',subsolo:'#5d554b'};
-const ORDEM = ['missoes','armas','armaduras','capacetes','calcas','botas','luvas','escudos','sets','pocoes','itens','municoes','utensilios','talismas','magias','monstros','npcs','armadilhas','subsolo'];
+const RINGS = {missoes:'#e0b23c',armas:'#c8553a',armaduras:'#8a6f4e',capacetes:'#a8743a',calcas:'#7d8a4e',botas:'#6e5a3c',luvas:'#9a6a8a',escudos:'#4f8fd0',sets:'#b89ae0',pocoes:'#3fae8f',itens:'#b0874a',municoes:'#6a7b8a',utensilios:'#7a5a32',talismas:'#3d8b6e',magias:'#7a5ad0',monstros:'#c4472f',npcs:'#e59ac0',armadilhas:'#6b8e23',alquimia:'#6a4c93',grimorios:'#8a6236',subsolo:'#5d554b'};
+const ORDEM = ['missoes','armas','armaduras','capacetes','calcas','botas','luvas','escudos','sets','pocoes','itens','municoes','utensilios','talismas','magias','monstros','npcs','armadilhas','alquimia','grimorios','subsolo'];
 const hb = document.getElementById('hbtns');
 ORDEM.forEach(c => {
   const b = document.createElement('button'); b.className = 'hitem'; b.dataset.c = c; b.type = 'button';
@@ -324,7 +326,12 @@ function card(it, i, cat, hl){
 function abrirCodex(cat, alvoHL){
   const C = D.codex[cat];
   document.getElementById('stit').textContent = C.titulo + ' (' + C.itens.length + ')';
-  document.getElementById('sfiltro').textContent = cat === 'missoes' ? 'Clique numa missão para voar até o local e ver todos os detalhes.' : 'Dados da planilha design_jogo.xlsx. Clique num item para abrir; "Ver no mapa" leva ao local.';
+  const filtro = document.getElementById('sfiltro');
+  if (cat === 'alquimia') {
+    filtro.innerHTML = '<input id="buscaAlq" type="search" placeholder="Buscar receita, nível, vocação ou material" aria-label="Buscar na Alquimia" style="width:100%;box-sizing:border-box;border:1px solid #b7aa90;border-radius:8px;padding:5px 8px;font-size:12px">';
+  } else {
+    filtro.textContent = cat === 'missoes' ? 'Clique numa missão para voar até o local e ver todos os detalhes.' : 'Dados da planilha design_jogo.xlsx. Clique num item para abrir; "Ver no mapa" leva ao local.';
+  }
   let gAnt = null;
   sbody.innerHTML = C.itens.map((it, i) => { let h = ''; if (it.grupo && it.grupo !== gAnt) { gAnt = it.grupo; h = '<div class="grp">'+esc(it.grupo)+'</div>'; } return h + card(it, i, cat, alvoHL && it.alvo === alvoHL); }).join('');
   sbody.scrollTop = 0;
@@ -336,6 +343,18 @@ function abrirCodex(cat, alvoHL){
     };
   });
   sbody.querySelectorAll('.ver').forEach(b => b.onclick = e => { e.stopPropagation(); const it = C.itens[+b.closest('.card').dataset.i]; cat === 'missoes' ? voarMissao(it) : irPara(b.dataset.alvo); });
+  const busca = document.getElementById('buscaAlq');
+  if (busca) busca.oninput = () => {
+    const q = busca.value.trim().toLowerCase();
+    sbody.querySelectorAll('.card').forEach(el => {
+      el.style.display = !q || el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    sbody.querySelectorAll('.grp').forEach(g => {
+      let n = g.nextElementSibling, vis = false;
+      while (n && !n.classList.contains('grp')) { if (n.classList.contains('card') && n.style.display !== 'none') vis = true; n = n.nextElementSibling; }
+      g.style.display = vis ? '' : 'none';
+    });
+  };
   side.hidden = false; pad();
   document.querySelectorAll('.hitem').forEach(x => x.classList.toggle('on', x.dataset.c === cat || (x.dataset.c==='subsolo' && modo==='sub')));
   const first = sbody.querySelector('.card.hl'); if (first) first.scrollIntoView({block:'nearest'});
