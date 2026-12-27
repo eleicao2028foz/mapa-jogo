@@ -6,15 +6,24 @@ if 'data' not in globals():
     data = json.loads(_raw[len('window.CIDADE='):].rstrip().rstrip(';'))
 
 mags = data['codex']['magias']['itens']
-nome = 'Regra de exhaust de magias de ataque'
-mags[:] = [e for e in mags if e.get('nome') != nome]
+nome = 'Regras de exhaust de magias e poções'
+mags[:] = [e for e in mags if e.get('nome') not in (nome, 'Regra de exhaust de magias de ataque', 'Regra de exhaust de magias de ataque e de cura')]
 mags.insert(0, {
     'nome': nome,
     'status': 'Aprovado',
     'grupo': 'Regras gerais',
     'campos': [
-        ['Regra', 'Aprovado em 27/12/2026: além do cooldown/exhaust próprio de cada magia (ex.: 2 s, 4 s, 5 s, 6 s), entre uma magia de ataque e outra existe sempre um exhaust mínimo de 1,5 segundo, impedindo o jogador de clicar em duas magias de ataque e lançar ambas ao mesmo tempo.'],
+        ['Regra', 'Decisão final do Vinicyus em 27/12/2026: magias de ataque têm exhaust mínimo global de 1,5 s entre uma magia de ataque e outra, além do cooldown próprio de cada magia. Magias de cura (healing) têm exhaust mínimo global de 1 s entre uma magia de cura e outra, além do cooldown próprio de cada magia. Poções têm exhaust mínimo de 1 s entre uma poção e outra, independente das magias.'],
     ],
+})
+
+alq = data['codex']['alquimia']['itens']
+alq[:] = [e for e in alq if e.get('nome') != 'Exhaust mínimo entre poções']
+alq.insert(0, {
+    'nome': 'Exhaust mínimo entre poções',
+    'status': 'Aprovado',
+    'grupo': 'Regras gerais',
+    'campos': [['Regra', 'Decisão final do Vinicyus em 27/12/2026: poções têm exhaust mínimo de 1 s entre uma poção e outra, independente das magias.']],
 })
 
 with open('/workspace/jogo/mapa3d/data.js', 'w') as f:
