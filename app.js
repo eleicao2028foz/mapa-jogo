@@ -118,7 +118,7 @@ function setAndar(a){
     const f = JSON.parse(JSON.stringify(base)); f[f.length-1] = ['==',['get','a'],a];
     map.setFilter(id, f);
   });
-  document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5); document.body.classList.toggle('a6', a === -6); document.body.classList.toggle('a7', a === -7); document.body.classList.toggle('a8', a === -8); document.body.classList.toggle('a9', a === -9); document.body.classList.toggle('a10', a === -10); document.body.classList.toggle('a11', a === -11); document.body.classList.toggle('a12', a === -12); document.body.classList.toggle('a13', a === -13); document.body.classList.toggle('a14', a === -14); document.body.classList.toggle('a15', a === -15); document.body.classList.toggle('a16', a === -16); document.body.classList.toggle('a17', a === -17); document.body.classList.toggle('a18', a === -18); document.body.classList.toggle('a19', a === -19); document.body.classList.toggle('a20', a === -20); document.body.classList.toggle('a21', a === -21); document.body.classList.toggle('a22', a === -22); document.body.classList.toggle('a23', a === -23); document.body.classList.toggle('a24', a === -24); document.body.classList.toggle('a25', a === -25); document.body.classList.toggle('a26', a === -26); document.body.classList.toggle('a27', a === -27); document.body.classList.toggle('a28', a === -28); document.body.classList.toggle('a29', a === -29); document.body.classList.toggle('a30', a === -30); document.body.classList.toggle('a31', a === -31); document.body.classList.toggle('a32', a === -32); document.body.classList.toggle('a33', a === -33); document.body.classList.toggle('a34', a === -34); document.body.classList.toggle('a35', a === -35); document.body.classList.toggle('a36', a === -36); document.body.classList.toggle('a37', a === -37); document.body.classList.toggle('a38', a === -38); document.body.classList.toggle('a39', a === -39); document.body.classList.toggle('a40', a === -40); document.body.classList.toggle('a41', a === -41); document.body.classList.toggle('a42', a === -42);
+  document.body.classList.toggle('a1', a === -1); document.body.classList.toggle('a2', a === -2); document.body.classList.toggle('a3', a === -3); document.body.classList.toggle('a4', a === -4); document.body.classList.toggle('a5', a === -5); document.body.classList.toggle('a6', a === -6); document.body.classList.toggle('a7', a === -7); document.body.classList.toggle('a8', a === -8); document.body.classList.toggle('a9', a === -9); document.body.classList.toggle('a10', a === -10); document.body.classList.toggle('a11', a === -11); document.body.classList.toggle('a12', a === -12); document.body.classList.toggle('a13', a === -13); document.body.classList.toggle('a14', a === -14); document.body.classList.toggle('a15', a === -15); document.body.classList.toggle('a16', a === -16); document.body.classList.toggle('a17', a === -17); document.body.classList.toggle('a18', a === -18); document.body.classList.toggle('a19', a === -19); document.body.classList.toggle('a20', a === -20); document.body.classList.toggle('a21', a === -21); document.body.classList.toggle('a22', a === -22); document.body.classList.toggle('a23', a === -23); document.body.classList.toggle('a24', a === -24); document.body.classList.toggle('a25', a === -25); document.body.classList.toggle('a26', a === -26); document.body.classList.toggle('a27', a === -27); document.body.classList.toggle('a28', a === -28); document.body.classList.toggle('a29', a === -29); document.body.classList.toggle('a30', a === -30); document.body.classList.toggle('a31', a === -31); document.body.classList.toggle('a32', a === -32); document.body.classList.toggle('a33', a === -33); document.body.classList.toggle('a34', a === -34); document.body.classList.toggle('a35', a === -35); document.body.classList.toggle('a36', a === -36); document.body.classList.toggle('a37', a === -37); document.body.classList.toggle('a38', a === -38); document.body.classList.toggle('a39', a === -39); document.body.classList.toggle('a40', a === -40); document.body.classList.toggle('a41', a === -41); document.body.classList.toggle('a42', a === -42); document.body.classList.toggle('a43', a === -43); document.body.classList.toggle('a44', a === -44); document.body.classList.toggle('a45', a === -45); document.body.classList.toggle('a46', a === -46);
   document.querySelectorAll('#subbar [data-andar]').forEach(b => b.classList.toggle('on', +b.dataset.andar === a));
   const txt = (D.andaresVista || {})[String(a)] || '';
   const aa = document.getElementById('andarAtivo'); if (aa) aa.textContent = 'Andar em vista: ' + txt;
@@ -162,8 +162,59 @@ document.querySelectorAll('#orcbar [data-orc]').forEach(b => b.onclick = () => {
   setModo('sub', andarOrc);
   if (centro) map.flyTo({center:centro, zoom:18.6, pitch:40, bearing:0, duration:1100});
 });
+
+const TORRES_ANDARES = {
+  pico1: {centro: 'torrePicoCentro', pisos: [0, -7, -8, -9, -10], keys: ['torre_pico_nevado', 'pico_nevado_montanha', 'torre_pico_terreo', 'torre_pico_andar1', 'torre_pico_andar2', 'torre_pico_andar3', 'quest_grimorium_flammels']},
+  pico2: {centro: 'torrePico2Centro', pisos: [0, -11, -12, -13, -14], keys: ['torre_pico_nevado_2', 'torre2_terreo', 'torre2_andar1', 'torre2_andar2', 'torre2_andar3']},
+  pico3: {centro: 'torrePico3Centro', pisos: [0, -15, -16, -17, -18], keys: ['torre_pico_nevado_3', 'torre3_terreo', 'torre3_andar1', 'torre3_andar2', 'torre3_andar3']},
+  orc1: {centro: 'torreOrc1Centro', pisos: [0, -19, -20, -21, -22], keys: ['torre_orc_1', 'torre_orc_1_terreo', 'torre_orc_1_andar1', 'torre_orc_1_andar2', 'torre_orc_1_andar3']},
+  orc2: {centro: 'torreOrc2Centro', pisos: [0, -23, -24, -25, -26], keys: ['torre_orc_2', 'torre_orc_2_terreo', 'torre_orc_2_andar1', 'torre_orc_2_andar2', 'torre_orc_2_andar3', 'caixa_quest_torre_orc_2']},
+  orc3: {centro: 'torreOrc3Centro', pisos: [0, -27, -28, -29, -30], keys: ['torre_orc_3', 'torre_orc_3_terreo', 'torre_orc_3_andar1', 'torre_orc_3_andar2', 'torre_orc_3_andar3', 'caixa_quest_torre_orc_3']},
+  orc4: {centro: 'torreOrc4Centro', pisos: [0, -31, -32, -33, -34], keys: ['torre_orc_4', 'torre_orc_4_terreo', 'torre_orc_4_andar1', 'torre_orc_4_andar2', 'torre_orc_4_andar3', 'caixa_quest_torre_orc_4']},
+  orc5: {centro: 'torreOrc5Centro', pisos: [0, -35, -36, -37, -38], keys: ['torre_orc_5', 'torre_orc_5_terreo', 'torre_orc_5_andar1', 'torre_orc_5_andar2', 'torre_orc_5_andar3', 'caixa_quest_torre_orc_5']},
+  orc6: {centro: 'torreOrc6Centro', pisos: [0, -39, -40, -41, -42], keys: ['torre_orc_6', 'torre_orc_6_terreo', 'torre_orc_6_andar1', 'torre_orc_6_andar2', 'torre_orc_6_andar3', 'caixa_quest_torre_orc_6']},
+  orc7: {centro: 'torreOrc7Centro', pisos: [0, -43, -44, -45, -46], keys: ['torre_orc_7', 'torre_orc_7_terreo', 'torre_orc_7_andar1', 'torre_orc_7_andar2', 'torre_orc_7_andar3', 'caixa_quest_torre_orc_7']}
+};
+function torrePorLugar(key){
+  if (!key) return null;
+  for (const [id, info] of Object.entries(TORRES_ANDARES)) if (info.keys.includes(key)) return id;
+  return null;
+}
+function selecionarTorre(id){
+  const sel = document.getElementById('torreSel');
+  if (sel && TORRES_ANDARES[id]) sel.value = id;
+}
+function irPisoTorre(piso){
+  const sel = document.getElementById('torreSel');
+  const info = TORRES_ANDARES[sel.value];
+  if (!info) return;
+  const a = info.pisos[piso];
+  const centro = D[info.centro];
+  document.querySelectorAll('#torresAndares [data-piso]').forEach(b => b.classList.toggle('on', +b.dataset.piso === piso));
+  if (!a) { setModo('sup'); if (centro) map.flyTo({center: centro, zoom: 17.2, pitch: 58, bearing: 180, duration: 1100}); return; }
+  setModo('sub', a);
+  if (centro) map.flyTo({center: centro, zoom: 18.6, pitch: 40, bearing: 0, duration: 1100});
+}
+const torreSel = document.getElementById('torreSel');
+if (torreSel) {
+  torreSel.onchange = () => {
+    document.querySelectorAll('#torresAndares [data-piso]').forEach(b => b.classList.remove('on'));
+    const info = TORRES_ANDARES[torreSel.value];
+    const centro = info && D[info.centro];
+    if (centro) { if (modo !== 'sup') setModo('sup'); map.flyTo({center: centro, zoom: 16.8, pitch: 56, bearing: 180, duration: 900}); }
+  };
+}
+document.querySelectorAll('#torresAndares [data-piso]').forEach(b => b.onclick = () => irPisoTorre(+b.dataset.piso));
+const _popupTorres = popup;
+popup = function(key, lngLat, html){
+  const id = torrePorLugar(key);
+  if (id) selecionarTorre(id);
+  return _popupTorres(key, lngLat, html);
+};
+window._popup = popup;
+
 document.getElementById('bvoltar').onclick = () => { setModo('sup'); map.flyTo({center:D.center, zoom:15.75, pitch:56, bearing:-18, duration:1200}); };
-const FOCO_ANDAR = {'-4': D.torreCentro, '-6': D.torreCentro, '-5': D.escCentro, '-7': D.torrePicoCentro, '-8': D.torrePicoCentro, '-9': D.torrePicoCentro, '-10': D.torrePicoCentro, '-11': D.torrePico2Centro, '-12': D.torrePico2Centro, '-13': D.torrePico2Centro, '-14': D.torrePico2Centro, '-15': D.torrePico3Centro, '-16': D.torrePico3Centro, '-17': D.torrePico3Centro, '-18': D.torrePico3Centro, '-19': D.torreOrc1Centro, '-20': D.torreOrc1Centro, '-21': D.torreOrc1Centro, '-22': D.torreOrc1Centro, '-23': D.torreOrc2Centro, '-24': D.torreOrc2Centro, '-25': D.torreOrc2Centro, '-26': D.torreOrc2Centro, '-27': D.torreOrc3Centro, '-28': D.torreOrc3Centro, '-29': D.torreOrc3Centro, '-30': D.torreOrc3Centro, '-31': D.torreOrc4Centro, '-32': D.torreOrc4Centro, '-33': D.torreOrc4Centro, '-34': D.torreOrc4Centro, '-35': D.torreOrc5Centro, '-36': D.torreOrc5Centro, '-37': D.torreOrc5Centro, '-38': D.torreOrc5Centro, '-39': D.torreOrc6Centro, '-40': D.torreOrc6Centro, '-41': D.torreOrc6Centro, '-42': D.torreOrc6Centro};
+const FOCO_ANDAR = {'-4': D.torreCentro, '-6': D.torreCentro, '-5': D.escCentro, '-7': D.torrePicoCentro, '-8': D.torrePicoCentro, '-9': D.torrePicoCentro, '-10': D.torrePicoCentro, '-11': D.torrePico2Centro, '-12': D.torrePico2Centro, '-13': D.torrePico2Centro, '-14': D.torrePico2Centro, '-15': D.torrePico3Centro, '-16': D.torrePico3Centro, '-17': D.torrePico3Centro, '-18': D.torrePico3Centro, '-19': D.torreOrc1Centro, '-20': D.torreOrc1Centro, '-21': D.torreOrc1Centro, '-22': D.torreOrc1Centro, '-23': D.torreOrc2Centro, '-24': D.torreOrc2Centro, '-25': D.torreOrc2Centro, '-26': D.torreOrc2Centro, '-27': D.torreOrc3Centro, '-28': D.torreOrc3Centro, '-29': D.torreOrc3Centro, '-30': D.torreOrc3Centro, '-31': D.torreOrc4Centro, '-32': D.torreOrc4Centro, '-33': D.torreOrc4Centro, '-34': D.torreOrc4Centro, '-35': D.torreOrc5Centro, '-36': D.torreOrc5Centro, '-37': D.torreOrc5Centro, '-38': D.torreOrc5Centro, '-39': D.torreOrc6Centro, '-40': D.torreOrc6Centro, '-41': D.torreOrc6Centro, '-42': D.torreOrc6Centro, '-43': D.torreOrc7Centro, '-44': D.torreOrc7Centro, '-45': D.torreOrc7Centro, '-46': D.torreOrc7Centro};
 document.querySelectorAll('#subbar [data-andar]').forEach(b => b.onclick = () => { const a = +b.dataset.andar; setAndar(a); const c = FOCO_ANDAR[String(a)]; if (c) map.flyTo({center:c, zoom:(a === -5 ? 17.6 : 19.6), pitch:50, bearing:-10, duration:1100}); });
 // ---------- ir até um alvo ----------
 function irPara(key){

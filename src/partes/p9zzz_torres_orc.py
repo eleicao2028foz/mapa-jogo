@@ -1,4 +1,4 @@
-# 25/12/2026 — Vinicyus: maciço oeste, 6 Torres Orc + Fortaleza Principal Orc e pontes aéreas.
+# 25/12/2026 — Vinicyus: maciço oeste, 7 Torres Orc + Fortaleza Principal Orc e pontes aéreas.
 import json, math
 
 ALTO = 'Superfície (0) · alto da montanha'
@@ -23,7 +23,17 @@ TORRES = [
          pisos=[(-35, 'torre_orc_5_terreo'), (-36, 'torre_orc_5_andar1'), (-37, 'torre_orc_5_andar2'), (-38, 'torre_orc_5_andar3')], quest=True),
     dict(n=6, nome='Torre Orc 6', xy=(-1000.0, 280.0), place='torre_orc_6',
          pisos=[(-39, 'torre_orc_6_terreo'), (-40, 'torre_orc_6_andar1'), (-41, 'torre_orc_6_andar2'), (-42, 'torre_orc_6_andar3')], quest=True),
+    dict(n=7, nome='Torre Orc 7', xy=(-868.0, 426.0), place='torre_orc_7',
+         pisos=[(-43, 'torre_orc_7_terreo'), (-44, 'torre_orc_7_andar1'), (-45, 'torre_orc_7_andar2'), (-46, 'torre_orc_7_andar3')], quest=True),
 ]
+CONTEUDO = {
+    2: '3 Pox Médias + 3 Mana Médias + 2 Antídotos',
+    3: '15 Flechas Akída Resistentes + 10 Flechas Explosivas',
+    4: '1 Talismã Vital + 2 Pox Médias',
+    5: '1 Talismã Arcano + 2 Mana Médias',
+    6: '5 Bombas de Presas + 3 Fogos Gregos + 10 Flechas Explosivas',
+    7: 'A definir',
+}
 FORT = (-602.0, 188.0)
 FORT_PLACE = 'fortaleza_principal_orc'
 
@@ -85,11 +95,13 @@ for T in TORRES:
     nome = T['nome']
     if T['n'] == 1:
         fluxo_t = 'Entrada pelo térreo, sem caixinha de quest. Sobe até o 3º andar e sai pela ponte aérea para a Torre Orc 2.'
+    elif T['n'] == 7:
+        fluxo_t = 'O jogador chega sempre por cima, pela ponte aérea no 3º andar, e pode descer até o térreo, onde há 1 caixinha de quest (1× por personagem). Conteúdo da caixinha: A definir.'
     else:
-        fluxo_t = 'O jogador chega sempre por cima, pela ponte aérea no 3º andar, e pode descer até o térreo, onde há 1 caixinha de quest (1× por personagem; itens úteis de sobrevivência variados; lista final em definição).'
+        fluxo_t = 'O jogador chega sempre por cima, pela ponte aérea no 3º andar, e pode descer até o térreo, onde há 1 caixinha de quest (1× por personagem). Conteúdo aprovado pelo Vinicyus em 27/12/2026: ' + CONTEUDO[T['n']] + '.'
     places[T['place']] = {
         'nome': nome, 'status': 'Aprovado', 'andar': ALTO + ' · exterior da torre',
-        'onde': 'Num pico natural do maciço oeste da montanha, no lado oposto à Torre do Pico Nevado, a oeste da bifurcação em Y da Parede de ferro.',
+        'onde': ('No platô elevado ao norte da Torre Orc 4, voltado para o mar, no maciço oeste.' if T['n'] == 7 else 'Num pico natural do maciço oeste da montanha, no lado oposto à Torre do Pico Nevado, a oeste da bifurcação em Y da Parede de ferro.'),
         'oque': 'Definido pelo Vinicyus em 25/12/2026: torre de 4 pisos (térreo + 3 andares acima) do domínio dos Orcs. ' + _ESC + ' ' + fluxo_t + ' ' + _PEN + ' ' + _ORC,
         'mapa': 'Arquitetura, altura e posição no pico: Proposta (ilustrativo). As 4 faixas externas marcam os 4 pisos.',
     }
@@ -104,7 +116,7 @@ for T in TORRES:
         places['caixa_quest_torre_orc_%d' % T['n']] = {
             'nome': 'Caixinha de quest — ' + nome, 'status': 'Aprovado', 'andar': nome + ' · Térreo',
             'onde': 'No térreo da ' + nome + '.',
-            'oque': 'Definido pelo Vinicyus em 25/12/2026: 1 caixinha de quest no térreo, 1× por personagem, com itens úteis de sobrevivência variados. A lista final dos itens está em definição (A definir).',
+            'oque': ('1 caixinha de quest no térreo, 1× por personagem. Conteúdo: A definir.' if T['n'] == 7 else 'Definido pelo Vinicyus em 25/12/2026: 1 caixinha de quest no térreo, 1× por personagem. Conteúdo aprovado pelo Vinicyus em 27/12/2026: ' + CONTEUDO[T['n']] + '.'),
             'mapa': 'Caixinha desenhada no térreo: Proposta (ilustrativo).',
         }
     data['labels'].append({'t': nome, 'll': ll(tx + 12, ty + 12), 'p': T['place'], 's': 'ok', 'sub': ALTO + ' · Orcs · 4 pisos · ponte aérea no topo'})
@@ -117,7 +129,7 @@ for T in TORRES:
     if T['n'] == 1:
         _sl('Entrada pelo térreo', tx, ty + RAIO - 1.0, p0, a0, 'sobe até o 3º andar', nome + ' · Térreo')
     else:
-        _sl('Caixinha de quest', tx, ty - 1.2, 'caixa_quest_torre_orc_%d' % T['n'], a0, '1× por personagem · itens A definir', nome + ' · Térreo')
+        _sl('Caixinha de quest', tx, ty - 1.2, 'caixa_quest_torre_orc_%d' % T['n'], a0, '1× por personagem · ' + CONTEUDO[T['n']], nome + ' · Térreo')
     _sl('Escada ↑ para o 1º andar', tx + 4.2, ty + 3.0, p1, a0, 'sobe 1 andar', nome + ' · Térreo')
     _sl('1º andar', tx, ty + 5.2, p1, a1, 'escadas de 1 em 1 andar', nome + ' · 1º andar')
     _sl('Escada ↓ para o térreo', tx - 4.2, ty + 3.0, p0, a1, 'desce 1 andar', nome + ' · 1º andar')
@@ -212,6 +224,7 @@ for p, q, nome, place in [
     (FORT, TORRES[3]['xy'], 'Ponte aérea · Fortaleza Principal Orc → Torre Orc 4', 'ponte_aerea_orc_fortaleza_4'),
     (TORRES[3]['xy'], TORRES[4]['xy'], 'Ponte aérea · Torre Orc 4 → Torre Orc 5', 'ponte_aerea_orc_4_5'),
     (TORRES[4]['xy'], TORRES[5]['xy'], 'Ponte aérea · Torre Orc 5 → Torre Orc 6', 'ponte_aerea_orc_5_6'),
+    (TORRES[3]['xy'], TORRES[6]['xy'], 'Ponte aérea · Torre Orc 4 → Torre Orc 7', 'ponte_aerea_orc_4_7'),
 ]:
     _ponte(p, q, nome, place)
 
@@ -223,7 +236,7 @@ places['caminho_torre_orc_1'] = {
 }
 places['penhasco_macico_oeste'] = {
     'nome': 'Penhascos do maciço oeste', 'status': 'Aprovado', 'andar': ALTO,
-    'onde': 'Ao redor das 6 Torres Orc e da Fortaleza Principal Orc.',
+    'onde': 'Ao redor das 7 Torres Orc e da Fortaleza Principal Orc.',
     'oque': _PEN,
     'mapa': 'Os penhascos são o próprio relevo da serra. Não foi desenhado caminho a pé entre as torres.',
 }
@@ -232,7 +245,7 @@ data['labels'].append({'t': 'Penhasco intransponível', 'll': ll(-740, 250), 'p'
 tgt('caminho_torre_orc_1', -390, 345, 16.4, pitch=55, bearing=180)
 data['rotas']['features'].append({'type': 'Feature', 'properties': {'ramo': 'ferro'}, 'geometry': {'type': 'LineString', 'coordinates': [ll(*p) for p in CAMINHO_ORC]}})
 
-data['trajeto'] = [t for t in data['trajeto'] if str(t.get('n')) not in [str(i) for i in range(28, 36)]]
+data['trajeto'] = [t for t in data['trajeto'] if str(t.get('n')) not in [str(i) for i in range(28, 37)]]
 for n, x, y, t, p in [
     ('28', -360, 335, 'Caminho oeste até a Torre Orc 1', 'caminho_torre_orc_1'),
     ('29', -512, 356, 'Torre Orc 1 · entrada pelo térreo', 'torre_orc_1'),
@@ -242,8 +255,27 @@ for n, x, y, t, p in [
     ('33', -911, 337, 'Torre Orc 4 · chegada pelo topo · caixinha no térreo', 'torre_orc_4'),
     ('34', -932, 241, 'Torre Orc 5 · chegada pelo topo · caixinha no térreo', 'torre_orc_5'),
     ('35', -1000, 280, 'Torre Orc 6 · chegada pelo topo · caixinha no térreo', 'torre_orc_6'),
+    ('36', -868, 426, 'Torre Orc 7 · chegada pelo topo · caixinha no térreo (conteúdo A definir)', 'torre_orc_7'),
 ]:
     data['trajeto'].append({'n': n, 'll': ll(x, y), 't': t, 'andar': ALTO, 'ramo': 'ferro', 'p': p})
+
+
+# Códex de Missões: conteúdo aprovado das 5 caixinhas
+_mis = data['codex']['missoes']['itens']
+for _n in (2, 3, 4, 5, 6, 7):
+    _nome_m = 'Caixinha de quest — Torre Orc %d' % _n
+    _mis[:] = [e for e in _mis if e.get('nome') != _nome_m]
+    _mis.append({
+        'nome': _nome_m,
+        'status': 'Aprovado',
+        'alvo': 'caixa_quest_torre_orc_%d' % _n,
+        'campos': [
+            ['Onde', 'Térreo da Torre Orc %d, no maciço oeste' % _n],
+            ['Recompensa', CONTEUDO[_n]],
+            ['Repetível?', 'Não repetível (1× por personagem)'],
+            ['Detalhes e regras', ('Pedido do Vinicyus em 27/12/2026: 1 caixinha de quest no térreo da Torre Orc 7, 1× por personagem. Conteúdo: A definir.' if _n == 7 else 'Aprovado pelo Vinicyus em 27/12/2026: a caixinha de quest no térreo da Torre Orc %d dá ' % _n + CONTEUDO[_n] + '. É 1× por personagem.')],
+        ],
+    })
 
 with open('/workspace/jogo/mapa3d/data.js', 'w') as f:
     f.write('window.CIDADE=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
