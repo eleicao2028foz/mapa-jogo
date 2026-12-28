@@ -15,7 +15,7 @@ def _fix(v):
         return v
     v = v.replace('2º andar: continua A definir', '2º andar: ' + T2 + ' (definido pelo Vinicyus em 27/12/2026, 23:37)')
     v = v.replace('Conteúdo e monstros deste andar: continua A definir.',
-                  DEC + ': neste andar ficam o ' + T2 + '.')
+                  DEC + ': neste andar ficam o Goblin Incendiário e o Goblin Cavaleiro de Lobo.')
     return v
 
 for p in places.values():
