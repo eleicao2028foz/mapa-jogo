@@ -238,7 +238,7 @@ for _sec in codex.values():
         elif n.startswith('Flammels'):
             _e['alvo'] = 'quest_grimorium_flammels'
         elif n == 'Flecha Explosiva':
-            _e['alvo'] = 'Chalkeús'
+            _e['alvo'] = 'Ákis'
         elif n == 'Bomba de Presas':
             _e['alvo'] = _e.get('alvo') or 'Ákis'
 
